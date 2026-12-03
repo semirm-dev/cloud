@@ -221,6 +221,8 @@ $ kubectl apply -f <config/crd/*.yaml> -> apply crd on k8s, verify with kubectl 
 -- annotations:
     eks.amazonaws.com/role-arn: my-aws-iam-role-arn
 
+- Services → AWS (IRSA): your pods needed to call AWS. Create an IAM role and put it in the service account's annotation.
+- Engineers → cluster (aws-auth): people needed to use kubectl. Their AWS identity mapped in aws-auth configMap, and RBAC decides what they can do.
 
 
 ---------------------------------------
