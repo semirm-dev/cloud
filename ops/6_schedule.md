@@ -3,7 +3,6 @@
 What to do and when. The CKA/CKS details are in [3_cka_cks.md](3_cka_cks.md), the lab steps are the P–V tracks on the `/platform` page. Where the dates here and in the other files differ, this one wins.
 
 - **Goal:** CKA, CKAD and CKS, plus a platform lab I built and broke myself.
-- **Pace:** planned at 25 h/week. I have 25–30, so anything above 25 is buffer.
 - **Lab repo:** `platform`, built by following the articles. Don't copy from goplusplus, it has drifted from them.
 
 ## Before starting (Dec 3–6)
