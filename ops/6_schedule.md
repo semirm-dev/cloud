@@ -1,75 +1,97 @@
-# Schedule: Dec 2026 – Mar 2027 (DevOps first, then DevSecOps)
+# Plan: Certified Kubernetes, then DevSecOps
 
-What to do and when. The CKA/CKS details are in [3_cka_cks.md](3_cka_cks.md), the lab steps are the P–V tracks on the `/platform` page. Where the dates here and in the other files differ, this one wins.
+Do the steps in order. Finish one before starting the next.
 
-- **Goal:** CKA, CKAD and CKS, plus a platform lab I built and broke myself.
-- **Lab repo:** `platform`, built by following the articles. Don't copy from goplusplus, it has drifted from them.
+## Step 1: Get ready (Dec 3–6)
 
-## Before starting (Dec 3–6)
+**Why:** the exam sale ends Dec 4, and a booked date keeps you moving.
 
-- [ ] Buy the CKA + CKAD + CKS bundle: $498 with code `BFCM26BUN`, ends Dec 4, 23:59 UTC. Check the 12-month and retake terms before paying.
-- [ ] Book CKA for the weekend of Jan 16–17. Book CKAD and CKS after passing it.
-- [ ] Install the `cilium`, `hubble` and `argocd` CLIs.
-- [ ] When P3 adds `gke-down.sh`, put this after its `cd` line. Without it, the script deletes every PVC in whatever cluster kubectl points at:
-  ```bash
-  [[ $(kubectl config current-context) == "gke_${PROJECT_ID}_"* ]] || { echo "wrong context" >&2; exit 1; }
-  ```
-- [ ] Start floci: `cd ~/workspace/platform && docker compose up -d`, then continue from P1 Step 7. P1 isn't applied on this machine yet.
+1. Buy the CKA + CKAD + CKS bundle ($498, code `BFCM26BUN`).
+2. Book CKA for Jan 16–17.
+3. Install the `cilium`, `hubble` and `argocd` CLIs.
 
-## Schedule
+## Step 2: Terraform, track P (Dec 7–16)
 
-| Dates | Work | Done when |
-|---|---|---|
-| Dec 7–13 | P1–P3, floci then real GKE | Cluster created and destroyed twice, billing alert set |
-| Dec 14–20 | Terraform drills, Q1–Q3 and drills | Drift fixed, import done, policies written from memory |
-| Dec 21–27 | R1–R3 and drills, build the kubeadm VMs | Empty kind cluster to running API, kubeadm cluster up |
-| Dec 28–Jan 17 | CKA: Weeks 1–4 of [3_cka_cks.md](3_cka_cks.md) in three weeks | **CKA** |
-| Jan 18–31 | CKAD, start S, **start applying** | **CKAD** |
-| Feb 1–14 | Finish S, all of T | Signed image delivered by PR |
-| Feb 15–Mar 14 | CKS: Weeks 5–9 of [3_cka_cks.md](3_cka_cks.md) in four weeks, plus U | **CKS** |
-| Mar 15–28 | V, catch up, polish the README | Backup restored into an empty cluster |
+**Why:** it's the biggest gap on your CV, and many DevOps jobs ask for it.
 
-Dec 21–27 is the tightest week. If it slips, finish the VMs first: CKA needs them, and R doesn't block anything until S.
+1. Follow P1–P3 in the `platform` repo. Start at P1 Step 7, the files before it are already there.
+2. When you create `gke-down.sh`, add this after its `cd` line, so it can't delete things on the wrong cluster:
+   ```bash
+   [[ $(kubectl config current-context) == "gke_${PROJECT_ID}_"* ]] || { echo "wrong context" >&2; exit 1; }
+   ```
+3. Practise what the articles skip: move the network into a module, fix a change made by hand in the console, and `import` a resource.
 
-## Drills
+**Done when:** you can explain every resource without notes.
 
-After each one, add three lines to the `platform` README: what broke, how I found it, the fix.
+## Step 3: Networking, track Q (Dec 17–20)
 
-### P: Terraform (the most important ones)
-- [ ] Move the network into a module with `moved` blocks, with no resources recreated.
-- [ ] Change the subnet in the GCP console, then find and fix the drift.
-- [ ] Remove a resource from state and `import` it back.
-- [ ] Run `fmt`, `validate` and `trivy config` on every PR.
+**Why:** Gateway API and NetworkPolicy are also on the CKA exam.
 
-### Q: networking
-- [ ] Install Cilium before the Gateway API CRDs, then diagnose it.
-- [ ] Break the DNS policy and find the drop in Hubble.
-- [ ] Add default-deny to a second namespace from memory. The lab only covers `api`.
+1. Follow Q1–Q3.
+2. Break the DNS policy and find the dropped traffic in Hubble.
 
-### R: Argo CD
-- [ ] Push a broken manifest, then recover using only Git.
-- [ ] Make a wave 0 app unhealthy and find why `root` is stuck. Needs the `secrets` switch on, so do it with S1.
-- [ ] Upgrade Argo CD one minor version with a commit.
-- [ ] Explain why GKE follows the `env/gke` branch, and when a folder per environment is better.
+**Done when:** you can write a default-deny policy from memory.
 
-Kubernetes 1.33 and Argo CD 3.1, the versions the lab pins, are out of support. Keep them for the first pass, then upgrade as practice.
+## Step 4: Argo CD, track R (Dec 21–27)
 
-## A typical week (25 h)
+**Why:** you already know Argo CD, so this is quick. It's also the base for every later track.
 
-- **Weekdays, 4 h each:** 3 h hands-on, 45 min breaking and fixing things, 15 min writing it up.
-- **Weekend, 5 h on one day:** rebuild that week's work from scratch without notes. The other day is off.
+1. Follow R1–R3.
+2. Push a broken manifest and recover using only Git.
+3. Build the 3 kubeadm VMs from [3_cka_cks.md](3_cka_cks.md). If time is short, do this first, because CKA needs them.
 
-## Rules
+**Done when:** you can go from no cluster to a running API, and the VMs are up.
 
-- **Moving an exam:** under about 70% on the second killer.sh session for CKA means move it a week. The retake is a safety net, not the plan.
-- **Behind schedule:** cut V first, then S3. Keep the Terraform drills and the kubeadm work.
-- **Extra hours:** more drills, not new tools.
-- **Interviews:** up to 5 h a week, and V can slip.
-- **GKE:** destroy it the same day.
-- **Dec 20:** compare real hours with the plan. If P and Q took much longer, move the CKA date.
+## Step 5: CKA (Dec 28–Jan 17)
 
-## Not now
+**Why:** it proves you can run a cluster, not only build for one. CKS also requires it.
 
-- `/sim`, Crossplane and the EKS build from [2_platform.md](2_platform.md). GKE covers the Terraform practice.
-- AWS certs. Look at them again after CKS.
-- KCNA, KCSA and CKNE, unless I decide I want the Kubestronaut title.
+1. Follow Weeks 1–4 of [3_cka_cks.md](3_cka_cks.md).
+2. If you score under 70% on the second killer.sh session, move the exam by a week.
+
+**Done when:** you pass.
+
+## Step 6: CKAD, and start applying (Jan 18–31)
+
+**Why:** it overlaps with CKA, so do it while that's fresh. With CKA and Terraform done, you're ready to apply for DevOps roles.
+
+1. Practise speed with `kubectl`, then take the exam.
+2. Add CKA and the lab to your CV. Label the lab as a lab.
+3. Start applying.
+
+**Done when:** you pass and the first applications are out.
+
+## Step 7: Secrets and CI/CD, tracks S and T (Feb 1–14)
+
+**Why:** this is where DevOps turns into DevSecOps: no secrets in Git, no static keys in CI, and scanned and signed images.
+
+1. Follow S1–S3, then T1–T4.
+
+**Done when:** a signed image reaches the cluster through a PR.
+
+## Step 8: CKS and cluster security, track U (Feb 15–Mar 14)
+
+**Why:** CKS is the cert that matters most for DevSecOps, and U shows you can use the same ideas on a real platform.
+
+1. Follow Weeks 5–9 of [3_cka_cks.md](3_cka_cks.md).
+2. Follow U1–U3 alongside it.
+
+**Done when:** you pass.
+
+## Step 9: Day 2, track V (Mar 15–28)
+
+**Why:** monitoring, scaling and backups are daily DevOps work. It's last because you already know most of the monitoring part.
+
+1. Follow V1–V3.
+
+**Done when:** you restore a backup into an empty cluster.
+
+## Guidelines
+
+- **Type it, don't paste it.** You remember what you had to think about.
+- **Break something after every step.** Interviewers ask what went wrong and how you fixed it.
+- **Write three lines in the `platform` README each time:** what broke, how you found it, the fix.
+- **Follow the articles, not goplusplus.** The two no longer match.
+- **Destroy GKE the same day.** It costs money while it runs.
+- **If you fall behind, move the dates and keep the order.** Skip V first. Never skip the Terraform practice or the kubeadm VMs.
+- **Don't add anything new until CKS is done.** That means no `/sim`, Crossplane, EKS or AWS certs.
