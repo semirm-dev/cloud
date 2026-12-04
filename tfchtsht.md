@@ -173,6 +173,21 @@ resource "google_sql_user" "app_user" {
   password_wo         = ephemeral.random_password.db_pass.result
   password_wo_version = 1 # Increment this number to rotate the password
 }
+
+# Save the same value to Secret Manager, otherwise nobody can ever read it
+resource "google_secret_manager_secret" "db_pass" {
+  secret_id = "orders-db-password"
+
+  replication {
+    auto {}
+  }
+}
+
+resource "google_secret_manager_secret_version" "db_pass" {
+  secret                 = google_secret_manager_secret.db_pass.id
+  secret_data_wo         = ephemeral.random_password.db_pass.result
+  secret_data_wo_version = 1 # Increment together with password_wo_version
+}
 ```
 
 ---
@@ -384,7 +399,8 @@ resource "google_sql_database_instance" "prod_db" {
   region           = "europe-west1"
 
   settings {
-    tier = "db-custom-4-16384"
+    edition = "ENTERPRISE" # Postgres 16 defaults to ENTERPRISE_PLUS, which rejects db-custom tiers
+    tier    = "db-custom-4-16384"
   }
 
   lifecycle {
