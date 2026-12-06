@@ -579,17 +579,49 @@ kubectl get certificate -A          # cert-manager status
 
 ## Firewalls
 
-- **Stateful** (AWS security groups, GCP firewall rules, NetworkPolicies): allow the request and the reply is allowed
-  automatically.
-- **Stateless** (AWS network ACLs): each direction is checked on its own. Allow inbound 443 and you also have to allow
-  outbound to ports 1024–65535 for the replies.
+A connection goes both ways: a request, then a reply.
 
-Defaults:
+**Stateful** firewalls remember the request, so the reply is allowed automatically. AWS security groups, GCP firewall
+rules and NetworkPolicies all work this way.
 
-- **AWS security groups**: block all inbound, allow all outbound. A rule can allow another security group as the source
-  ("allow from the ALB's SG").
-- **GCP firewall rules**: block all inbound, allow all outbound, for the whole VPC. Rules target **network tags** or
-  **service accounts**. A rule for a tag your nodes don't have does nothing.
+```
+rule: allow request
+you ── request ──► ✅ ──► server
+you ◄── reply ──── ✅ ◄── server      (allowed automatically)
+```
+
+**Stateless** firewalls don't remember. The reply needs its own rule, or it's blocked. AWS network ACLs work this way.
+
+```
+rule: allow request   (no rule for the reply)
+you ── request ──► ✅ ──► server
+you ◄──    ✖     ── ❌ ◄── server      (reply blocked → timeout)
+```
+
+The reply goes back to a random port on the client, so a NACL needs "allow outbound 1024–65535" for replies. If a
+connection times out while the security group looks right, check the NACL.
+
+**AWS security group**: attached to a server. By default nothing comes in and everything goes out:
+
+```
+internet ── request ──► ❌  server      (in: blocked)
+server   ── request ──► ✅  internet    (out: allowed)
+```
+
+You add rules like "allow 443 in". A rule can also say "allow from the load balancer's security group" instead of an
+IP, so the server only accepts traffic that came through the load balancer.
+
+**GCP firewall rule**: same defaults. But a rule isn't attached to a server. You give servers a label (a **tag**), and
+the rule says which tag it's for:
+
+```
+rule "allow 443 in"  → tag: web
+
+server A  (tag: web)  ✅ rule applies
+server B  (no tag)    ❌ rule ignored, still blocked
+```
+
+Forget the tag on a server and the rule does nothing for it. Rules can also target a service account instead of a tag.
 
 **NetworkPolicy**:
 
