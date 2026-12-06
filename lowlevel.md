@@ -401,19 +401,95 @@ curl -v --connect-timeout 3 http://my-svc:8080/
 | `/28` | 16 | tiny subnets |
 | `/32` | 1 | one host |
 
-Private ranges: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`. The cloud reserves a few addresses in each subnet
-(AWS 5, GCP 4).
+**Private ranges.** These three blocks are for private networks. They aren't routed on the internet, so anyone can use
+them inside their own network:
+
+| Range | Addresses | From – to |
+|-------|-----------|-----------|
+| `10.0.0.0/8` | ~16.7 million | 10.0.0.0 – 10.255.255.255 |
+| `172.16.0.0/12` | ~1 million | 172.16.0.0 – 172.31.255.255 |
+| `192.168.0.0/16` | 65,536 | 192.168.0.0 – 192.168.255.255 |
+
+VPCs, subnets, pod ranges and service ranges all come from these. So do your home router (`192.168.x.x`) and Docker
+(`172.17.x.x`). Everyone picks from the same three blocks, which is why overlaps are so common.
+
+**Reserved addresses.** The cloud keeps a few addresses in every subnet. In `10.0.1.0/24` (256 addresses):
+
+| | AWS | GCP |
+|---|-----|-----|
+| `.0` | network address | network address |
+| `.1` | VPC router | default gateway |
+| `.2` | DNS | usable |
+| `.3` | reserved | usable |
+| `.254` | usable | reserved |
+| `.255` | broadcast | broadcast |
+| **Usable** | **251** | **252** |
+
+This only matters for small subnets. A `/28` has 16 addresses but only 11 usable on AWS. On EKS every pod takes an IP
+from the subnet, so it fills up faster than the size suggests.
 
 Kubernetes needs three ranges, and they must not overlap with each other or with any network you'll connect to later
 (peered VPCs, VPN, on-prem):
 
 1. **Nodes**: the subnet the VMs are in.
-2. **Pods**: on GKE, a secondary range on the subnet. On EKS, pods take real IPs from the node subnet, so subnets fill up
-   fast.
+2. **Pods**: see below. EKS and GKE handle this differently.
 3. **Services**: virtual. Service IPs exist only as kube-proxy rules. That's why `ping <service-ip>` fails even when the
    Service works. Test with `curl`.
 
 These ranges are hard to change later: usually it means a new cluster or a new VPC. Plan them once, up front.
+
+### Pod IPs: EKS vs GKE
+
+On both clouds a pod gets a real VPC IP that anything in the VPC can reach. The difference is where the IP comes from.
+
+**EKS: pods share the node subnet.** The AWS VPC CNI attaches extra network interfaces (ENIs) to each node and gives
+pods IPs from the same subnet the nodes are in:
+
+```
+subnet 10.0.1.0/24 (251 usable)
+├── node-1      10.0.1.10
+│   ├── pod-a   10.0.1.11
+│   └── pod-b   10.0.1.12
+├── node-2      10.0.1.20
+│   └── pod-c   10.0.1.21
+```
+
+Nodes and pods use the same pool. 3 nodes with 80 pods each fill a `/24`, and new pods stay `Pending`. Each instance
+type also caps pods by how many ENIs and IPs it supports: a `t3.medium` fits 17 pods, whatever CPU is free.
+
+Fixes: bigger subnets (a `/19` per zone), prefix delegation (a block of 16 IPs per ENI slot instead of one), or custom
+networking (pods in their own subnets, often from an extra range like `100.64.0.0/16`).
+
+**GKE: pods get their own range.** The subnet has separate ranges inside it:
+
+```
+subnet
+├── primary range    10.0.0.0/20   → nodes
+├── secondary range  10.4.0.0/14   → pods
+└── secondary range  10.8.0.0/20   → services
+```
+
+Each node gets its own `/24` from the pod range (110 pods max by default):
+
+```
+node-1  10.0.0.2   pods: 10.4.0.0/24
+node-2  10.0.0.3   pods: 10.4.1.0/24
+```
+
+Pods never use up node IPs. The catch is that **the pod range limits the number of nodes**: every node takes a full
+`/24`, even with 5 pods on it. A `/14` pod range fits 1024 nodes; a `/20` fits only 16. Lowering max pods per node gives
+each node a smaller block and fits more nodes.
+
+| | EKS | GKE |
+|---|-----|-----|
+| Pod IPs come from | the node subnet | a separate pod range |
+| What runs out | the subnet | the pod range, one `/24` per node |
+| Pods per node limited by | instance type | max pods setting (110) |
+| Ask yourself | is the subnet big enough for all pods? | is the pod range big enough for all nodes? |
+
+**On kind** (and overlay plugins like Flannel or Calico in VXLAN mode), pods get IPs from a range that exists only inside
+the cluster. The outside network doesn't know these IPs, so traffic goes through the node. No VPC IPs are used, but
+nothing outside the cluster can reach a pod directly.
 
 ```bash
 ip -br addr                                                 # interfaces and their CIDRs
