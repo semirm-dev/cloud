@@ -85,12 +85,13 @@ With your experience, skip beginner video courses (KodeKloud lectures, generic A
 
 **Learn**
 - [ ] Secret sprawl: where secrets leak (Git history, CI variables, logs, container images) and why deleting the commit isn't enough
-- [ ] Vault basics: secrets engines, auth methods, policies, tokens and leases
-- [ ] Vault Kubernetes auth: how a pod's service account token is exchanged for a Vault token, bound to namespace and SA
+- [ ] Vault basics: secrets engines, auth methods, policies, tokens and leases (review only: you already run OpenBao)
+- [ ] Vault Kubernetes auth: how a pod's service account token is exchanged for a Vault token, bound to namespace and SA (your services log in with a Keycloak token instead)
 - [ ] Dynamic database credentials: per-lease Postgres users, TTLs, renewal and revocation
 - [ ] Vault audit device: what gets logged, HMAC'd values, and why audit logs matter for later investigations
 - [ ] External Secrets Operator: `SecretStore` vs `ClusterSecretStore`, `ExternalSecret`, refresh interval
 - [ ] Sealed Secrets vs ESO + Vault: no central audit, re-sealing on rotation, controller key as single point of compromise
+- [ ] Hand-copied Secrets vs ESO: a Secret created by hand from OpenBao goes stale when the source rotates, and nothing records who copied it
 - [ ] Argo CD AppProjects: restricting source repos, destinations and cluster-scoped resources
 - [ ] Argo CD RBAC via Keycloak SSO groups, and disabling the local `admin` account
 - [ ] EKS workload identity: EKS Pod Identity (recommended for new setups) vs IRSA (older, still common in existing clusters you'll investigate), and how each maps a service account to an IAM role
@@ -111,7 +112,7 @@ With your experience, skip beginner video courses (KodeKloud lectures, generic A
 - Own lab ([1_lab.md](1_lab.md)): install Vault, ESO and Argo CD on the kind `lab` cluster with Helm, deploy Postgres plus an app using dynamic creds, and plant a fake key to confirm Gitleaks blocks the commit
 
 **Test yourself**
-- [ ] Explain the three reasons to move from Sealed Secrets to ESO + Vault, as you would to a hiring manager
+- [ ] Explain why you'd move from Sealed Secrets and hand-copied OpenBao secrets to ESO, as you would to a hiring manager
 - [ ] Without notes, write an `ExternalSecret` that pulls one key from Vault into a Kubernetes Secret
 - [ ] Revoke a Vault lease and show the app's Postgres user stops working
 - [ ] Find a planted secret in old Git history with TruffleHog or Gitleaks in under 5 minutes
@@ -134,7 +135,7 @@ With your experience, skip beginner video courses (KodeKloud lectures, generic A
 **Tools**
 - **Syft**: generate SBOMs from images and source
 - **Grype / Trivy**: scan images and SBOMs for CVEs, block on CRITICAL
-- **Cosign**: keyless image signing and attestation
+- **Cosign**: keyless image signing and attestation (you already sign images in GitHub Actions and verify them at install; keyless and attestations are new)
 - **Semgrep**: SAST on the Go service
 - **SLSA provenance (`slsa-github-generator`)**: generate signed build provenance in GitHub Actions
 - **OSV-Scanner**: check lockfiles against the OSV database
@@ -163,7 +164,7 @@ Use [3_cka_cks.md](3_cka_cks.md): it has the per-week topics, resources, milesto
 
 **Learn**
 - [ ] How to tell the "secure delivery path" story in one diagram: commit → IaC scan → OIDC → Vault/ESO → signed image → admission → runtime
-- [ ] How to frame your existing security work (firewall/VPN Operator, AWS Shield Operator, RBAC/IAM, Keycloak SSO, Sealed Secrets) as security achievements on a CV
+- [ ] How to frame your existing security work (security Operators, RBAC/IAM, Keycloak SSO, Sealed Secrets, OpenBao, Harbor, Cosign) as security achievements on a CV
 
 **Practice**
 - CKS exam prep: [3_cka_cks.md](3_cka_cks.md) Week 9

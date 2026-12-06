@@ -11,10 +11,10 @@ This is the direct path from DevSecOps to DFIR (Digital Forensics & Incident Res
 ---
 
 **Candidate Background (from CV):**
-- **11+ years** building systems: Go (low-latency, Aeron), Kubernetes Operators/CRDs, Helm, Argo CD app-of-apps, AWS/GCP, observability (Prometheus, Grafana, Loki, OTel Collector, Elasticsearch, Jaeger), Keycloak SSO, Sealed Secrets (MFC).
-- **Security work you already have (lead with it):** the Cisco Secure Firewall Cloud Native config Operator, the AWS Shield protection Operator, tightening Kubernetes RBAC and AWS IAM, Keycloak SSO across Grafana/Argo CD/.NET services, GitOps secrets with Sealed Secrets at MFC.
+- **11+ years** building systems: Go (low-latency, Aeron), Kubernetes Operators/CRDs, Helm, Argo CD app-of-apps, AWS/GCP, observability (Prometheus, Grafana, Loki, OTel Collector, Elasticsearch, Jaeger), Keycloak SSO, Sealed Secrets, OpenBao, Harbor and Cosign image signing.
+- **Security work you already have (lead with it):** your own security-focused Kubernetes Operators, tightening Kubernetes RBAC and AWS IAM, Keycloak SSO across Grafana/Argo CD/.NET services, GitOps secrets with Sealed Secrets, OpenBao and Cosign-signed images in Harbor.
 - **Gaps for the switch:** no Terraform/IaC on the CV, no CI pipeline ownership (only Argo CD on the deploy side), no certifications, no Windows/AD security, no SIEM/detection work.
-- **Windows exposure:** developer-side only (Windows Embedded at Agilent, Windows Server services at MFC).
+- **Windows exposure:** developer-side only (Windows Embedded, migrating Windows Server services to Kubernetes).
 
 **Target roles, in order:**
 1. **Senior DevSecOps / Cloud Security Engineer**: what you get hired into first (end of Phase 1).
@@ -52,12 +52,12 @@ Commit every lab to one public repo (`security-lab/`). It doubles as your portfo
 ### Week 4: Secrets Management & Argo CD Hardening
 - **Threat model:** secrets in Git or CI settings, long-lived database passwords, the GitOps controller as a cluster-admin backdoor.
 - **Tooling:** HashiCorp Vault (Kubernetes auth, dynamic DB credentials, leases, audit device), External Secrets Operator, TruffleHog / Gitleaks pre-commit and history scans.
-- **Topics:** moving from Sealed Secrets (which you've run at MFC) to ESO + Vault, and why: Sealed Secrets has no central audit, rotation means re-sealing every secret, and the controller key is a single point of compromise; Argo CD AppProjects restricting repos, destinations and cluster-scoped resources; RBAC through Keycloak SSO groups; local admin disabled.
+- **Topics:** moving from Sealed Secrets and hand-copied OpenBao secrets (what you run today) to ESO + Vault/OpenBao, and why: Sealed Secrets has no central audit, rotation means re-sealing every secret, the controller key is a single point of compromise, and a hand-copied Secret goes stale as soon as the source rotates; Argo CD AppProjects restricting repos, destinations and cluster-scoped resources; RBAC through Keycloak SSO groups; local admin disabled.
 - **Milestone:** Argo CD deploys an app whose Postgres credentials are dynamic Vault secrets delivered through ESO. Nothing in Git is cleartext, and Gitleaks blocks a planted key.
 
 ### Week 5: Software Supply Chain
 - **Threat model:** malicious dependencies, unsigned images, tampered artifacts, slopsquatting (attackers register package names that AI assistants hallucinate).
-- **Tooling:** Syft (SBOM), Grype / Trivy, Cosign keyless signing, Semgrep (SAST), SLSA provenance (`slsa-github-generator`), OSV-Scanner, Socket or deps.dev for package reputation.
+- **Tooling:** Syft (SBOM), Grype / Trivy, Cosign keyless signing (you already sign images in GitHub Actions and verify them at install; keyless and attestations are new), Semgrep (SAST), SLSA provenance (`slsa-github-generator`), OSV-Scanner, Socket or deps.dev for package reputation.
 - **Topics:** verifying a new dependency is real and established before adding it (age, maintainers, downloads); lockfiles and Go checksum DB (`GOSUMDB`) so a dependency can't silently change.
 - **Milestone:** a pipeline that builds a Go service, generates an SBOM, signs the image and attests its provenance with Cosign, and blocks on CRITICAL CVEs.
 
@@ -68,7 +68,7 @@ Commit every lab to one public repo (`security-lab/`). It doubles as your portfo
 ### Week 12: CKS + Job Readiness (buffer week)
 - **Pass CKS** ([3_cka_cks.md](3_cka_cks.md) Week 9).
 - **Capstone write-up:** "Secure delivery path from commit to pod". Cover IaC scanning, OIDC, Vault/ESO, signed images, admission control and runtime detection, all in one diagram.
-- **CV:** rewrite around the Cisco firewall/VPN Operator, AWS Shield Operator, RBAC/IAM tightening, Keycloak SSO and Sealed Secrets, plus the Phase 1 lab. **Start applying for DevSecOps roles from Week 10.**
+- **CV:** rewrite around your security Operators, RBAC/IAM tightening, Keycloak SSO, Sealed Secrets, OpenBao, Harbor and Cosign, plus the Phase 1 lab. **Start applying for DevSecOps roles from Week 10.**
 
 ---
 

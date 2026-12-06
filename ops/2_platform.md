@@ -11,7 +11,7 @@ This roadmap gets you the official title first, then turns it toward security. I
 ---
 
 **Candidate Profile (from CV):**
-- **Platform experience you already have:** two roles already titled Platform Engineer (Cisco SFCN, MFC). Kubernetes Operators/CRDs, Helm, Argo CD app-of-apps, GCP/AWS, a full observability stack (Prometheus, Grafana, Loki, OTel Collector, Elasticsearch), Keycloak SSO, GitOps secrets with Sealed Secrets (MFC), Kubernetes RBAC and AWS IAM tightening, the AWS Shield protection Operator.
+- **Platform experience you already have:** two roles already titled Platform Engineer. Kubernetes Operators/CRDs, Helm, Argo CD app-of-apps, GCP/AWS, a full observability stack (Prometheus, Grafana, Loki, OTel Collector, Elasticsearch), Keycloak SSO, GitOps secrets with Sealed Secrets, OpenBao and Harbor installed and run, images signed with Cosign, Kubernetes RBAC and AWS IAM tightening.
 - **Real gaps for platform job ads:** **Terraform/IaC** and **CI pipeline ownership**. Crossplane, Backstage and vCluster are nice to have, not requirements.
 - **Rule:** apply at about 70% coverage. The rest is learned faster on the job, while being paid.
 
@@ -59,8 +59,8 @@ Commit everything to one public repo (`platform-lab/`). It's your portfolio.
 - **Objective:** no long-lived static credentials anywhere.
 - **Topics:**
   - OIDC federation: GitHub Actions → AWS `AssumeRoleWithWebIdentity` / GCP Workload Identity Federation. Trust policies scoped to repo + branch + environment.
-  - HashiCorp Vault: Kubernetes auth method, dynamic database credentials, leases and revocation, audit device.
-  - **External Secrets Operator (ESO)** with Vault / AWS Secrets Manager / GCP Secret Manager, as the step up from the Sealed Secrets setup you ran at MFC: central audit, dynamic and rotating credentials, and no single controller key whose loss exposes every secret in Git.
+  - HashiCorp Vault / OpenBao: you have run OpenBao at work, with services logging in with a Keycloak token, so skip the basics. New here: the Kubernetes auth method, dynamic database credentials, leases and revocation, audit device.
+  - **External Secrets Operator (ESO)** with Vault / AWS Secrets Manager / GCP Secret Manager, as the step up from how your current setup delivers secrets, Sealed Secrets in Git and OpenBao values copied into Kubernetes Secrets by hand: no manual copy, central audit, dynamic and rotating credentials that reach the pod, and no single controller key whose loss exposes every secret in Git.
   - Secret scanning: Gitleaks / TruffleHog in pre-commit and CI, plus history scanning.
 - **Milestone:** CI provisions infrastructure with **no static secrets** in GitHub settings, and the trust policy rejects forks and other branches. The app's Postgres credentials are short-lived Vault leases delivered by ESO through Argo CD. Revoking a lease kills access within the TTL.
 
@@ -80,14 +80,14 @@ Commit everything to one public repo (`platform-lab/`). It's your portfolio.
 - **Milestone:** a `PostgresDatabase` (or `TeamEnvironment`) XRD that provisions RDS, delivers credentials through Vault/ESO, and generates a NetworkPolicy and a least-privilege IAM role per claim. Kyverno rejects claims without an owner label, and Argo CD delivers everything through a per-team AppProject. A developer writes a 10-line claim and gets a working, secured database.
 
 ### Week 11: Write-Up & CV
-- A README with an architecture diagram and 3–4 Architecture Decision Records: Crossplane vs Terraform modules for self-service, migrating from Sealed Secrets to ESO + Vault (your MFC experience is the "before"), Kyverno vs Gatekeeper, the tenancy model.
+- A README with an architecture diagram and 3–4 Architecture Decision Records: Crossplane vs Terraform modules for self-service, replacing Sealed Secrets and hand-copied OpenBao secrets with ESO (your current setup is the "before"), Kyverno vs Gatekeeper, the tenancy model.
 - Publish it as a post on `semirmahovkic.xyz/blog`.
-- CV: suggested headline and bullet wording that puts the platform and security work first (Cisco Operators, AWS Shield Operator, RBAC/IAM, Keycloak SSO, Sealed Secrets, the new lab). The final wording is yours.
+- CV: suggested headline and bullet wording that puts the platform and security work first (your Kubernetes Operators, RBAC/IAM, Keycloak SSO, Sealed Secrets, Harbor, OpenBao and Cosign, the new lab). The final wording is yours.
 
 ### Week 12: Buffer & Interview Prep
 - Platform system design: multi-tenant clusters, a golden-path pipeline from commit to production, a secrets architecture, disaster recovery for Argo CD and the clusters.
 - Live Kubernetes troubleshooting; Terraform state, module and drift questions.
-- Your story: "11 years building what platforms run, and the platforms themselves at Cisco and MFC".
+- Your story: "11 years building what platforms run, and the platforms themselves in recent years".
 
 ---
 
@@ -95,9 +95,9 @@ Commit everything to one public repo (`platform-lab/`). It's your portfolio.
 
 ### Pick the Employer With This in Mind
 Places where security is part of the platform job by default:
-- **Regulated companies** such as fintech, banking, trading and payments. Your Tradeview and NAGA background is an advantage. Compliance (DORA, PCI-DSS, SOC 2, NIS2) makes guardrails required work.
+- **Regulated companies** such as fintech, banking, trading and payments. Your trading background is an advantage. Compliance (DORA, PCI-DSS, SOC 2, NIS2) makes guardrails required work.
 - **Job ads titled "Platform Engineer (Security)" / "Cloud Platform Security Engineer"**, which is the target role itself.
-- **Security vendors**, where the platform is the product (like Cisco SFCN).
+- **Security vendors**, where the platform is the product.
 
 In interviews, ask who owns admission policies, image signing and secrets management. "Nobody yet" is a good answer for you.
 
@@ -111,7 +111,7 @@ Learn each item when you take it on at work. Each comes with what it covers and 
   - Pod Security Standards per namespace. Kyverno policies blocking privileged pods, `hostPath`/`hostPID`, root users, `CAP_SYS_ADMIN`, and requiring read-only root filesystems and `drop: ["ALL"]` capabilities. Seccomp `RuntimeDefault`, AppArmor profiles. `kube-bench` and `kubescape` for CIS benchmarks.
   - *Done when:* policies run in enforce mode cluster-wide, with documented exceptions.
 - [ ] **Software supply chain**
-  - SBOMs with Syft, scanning with Grype/Trivy, **Cosign keyless signing**, SLSA provenance (`slsa-github-generator`), signature and attestation verification at admission (Kyverno `verifyImages` or Sigstore Policy Controller).
+  - SBOMs with Syft, scanning with Grype/Trivy, **Cosign keyless signing** (you already sign images in GitHub Actions and verify them at install; new here is enforcing it at admission), SLSA provenance (`slsa-github-generator`), signature and attestation verification at admission (Kyverno `verifyImages` or Sigstore Policy Controller).
   - *Done when:* an unsigned image cannot start in production.
 - [ ] **Secrets**
   - Vault/ESO rollout across teams, removal of static cloud keys from all pipelines, secret scanning on every repo.
@@ -147,5 +147,5 @@ Continue with **`4_blue.md` from Phase 2** (security telemetry, queries, adversa
 | Argo CD fleet management (ApplicationSets), Argo Rollouts | Learned fastest on a real multi-cluster platform. |
 | Backstage / Port developer portals | TypeScript-heavy and only matters where a portal exists. Crossplane fits your Go and Operator strengths better. |
 | vCluster, Karpenter | Pick up on the job when tenancy or cost becomes your problem. |
-| Actions Runner Controller, Harbor, multi-arch builds | CI infrastructure; only matters if your team owns it. If so: BuildKit rootless or Buildah, since Kaniko was archived in 2025. |
+| Actions Runner Controller, multi-arch builds | CI infrastructure; only matters if your team owns it. If so: BuildKit rootless or Buildah, since Kaniko was archived in 2025. |
 | Terragrunt | Only if your market's job ads ask for it. |
