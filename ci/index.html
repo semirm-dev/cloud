@@ -171,6 +171,7 @@
 <nav><div class="wrap">
   <a href="#big">0 · Big picture</a>
   <a href="#setup">1 · One-time setup</a>
+  <a href="#tf">1b · Terraform</a>
   <a href="#pipe">2 · The pipeline</a>
   <a href="#oidc">3 · Getting cloud creds</a>
   <a href="#sign">4 · Keyless signing</a>
@@ -222,6 +223,32 @@
   </div>
 
   <div class="setup" id="setupCards"></div>
+</section>
+
+<!-- 1b TERRAFORM -->
+<section id="tf">
+  <h2><span class="n">1b</span>The setup as Terraform</h2>
+  <p class="sub">Everything from section 1 as code: one <code>terraform apply</code>, then three <code>gh variable set</code> commands. The outputs are what the workflow needs.</p>
+  <div class="grid2" style="grid-template-columns:1fr 2fr">
+    <div class="card">
+      <b>Order of operations</b>
+      <ol style="padding-left:20px;margin:10px 0 0;font-size:13.5px">
+        <li><code>terraform apply</code> (this file), with an admin identity, once</li>
+        <li>Copy the outputs into GitHub repo <b>variables</b> (they're IDs, not secrets)</li>
+        <li>Create <code>env/dev</code>, allow Actions to open PRs</li>
+        <li>Push to <code>main</code>. The first run proves the trust chain</li>
+      </ol>
+      <div style="margin-top:14px"><b>What each block is</b></div>
+      <table style="margin-top:6px;font-size:12.5px">
+        <tr><td>🔐</td><td><b>Trust</b>: who may get in (GitHub, this repo, main, this workflow)</td></tr>
+        <tr><td>🪪</td><td><b>Identity</b>: what CI becomes (role / service account)</td></tr>
+        <tr><td>🛂</td><td><b>Permission</b>: push to one repository, nothing else</td></tr>
+        <tr><td>☸️</td><td><b>Pull</b>: the cluster's read-only access, separate from CI</td></tr>
+      </table>
+      <div class="fail" style="margin-top:14px"><span class="aws-only"><b>Watch out:</b> AWS supports only some GitHub claims as condition keys. If <code>job_workflow_ref</code> isn't one of them, every assume fails. In that case drop that condition, or put the claim into a customized <code>sub</code>.</span><span class="gcp-only"><b>Watch out:</b> <code>WIF_PROVIDER</code> uses the project <b>number</b>, not the ID. Use the Terraform output, don't build it by hand. Deleted pools block their ID for 30 days.</span></div>
+    </div>
+    <pre class="code" id="tfCode"></pre>
+  </div>
 </section>
 
 <!-- 2 PIPELINE -->
@@ -293,10 +320,178 @@
   </div>
 </section>
 
-<footer>Based on <code>goplusplus/.github/workflows/platform-api.yaml</code> and <code>examples/platform*/terraform/shared/ci-identity.tf</code>. Toggle AWS/GCP at the top.</footer>
+<footer>Full workflows: <a href="aws-platform-api.yaml">aws-platform-api.yaml</a> · <a href="gcp-platform-api.yaml">gcp-platform-api.yaml</a><br>Based on <code>goplusplus/.github/workflows/platform-api.yaml</code> and <code>examples/platform*/terraform/shared/ci-identity.tf</code>. Toggle AWS/GCP at the top.</footer>
 </main>
 
 <!-- ───────────── YAML snippets (raw text) ───────────── -->
+<script type="text/plain" id="tf-aws">
+# ci-identity.tf  (AWS)  ── run once with an admin identity ──────────────────
+variable "github_repo" { default = "ORG/REPO" }   # repository whose workflow pushes
+
+# 📦 Registry: immutable tags, so a SHA tag can never be overwritten
+resource "aws_ecr_repository" "api" {
+  name                 = "apps/api"
+  image_tag_mutability = "IMMUTABLE"
+  image_scanning_configuration { scan_on_push = true }
+}
+
+# 🔐 Trust: "tokens signed by GitHub Actions are real". One per account.
+resource "aws_iam_openid_connect_provider" "github" {
+  url            = "https://token.actions.githubusercontent.com"
+  client_id_list = ["sts.amazonaws.com"]           # = the JWT's aud
+}
+
+# 🔐 Trust policy: WHO may become the role
+data "aws_iam_policy_document" "ci_trust" {
+  statement {
+    actions = ["sts:AssumeRoleWithWebIdentity"]
+    principals {
+      type        = "Federated"
+      identifiers = [aws_iam_openid_connect_provider.github.arn]
+    }
+    condition {                                    # token is meant for AWS STS
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:aud"
+      values   = ["sts.amazonaws.com"]
+    }
+    condition {                                    # this repo, main branch only
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:sub"
+      values   = ["repo:${var.github_repo}:ref:refs/heads/main"]
+    }
+    condition {                                    # this workflow file only (see "watch out")
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:job_workflow_ref"
+      values   = ["${var.github_repo}/.github/workflows/platform-api.yaml@refs/heads/main"]
+    }
+  }
+}
+
+# 🪪 Identity: what CI becomes. Keys last ~1h, nothing is stored.
+resource "aws_iam_role" "ci" {
+  name                 = "api-ci"
+  assume_role_policy   = data.aws_iam_policy_document.ci_trust.json
+  max_session_duration = 3600
+}
+
+# 🛂 Permission: WHAT the role may do. Push/pull on this one repo.
+resource "aws_iam_role_policy" "ci" {
+  name = "push-api"
+  role = aws_iam_role.ci.name
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      { Effect = "Allow", Action = "ecr:GetAuthorizationToken", Resource = "*" },  # login, account-wide by design
+      { Effect = "Allow", Resource = aws_ecr_repository.api.arn, Action = [
+          "ecr:BatchCheckLayerAvailability", "ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer",
+          "ecr:InitiateLayerUpload", "ecr:UploadLayerPart", "ecr:CompleteLayerUpload", "ecr:PutImage",
+      ] },
+    ]
+  })
+}
+
+# ☸️ Pull: EKS nodes read images with their own role, never CI's
+resource "aws_iam_role_policy_attachment" "node_pull" {
+  role       = "EKS_NODE_ROLE_NAME"   # your node group's role
+  policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
+}
+
+output "ci_role_arn" { value = aws_iam_role.ci.arn }
+
+# ── then, once ──────────────────────────────────────────────────────────────
+# gh variable set AWS_ROLE_ARN --body "$(terraform output -raw ci_role_arn)"
+# gh variable set AWS_REGION   --body eu-central-1
+</script>
+<script type="text/plain" id="tf-gcp">
+# ci-identity.tf  (GCP)  ── run once with an admin identity ──────────────────
+variable "project_id"  {}
+variable "region"      { default = "europe-west3" }
+variable "github_repo" { default = "ORG/REPO" }   # repository whose workflow pushes
+
+# STS does the token exchange, IAM Credentials issues the service account token
+resource "google_project_service" "apis" {
+  for_each           = toset(["artifactregistry.googleapis.com", "iam.googleapis.com",
+                              "sts.googleapis.com", "iamcredentials.googleapis.com"])
+  service            = each.key
+  disable_on_destroy = false
+}
+
+# 📦 Registry: immutable tags, so a SHA tag can never be overwritten
+resource "google_artifact_registry_repository" "apps" {
+  project       = var.project_id
+  location      = var.region
+  repository_id = "apps"
+  format        = "DOCKER"
+  docker_config { immutable_tags = true }
+  depends_on    = [google_project_service.apis]
+}
+
+# 🔐 Trust: a pool for outside identities, and GitHub as its provider
+resource "google_iam_workload_identity_pool" "github" {
+  project                   = var.project_id
+  workload_identity_pool_id = "github"
+  depends_on                = [google_project_service.apis]
+}
+
+resource "google_iam_workload_identity_pool_provider" "github" {
+  project                            = var.project_id
+  workload_identity_pool_id          = google_iam_workload_identity_pool.github.workload_identity_pool_id
+  workload_identity_pool_provider_id = "github-oidc"
+  oidc { issuer_uri = "https://token.actions.githubusercontent.com" }
+
+  attribute_mapping = {                            # JWT claims → Google attributes
+    "google.subject"       = "assertion.sub"
+    "attribute.repository" = "assertion.repository"
+    "attribute.ref"        = "assertion.ref"
+  }
+  # 🔐 WHO may get in: rejected right here unless repo + main + this workflow
+  attribute_condition = <<-EOT
+    assertion.repository == '${var.github_repo}' &&
+    assertion.ref == 'refs/heads/main' &&
+    assertion.job_workflow_ref == '${var.github_repo}/.github/workflows/platform-api.yaml@refs/heads/main'
+  EOT
+}
+
+# 🪪 Identity: what CI becomes (impersonated, no key file ever)
+resource "google_service_account" "ci" {
+  project    = var.project_id
+  account_id = "api-ci"
+  depends_on = [google_project_service.apis]
+}
+
+# 🔐 GitHub (this repo) may impersonate api-ci
+resource "google_service_account_iam_member" "ci_wif" {
+  service_account_id = google_service_account.ci.name
+  role               = "roles/iam.workloadIdentityUser"
+  member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.repository/${var.github_repo}"
+}
+
+# 🛂 Permission: writer on this ONE repo, not on the project
+resource "google_artifact_registry_repository_iam_member" "ci_writer" {
+  project    = var.project_id
+  location   = google_artifact_registry_repository.apps.location
+  repository = google_artifact_registry_repository.apps.name
+  role       = "roles/artifactregistry.writer"
+  member     = "serviceAccount:${google_service_account.ci.email}"
+}
+
+# ☸️ Pull: GKE nodes read images with their own service account, never CI's
+resource "google_artifact_registry_repository_iam_member" "node_pull" {
+  project    = var.project_id
+  location   = google_artifact_registry_repository.apps.location
+  repository = google_artifact_registry_repository.apps.name
+  role       = "roles/artifactregistry.reader"
+  member     = "serviceAccount:GKE_NODE_SA_EMAIL"
+}
+
+output "wif_provider"       { value = google_iam_workload_identity_pool_provider.github.name }
+output "ci_service_account" { value = google_service_account.ci.email }
+
+# ── then, once ──────────────────────────────────────────────────────────────
+# gh variable set GCP_PROJECT_ID     --body "$PROJECT_ID"
+# gh variable set WIF_PROVIDER       --body "$(terraform output -raw wif_provider)"
+# gh variable set CI_SERVICE_ACCOUNT --body "$(terraform output -raw ci_service_account)"
+</script>
 <script type="text/plain" id="y-top">
 name: platform-api
 on:
@@ -882,7 +1077,8 @@ function renderGotchas(){
 
 function renderAll(){
   document.body.className = cloud;
-  renderChain(); renderSetup(); renderPipeline(); renderCreds(); renderGotchas();
+  renderChain(); renderSetup(); renderPipeline();
+  $('#tfCode').innerHTML = hl(raw('tf-' + cloud)); renderCreds(); renderGotchas();
   renderSeq('seqOidc', seqOidc[cloud]); renderSeq('seqSign', seqSign()); renderSeq('seqDeploy', seqDeploy());
 }
 

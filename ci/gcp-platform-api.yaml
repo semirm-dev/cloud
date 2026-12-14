@@ -1,8 +1,15 @@
-# Reference copy of goplusplus/.github/workflows/platform-api.yaml (GCP: Artifact Registry + WIF).
-# To use it, copy into a repo's .github/workflows/. Needs examples/platform/terraform/shared/ci-identity.tf
-# applied and repo variables GCP_PROJECT_ID, WIF_PROVIDER, CI_SERVICE_ACCOUNT.
+# GCP pipeline: test -> build once -> scan -> e2e on kind -> push to Artifact Registry -> sign -> GitOps PR.
+# Reference copy of goplusplus/.github/workflows/platform-api.yaml. To use it, copy into .github/workflows/.
+#
+# Needs before the first run:
+#   - examples/platform/terraform/shared/ci-identity.tf applied (registry, WIF pool + provider, api-ci service account)
+#   - repo variables: GCP_PROJECT_ID, WIF_PROVIDER (terraform output wif_provider), CI_SERVICE_ACCOUNT (terraform output ci_service_account)
+#   - branch env/dev, and "Allow GitHub Actions to create and approve pull requests" turned on
+#   - Argo CD watching env/dev -> examples/platform/gitops/workloads/api/overlays/gke
 name: platform-api
 
+# PRs run secrets/test/build/e2e. Push to main also runs push/sign/deliver.
+# paths: the pipeline is skipped when this app didn't change.
 on:
   push:
     branches: [main]
@@ -14,6 +21,7 @@ on:
       - examples/platform/app/**
       - .github/workflows/platform-api.yaml
 
+# GITHUB_TOKEN is read-only by default; jobs that need more ask for it themselves
 permissions:
   contents: read
 
@@ -28,6 +36,8 @@ defaults:
     working-directory: examples/platform/app
 
 jobs:
+  # Fails the run if a key or token was ever committed.
+  # Credential: GITHUB_TOKEN (read PR commits). Needs: nothing in GCP.
   secrets:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -35,47 +45,57 @@ jobs:
       contents: read
       pull-requests: read   # gitleaks lists the PR's commits
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout with full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: false
-          fetch-depth: 0   # gitleaks scans the history, not just the last commit
-      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+          persist-credentials: false   # don't leave GITHUB_TOKEN in .git/config
+          fetch-depth: 0               # gitleaks scans the history, not just the last commit
+      - name: Scan for leaked secrets
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_COMMENTS: false
 
+  # Unit tests. Credential: none.
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      - name: Install Go (version from go.mod, module cache on)
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: examples/platform/app/go.mod
-      - run: go vet ./...
-      - run: go test -race ./...
+      - name: Static checks
+        run: go vet ./...
+      - name: Tests with the race detector
+        run: go test -race ./...
 
-  # the image is built once, here: e2e tests these bytes and push ships them
+  # The image is built once, here: e2e tests these bytes and push ships them.
+  # Credential: none, nothing is pushed. Needs: a Dockerfile.
   build:
     needs: [secrets, test]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: docker build -t api:ci .
+      - name: Build the image locally
+        run: docker build -t api:ci .
 
-      - name: Trivy image
+      - name: Trivy image (fail on fixable HIGH/CRITICAL CVEs)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: api:ci
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: "1"
-      - name: Trivy config
+      - name: Trivy config (Dockerfile misconfigurations)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: config
@@ -83,31 +103,40 @@ jobs:
           severity: CRITICAL,HIGH
           exit-code: "1"
 
-      - run: docker save -o ${{ runner.temp }}/api.tar api:ci
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - name: Save the image as a tar
+        run: docker save -o ${{ runner.temp }}/api.tar api:ci
+      - name: Hand the tar to the next jobs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: api-image
           path: ${{ runner.temp }}/api.tar
           retention-days: 1
 
+  # Deploys the image with the real manifests on a throwaway kind cluster and checks /readyz.
+  # Catches wrong ports, bad probes, missing env. Credential: none. Needs: the kind overlay.
   e2e:
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout (for the manifests)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - name: Download the built image
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: api-image
           path: ${{ runner.temp }}
-      - run: docker load -i ${{ runner.temp }}/api.tar
+      - name: Load it into docker
+        run: docker load -i ${{ runner.temp }}/api.tar
 
-      - uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
+      - name: Start a kind cluster
+        uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
         with:
           cluster_name: ci
-      - run: kind load docker-image api:ci --name ci
+      - name: Load the image into kind (no registry needed)
+        run: kind load docker-image api:ci --name ci
 
       - name: Deploy the kind overlay
         working-directory: examples/platform/gitops/workloads/api/overlays/kind
@@ -134,6 +163,10 @@ jobs:
           kubectl -n api get pods,events
           kubectl -n api logs deploy/api --tail=100
 
+  # Pushes the tested image to Artifact Registry. Main only; PRs and forks never get here.
+  # Credential: GitHub OIDC JWT -> Google STS (provider attribute_condition: repo, main, this workflow)
+  #   -> impersonate api-ci (workloadIdentityUser) -> 1h access token -> docker login.
+  # Needs: WIF pool + provider, api-ci with artifactregistry.writer on repo "apps", the three repo variables.
   push:
     needs: e2e
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -141,29 +174,33 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
-      id-token: write
+      id-token: write   # lets the job ask GitHub for an OIDC JWT
     outputs:
       digest: ${{ steps.push.outputs.digest }}
     env:
       IMAGE: europe-west3-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/apps/api
     steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - name: Download the tested image
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: api-image
           path: ${{ runner.temp }}
-      - id: auth
+      - name: Get GCP credentials (OIDC -> WIF -> api-ci)
+        id: auth
         uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
         with:
           workload_identity_provider: ${{ vars.WIF_PROVIDER }}
           service_account: ${{ vars.CI_SERVICE_ACCOUNT }}
-          token_format: access_token
-      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+          token_format: access_token   # also output a plain OAuth token for docker
+      - name: Log in to Artifact Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: europe-west3-docker.pkg.dev
-          username: oauth2accesstoken
+          username: oauth2accesstoken   # fixed username for token logins
           password: ${{ steps.auth.outputs.access_token }}
       # the tested image, retagged; nothing is rebuilt
-      - id: push
+      - name: Tag with the commit SHA, push, record the digest
+        id: push
         working-directory: .
         run: |
           docker load -i ${{ runner.temp }}/api.tar
@@ -172,6 +209,10 @@ jobs:
           ref=$(docker inspect --format '{{index .RepoDigests 0}}' "${IMAGE}:${GITHUB_SHA}")
           echo "digest=${ref#*@}" >> "$GITHUB_OUTPUT"
 
+  # Signs the image by digest (keyless) and attaches a signed SBOM. No signing key exists anywhere.
+  # Credential: the same WIF login (signature and SBOM are stored next to the image),
+  #   plus a GitHub JWT with aud=sigstore that Fulcio turns into a 10-minute signing cert.
+  # Needs: same as push, plus outbound access to Sigstore (fulcio, rekor).
   sign:
     needs: push
     runs-on: ubuntu-24.04
@@ -182,34 +223,40 @@ jobs:
     env:
       IMAGE: europe-west3-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/apps/api@${{ needs.push.outputs.digest }}
     steps:
-      - id: auth
+      - name: Get GCP credentials (OIDC -> WIF -> api-ci)
+        id: auth
         uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
         with:
           workload_identity_provider: ${{ vars.WIF_PROVIDER }}
           service_account: ${{ vars.CI_SERVICE_ACCOUNT }}
           token_format: access_token
-      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+      - name: Log in to Artifact Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: europe-west3-docker.pkg.dev
           username: oauth2accesstoken
           password: ${{ steps.auth.outputs.access_token }}
 
-      - uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+      - name: Generate the SBOM (CycloneDX)
+        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
         with:
           image: ${{ env.IMAGE }}
           format: cyclonedx-json
           output-file: sbom.cdx.json
 
-      - uses: sigstore/cosign-installer@7e8b541eb2e61bf99390e1afd4be13a184e9ebc5 # v3.10.1
+      - name: Install cosign
+        uses: sigstore/cosign-installer@7e8b541eb2e61bf99390e1afd4be13a184e9ebc5 # v3.10.1
       - name: Sign and attest by digest
         working-directory: .
         run: |
           cosign sign --yes "$IMAGE"
           cosign attest --yes --type cyclonedx --predicate sbom.cdx.json "$IMAGE"
 
-  # dev follows env/dev, so the PR targets it and merging it is the deploy. prod gets the same digest
-  # when env/dev is merged into env/prod.
-  # It is opened with GITHUB_TOKEN, so no workflow runs on it; checks on deploy PRs need a PAT or GitHub App token.
+  # Opens a PR that pins the new digest in the gke overlay. CI never touches the cluster:
+  # merging the PR is the deploy (Argo CD syncs env/dev), reverting it is the rollback.
+  # prod gets the same digest when env/dev is merged into env/prod.
+  # Credential: GITHUB_TOKEN (push a branch, open a PR). Needs: env/dev branch, Actions allowed to open PRs.
+  # PRs opened with GITHUB_TOKEN don't trigger workflows; checks on deploy PRs need a PAT or GitHub App token.
   deliver:
     needs: [push, sign]
     runs-on: ubuntu-24.04
@@ -221,7 +268,8 @@ jobs:
       IMAGE: europe-west3-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/apps/api
       DIGEST: ${{ needs.push.outputs.digest }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout env/dev (the branch Argo CD watches)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: env/dev
 
@@ -231,9 +279,9 @@ jobs:
           kustomize edit set image "api=${IMAGE}@${DIGEST}"
           git diff
 
-      # one branch, so a newer build updates the open PR instead of opening another.
-      # Needs "Allow GitHub Actions to create and approve pull requests" in the repo settings.
-      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+      # one branch, so a newer build updates the open PR instead of opening another
+      - name: Open or update the deploy PR
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           base: env/dev
           branch: deploy/api-dev
