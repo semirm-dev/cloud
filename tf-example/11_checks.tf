@@ -1,9 +1,13 @@
-# Only a warning if it fails. Run Terraform from an IP inside admin_cidr,
-# otherwise the API server is unreachable.
+# Only a warning if it fails. The DNS endpoint checks your Google login on
+# every request, so the check sends the same token Terraform runs with.
+data "google_client_config" "current" {}
+
 check "cluster_health" {
   data "http" "healthz" {
-    url         = "https://${module.gke_cluster.endpoint}/healthz"
-    ca_cert_pem = module.gke_cluster.ca_certificate
+    url = "https://${module.gke_cluster.dns_endpoint}/healthz"
+    request_headers = {
+      Authorization = "Bearer ${data.google_client_config.current.access_token}"
+    }
   }
 
   assert {

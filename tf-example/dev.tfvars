@@ -1,6 +1,6 @@
 project_id  = "my-dev-project"
 environment = "dev"
-admin_cidr  = "203.0.113.10/32" # Replace with your IP
+env_cidr    = "10.10.0.0/19" # 32 nodes at most
 
 node_pools = {
   system = {

@@ -8,17 +8,17 @@ Everything from [tfchtsht.md](../tfchtsht.md) in one small GCP platform: a VPC, 
 |---|---|---|
 | `terraform` + backend | `01_versions.tf` | Pins versions, keeps state in GCS |
 | `provider` + `alias` | `02_providers.tf` | EU by default, `google.us` for the DR subnet |
-| `variable` + `validation` | `03_variables.tf` | Rejects a bad environment or CIDR |
-| `locals` | `04_locals.tf` | Names, labels, reshaped service lists |
-| `data` | `04_locals.tf` | Looks up the project number for the bucket name |
+| `variable` + `validation` | `03_variables.tf` | Rejects a bad environment or `env_cidr` |
+| `locals` | `04_locals.tf` | Names, address ranges cut from `env_cidr`, reshaped service lists |
+| `data` | `04_locals.tf`, `06_gke.tf` | Looks up the project number and the KMS key from `kms/` |
 | `resource` | everywhere | |
 | `output` | `10_outputs.tf` | Prints the kubectl command, IDs, emails |
 | `module` | `06_gke.tf` -> `modules/gke_cluster/` | Cluster and node pools |
 | `ephemeral` + `*_wo` | `07_database.tf` | DB password goes to Cloud SQL and Secret Manager, not state |
 | `moved`, `import`, `removed` | `12_refactoring.tf` | Does nothing on a fresh project, see the comments |
-| `check` | `11_checks.tf` | Calls the cluster's `/healthz` after apply |
+| `check` | `11_checks.tf` | Calls the cluster's `/healthz` over the DNS endpoint after apply |
 | `for_each` | `modules/gke_cluster/main.tf`, `08_services.tf` | Node pools, service accounts |
-| `count` | `05_network.tf` | Turns Cloud NAT on or off |
+| `count` | `05_network.tf` | Turns Cloud NAT on or off, one or two static NAT IPs |
 | `for` | `04_locals.tf` | List to map, filtered list |
 | `dynamic` | `05_network.tf` | Pod and service IP ranges |
 | Ternary | `06_gke.tf`, `07_database.tf` | Small and zonal in dev, big and regional in prod |
@@ -45,20 +45,28 @@ Plan and apply after each step instead of writing it all first.
 ```bash
 terraform init -backend=false
 terraform validate
+terraform -chdir=kms init -backend=false
+terraform -chdir=kms validate
 ```
 
 ## Run it for real
 
-This costs money (GKE nodes, Cloud SQL, NAT). You need a project with billing and a GCS bucket for state. Set `project_id` and `admin_cidr` in `dev.tfvars` first.
+This costs money (GKE nodes, Cloud SQL, NAT). You need a project with billing and a GCS bucket for state. Set `project_id` in `dev.tfvars` first, and give each env its own `env_cidr` so they never overlap.
 
 ```bash
 gcloud auth application-default login
 gcloud services enable cloudresourcemanager.googleapis.com serviceusage.googleapis.com cloudbilling.googleapis.com --project <project>
 
+# The key that encrypts the cluster's Secrets. Once per env, and never destroyed.
+terraform -chdir=kms init -backend-config="bucket=<your-state-bucket>"
+terraform -chdir=kms apply -var project_id=<project> -var environment=dev
+
 terraform init -backend-config="bucket=<your-state-bucket>"
 terraform plan -var-file=dev.tfvars -out=tfplan
 terraform apply tfplan
 ```
+
+The cluster has no public IP endpoint. kubectl goes through the DNS endpoint and your Google login is checked on every request, so `kubeconfig_command` adds `--dns-endpoint`.
 
 For prod, use `prod.tfvars` and a different state bucket (`terraform init -reconfigure ...`). Don't point both at the same bucket, or prod will try to replace dev.
 
@@ -71,4 +79,6 @@ For prod, use `prod.tfvars` and a different state bucket (`terraform init -recon
 
 ## Tear it down
 
-`terraform destroy` fails on purpose because the database has `prevent_destroy`. Remove that line first. In prod, also set `deletion_protection` to false on the cluster and database and apply that before destroying.
+`terraform destroy` fails on purpose because the database has `prevent_destroy`. Remove that line first. In prod, also set `deletion_protection` and `deletion_protection_enabled` to false on the cluster and database and apply that before destroying.
+
+Leave `kms/` alone. GCP never deletes a key ring, so its name stays taken, and the next apply here picks the same key up again.

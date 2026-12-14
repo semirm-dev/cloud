@@ -8,16 +8,33 @@ resource "google_sql_database_instance" "main" {
     edition           = "ENTERPRISE" # Postgres 16 defaults to ENTERPRISE_PLUS, which rejects db-custom tiers
     tier              = local.is_prod ? "db-custom-4-16384" : "db-custom-1-3840"
     availability_type = local.is_prod ? "REGIONAL" : "ZONAL"
-    user_labels       = local.common_labels
+    disk_autoresize   = true
+
+    deletion_protection_enabled = local.is_prod # API-level: also blocks deletes from the console and gcloud
+
+    insights_config {
+      query_insights_enabled = true # slow-query and load breakdown, free on Enterprise
+    }
 
     ip_configuration {
       ipv4_enabled    = false
       private_network = google_compute_network.vpc.id
+      ssl_mode        = "ENCRYPTED_ONLY"
     }
 
     backup_configuration {
       enabled                        = true
-      point_in_time_recovery_enabled = local.is_prod
+      point_in_time_recovery_enabled = true
+      start_time                     = "02:00"
+
+      backup_retention_settings {
+        retained_backups = local.is_prod ? 30 : 7 # daily, so days
+      }
+    }
+
+    maintenance_window {
+      day  = 7
+      hour = 3
     }
   }
 
@@ -52,7 +69,6 @@ resource "google_sql_user" "app_user" {
 # Without this copy nobody would ever know the password
 resource "google_secret_manager_secret" "db_pass" {
   secret_id = "${local.name_prefix}-db-password"
-  labels    = local.common_labels
 
   replication {
     auto {}

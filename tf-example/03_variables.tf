@@ -19,22 +19,13 @@ variable "environment" {
   }
 }
 
-variable "admin_cidr" {
-  description = "CIDR allowed to reach the Kubernetes API (your office/VPN/home IP)"
+variable "env_cidr" {
+  description = "One block (/12 to /19) per environment, cut up in 04_locals.tf. Give each env its own so they can be peered later."
   type        = string
 
   validation {
-    condition     = can(cidrhost(var.admin_cidr, 0))
-    error_message = "admin_cidr must be a valid CIDR, e.g. 203.0.113.10/32."
-  }
-}
-
-variable "secondary_ranges" {
-  description = "Secondary subnet ranges. GKE needs the keys pods and services."
-  type        = map(string)
-  default = {
-    pods     = "10.16.0.0/16"
-    services = "10.17.0.0/20"
+    condition     = can(cidrhost(var.env_cidr, 0)) && try(tonumber(split("/", var.env_cidr)[1]) >= 12 && tonumber(split("/", var.env_cidr)[1]) <= 19, false)
+    error_message = "env_cidr must be a CIDR from /12 to /19, e.g. 10.10.0.0/19."
   }
 }
 
@@ -45,7 +36,7 @@ variable "enable_cloud_nat" {
 }
 
 variable "node_pools" {
-  description = "Map of GKE node pool configurations (min/max are per zone)"
+  description = "Map of GKE node pool configurations (min/max are totals across all zones)"
   type = map(object({
     machine_type = string
     min_nodes    = number

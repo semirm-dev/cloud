@@ -6,12 +6,8 @@ output "location" {
   value = google_container_cluster.primary.location
 }
 
-output "endpoint" {
-  value = google_container_cluster.primary.endpoint
-}
-
-output "ca_certificate" {
-  value = base64decode(google_container_cluster.primary.master_auth[0].cluster_ca_certificate)
+output "dns_endpoint" {
+  value = google_container_cluster.primary.control_plane_endpoints_config[0].dns_endpoint_config[0].endpoint
 }
 
 output "workload_pool" {

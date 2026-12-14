@@ -28,19 +28,27 @@ variable "subnet_id" {
   type        = string
 }
 
-variable "admin_cidr" {
-  type = string
+variable "maintenance_recurrence" {
+  description = "RRULE for the upgrade window, e.g. FREQ=WEEKLY;BYDAY=SA,SU"
+  type        = string
+}
+
+variable "kms_key_id" {
+  description = "KMS key that encrypts Kubernetes Secrets"
+  type        = string
+}
+
+variable "node_tag" {
+  description = "Network tag on every node, for firewall rules"
+  type        = string
 }
 
 variable "node_pools" {
+  description = "min/max are totals across all zones"
   type = map(object({
     machine_type = string
     min_nodes    = number
     max_nodes    = number
     spot         = optional(bool, false)
   }))
-}
-
-variable "labels" {
-  type = map(string)
 }
