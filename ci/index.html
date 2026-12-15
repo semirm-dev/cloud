@@ -528,7 +528,10 @@ test:
     - uses: actions/setup-go@<sha>
       with:
         go-version-file: app/go.mod   # also caches modules
-    - run: go vet ./...
+    - uses: golangci/golangci-lint-action@<sha>   # includes go vet
+      with:
+        version: v2.16.0
+        working-directory: app
     - run: go test -race ./...
 </script>
 <script type="text/plain" id="y-build">
@@ -812,7 +815,7 @@ const setup = {
 
 const jobs = [
   {id:'secrets', t:'secrets', d:'gitleaks', cred:'gh', zone:'all'},
-  {id:'test', t:'test', d:'vet + race tests', cred:'none', zone:'all'},
+  {id:'test', t:'test', d:'lint + race tests', cred:'none', zone:'all'},
   {id:'build', t:'build', d:'docker + Trivy', cred:'none', zone:'all'},
   {id:'e2e', t:'e2e', d:'kind + /readyz', cred:'none', zone:'all'},
   {id:'push', t:'push', d:'OIDC → registry', cred:'cloud', zone:'main'},
@@ -840,11 +843,11 @@ const info = {
     fails:['A real secret in history → rotate the key first, <i>then</i> rewrite history.'],
     y:'y-secrets'},
   test:{
-    what:'<code>go vet</code> + <code>go test -race</code>. Cheapest feedback first.',
+    what:'<code>golangci-lint</code> (includes <code>go vet</code>) + <code>go test -race</code>. Cheapest feedback first.',
     when:'Every PR and push.',
     cred:'None. It doesn\'t talk to anything.',
     req:['<code>go.mod</code> in the app directory (setup-go reads the Go version from it and caches modules).'],
-    fails:['Data races, failing tests.'],
+    fails:['Lint findings, data races, failing tests.'],
     y:'y-test'},
   build:{
     what:'Builds the image <b>once</b>, locally (not pushed). Trivy fails the job on fixable HIGH/CRITICAL CVEs. The image is saved as a tar artifact so e2e and push use the <i>exact same bytes</i>.',
