@@ -288,3 +288,93 @@ jobs:
             Commit: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
             Scanned with Trivy before push, tested on kind, signed with cosign, SBOM attested.
           labels: deploy
+
+  # OPTIONAL, off by default: publish a Helm chart for the api to ECR.
+  #
+  # You don't need this today. The api is deployed with Kustomize, and Argo CD reads it straight from git.
+  # A chart that lives in this repo doesn't need it either: Argo CD can render a chart from a git folder.
+  # Turn it on when:
+  #   - many services share one chart, so it needs versions they can each pin
+  #   - other teams or repos install the api
+  #
+  # The chart has its own version and is only published when that changes, not on every app build. The image
+  # digest still goes through the deploy PR. To roll out a chart, change targetRevision in the Argo CD Application.
+  #
+  # To turn it on, remove the leading "# " from every line below, then you need:
+  #   - the chart in examples/platform-aws/charts/api, and that path added to both "paths" lists above
+  #   - an ECR repo "charts/api" with immutable tags, and push + read on it for the api-ci role: today it can
+  #     only push to "apps/api"
+  #   - read access to the chart repo for Argo CD, which is separate from the nodes' access to images
+#
+#   # Checks the chart. Credential: none.
+#   chart:
+#     runs-on: ubuntu-24.04   # helm is preinstalled
+#     timeout-minutes: 10
+#     defaults:
+#       run:
+#         shell: bash   # turns on pipefail
+#         working-directory: .
+#     env:
+#       CHART: examples/platform-aws/charts/api
+#     steps:
+#       - name: Checkout with full history
+#         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+#         with:
+#           persist-credentials: false
+#           fetch-depth: 0   # to compare with main
+#       - name: A changed chart needs a new version
+#         if: github.event_name == 'pull_request'
+#         run: |
+#           git diff --quiet origin/main HEAD -- "$CHART" && exit 0
+#           old=$(git show "origin/main:$CHART/Chart.yaml" 2>/dev/null | awk '/^version:/ {print $2}' || true)
+#           new=$(awk '/^version:/ {print $2}' "$CHART/Chart.yaml")
+#           [ "$old" != "$new" ] || { echo "::error::bump version in $CHART/Chart.yaml"; exit 1; }
+#       - name: Lint
+#         run: helm lint "$CHART" --strict
+#       # CRDs like HTTPRoute have no built-in schema and are skipped
+#       - name: Render and check against the Kubernetes schemas
+#         run: |
+#           helm template api "$CHART" |
+#             docker run --rm -i ghcr.io/yannh/kubeconform:v0.6.7 -strict -summary -ignore-missing-schemas
+#
+#   # Pushes the chart as an OCI artifact, if this version isn't there yet. Main only.
+#   # Credential: the same AWS login as push.
+#   publish-chart:
+#     needs: chart
+#     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+#     runs-on: ubuntu-24.04
+#     timeout-minutes: 10
+#     permissions:
+#       contents: read
+#       id-token: write
+#     defaults:
+#       run:
+#         shell: bash
+#         working-directory: .
+#     env:
+#       CHART: examples/platform-aws/charts/api
+#     steps:
+#       - name: Checkout
+#         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+#         with:
+#           persist-credentials: false
+#       - name: Get AWS credentials (OIDC -> assume api-ci)
+#         uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+#         with:
+#           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+#           aws-region: ${{ vars.AWS_REGION }}
+#       - name: Log in to ECR
+#         id: ecr
+#         uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47 # v2.2.1
+#       - name: Package and push
+#         env:
+#           REGISTRY: ${{ steps.ecr.outputs.registry }}/charts   # helm adds the chart name: charts/api
+#         run: |
+#           aws ecr get-login-password | helm registry login "${REGISTRY%%/*}" -u AWS --password-stdin
+#           version=$(awk '/^version:/ {print $2}' "$CHART/Chart.yaml")
+#           if helm show chart "oci://$REGISTRY/api" --version "$version" >/dev/null 2>&1; then
+#             echo "chart $version is already published"
+#             exit 0
+#           fi
+#           helm package "$CHART" -d "$RUNNER_TEMP"
+#           helm push "$RUNNER_TEMP/api-$version.tgz" "oci://$REGISTRY"
