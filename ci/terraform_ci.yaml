@@ -158,7 +158,7 @@ jobs:
     needs: plan
     if: github.event_name == 'push' && needs.plan.outputs.changes == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90   # includes up to 15 for retrying the state upload
     environment: production
     permissions:
       contents: read
@@ -185,8 +185,9 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
       - name: Init
         run: terraform init -input=false -lockfile=readonly
+      # exec: a cancelled job signals Terraform itself, not the shell, so it can try to save its state
       - name: Apply
-        run: terraform apply -input=false -no-color -lock-timeout=5m tfplan
+        run: exec terraform apply -input=false -no-color -lock-timeout=5m tfplan
 
       # errored.tfstate only exists if Terraform couldn't upload the state. Without it, Terraform
       # forgets what this run created. Log in again, as expired credentials may be the cause.
@@ -199,7 +200,13 @@ jobs:
       - name: Retry the state upload
         id: retry
         if: always() && hashFiles('infra/prod/errored.tfstate') != ''
-        run: terraform state push -lock-timeout=5m errored.tfstate
+        run: |
+          for i in {1..10}; do
+            terraform state push -lock-timeout=30s errored.tfstate && exit 0
+            echo "Attempt $i of 10 failed"
+            sleep 60
+          done
+          exit 1
 
       # Last resort, recover by hand: "Stuck Lock" and "State Doesn't Match Reality" in tfchtsht.md.
       # State holds secrets and anyone who can read the repo can download artifacts, so encrypt it.
