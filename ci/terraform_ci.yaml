@@ -8,6 +8,10 @@
 #   - IAM trust policies, matched on the OIDC "sub" claim:
 #       plan role (read-only + state read):  repo:ORG/REPO:pull_request and repo:ORG/REPO:ref:refs/heads/main
 #       apply role:                          repo:ORG/REPO:environment:production, nothing else
+#   - .github/state-recovery.crt, to encrypt a state that couldn't be uploaded. Create it once, commit only
+#     the .crt and keep the .key outside GitHub:
+#       openssl req -x509 -newkey rsa:4096 -days 3650 -subj "/CN=terraform-state-recovery" \
+#         -keyout state-recovery.key -out state-recovery.crt
 name: terraform
 
 on:
@@ -183,3 +187,33 @@ jobs:
         run: terraform init -input=false -lockfile=readonly
       - name: Apply
         run: terraform apply -input=false -no-color -lock-timeout=5m tfplan
+
+      # errored.tfstate only exists if Terraform couldn't upload the state. Without it, Terraform
+      # forgets what this run created. Log in again, as expired credentials may be the cause.
+      - name: Log in again to save the state
+        if: always() && hashFiles('infra/prod/errored.tfstate') != ''
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.AWS_TF_APPLY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Retry the state upload
+        id: retry
+        if: always() && hashFiles('infra/prod/errored.tfstate') != ''
+        run: terraform state push -lock-timeout=5m errored.tfstate
+
+      # Last resort, recover by hand: "Stuck Lock" and "State Doesn't Match Reality" in tfchtsht.md.
+      # State holds secrets and anyone who can read the repo can download artifacts, so encrypt it.
+      - name: Encrypt the unsaved state
+        id: encrypt
+        if: always() && hashFiles('infra/prod/errored.tfstate') != '' && steps.retry.outcome != 'success'
+        run: |
+          openssl cms -encrypt -binary -aes256 -outform DER -in errored.tfstate \
+            -out errored.tfstate.enc "$GITHUB_WORKSPACE/.github/state-recovery.crt"
+      - name: Keep the encrypted state
+        if: always() && steps.encrypt.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: errored-tfstate
+          path: ${{ env.TF_WORKING_DIR }}/errored.tfstate.enc
+          retention-days: 7
+          overwrite: true   # for re-runs

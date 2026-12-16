@@ -419,6 +419,8 @@ Back up the state first, and always read a fresh `plan` before applying again:
 terraform state pull > backup.tfstate # can contain secrets, don't commit it
 ```
 
+**When is the state saved?** In memory after each resource, to the backend about every 20 seconds (older versions: only at the end), and once more when the apply ends, even if it failed. So a normal error keeps the state correct, but a hard kill can lose the latest changes.
+
 ### 1. Half Applied, Half Failed
 * **How it happens:** Terraform has no transactions and doesn't roll back. A missing permission, quota, timeout or rejected value stops it partway.
 * **State:** Usually fine, Terraform records what succeeded.
@@ -434,10 +436,19 @@ terraform plan
 ```
 
 ### 3. State Doesn't Match Reality
-* **How it happens:** Terraform was killed after the cloud created a resource but before saving it, the state upload failed, or someone changed things by hand. Often shows up as "resource already exists".
+* **How it happens:** Terraform was killed after the cloud created a resource but before saving it, the state upload failed, or someone changed things by hand. Often shows up as "resource already exists", but resources without unique names (like VMs with generated IDs) just get created twice. Check the cloud's audit log for what the run created.
 * **Fix:**
   * Resource exists but isn't in state: use an `import` block (Part 1, section 10) or `terraform import`.
-  * State upload failed: Terraform leaves `errored.tfstate` in the working directory, so run `terraform state push errored.tfstate`.
+  * State upload failed: Terraform leaves `errored.tfstate` in the working directory, so run `terraform state push errored.tfstate`. In CI the file disappears with the runner, so `ci/terraform_ci.yaml` retries the push and, if that fails too, keeps an encrypted copy as the `errored-tfstate` artifact for 7 days. To recover from it:
+
+    ```bash
+    # In the stack's directory, after terraform init, with no apply running.
+    # Clear the stuck lock first if there is one.
+    openssl cms -decrypt -binary -inform DER -in errored.tfstate.enc -inkey state-recovery.key -out errored.tfstate
+    terraform state push errored.tfstate
+    terraform plan
+    rm errored.tfstate # holds secrets
+    ```
   * State file is damaged: restore an older version from the bucket, then `plan` and import what's missing.
 
 ### How to Avoid It
