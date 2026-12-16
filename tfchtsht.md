@@ -409,3 +409,38 @@ resource "google_sql_database_instance" "prod_db" {
   }
 }
 ```
+---
+
+## Part 3: When an Apply Goes Wrong
+
+Back up the state first, and always read a fresh `plan` before applying again:
+
+```bash
+terraform state pull > backup.tfstate # can contain secrets, don't commit it
+```
+
+### 1. Half Applied, Half Failed
+* **How it happens:** Terraform has no transactions and doesn't roll back. A missing permission, quota, timeout or rejected value stops it partway.
+* **State:** Usually fine, Terraform records what succeeded.
+* **Fix:** Fix the cause, then run `plan` and `apply` again. It continues with what's missing. Resources that were created but failed during setup may be marked *tainted* and get replaced, so check the plan.
+
+### 2. Stuck Lock
+* **How it happens:** The process was killed before it could unlock: cancelled CI job, runner out of memory, lost connection.
+* **Fix:** Make sure nobody is really running it, then:
+
+```bash
+terraform force-unlock <LOCK_ID> # the ID is in the error message
+terraform plan
+```
+
+### 3. State Doesn't Match Reality
+* **How it happens:** Terraform was killed after the cloud created a resource but before saving it, the state upload failed, or someone changed things by hand. Often shows up as "resource already exists".
+* **Fix:**
+  * Resource exists but isn't in state: use an `import` block (Part 1, section 10) or `terraform import`.
+  * State upload failed: Terraform leaves `errored.tfstate` in the working directory, so run `terraform state push errored.tfstate`.
+  * State file is damaged: restore an older version from the bucket, then `plan` and import what's missing.
+
+### How to Avoid It
+* Remote state with locking, and versioning turned on for the bucket.
+* Apply only from CI, one run at a time, and never kill an apply midway.
+* Keep states small, so one failure affects less.
