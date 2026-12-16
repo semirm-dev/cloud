@@ -272,3 +272,66 @@ How Inbound User Traffic Actually Enters (If Not Through NAT)?
 Because Cloud NAT blocks unsolicited inbound connections, cloud architectures split ingress and egress into two completely separate paths:
 - Outbound Traffic (Egress): Private Pods/VMs -> Cloud NAT -> External Internet
 - Inbound Traffic (Ingress): Internet Users -> Cloud Load Balancer (which holds a public IP and TLS certificate) -> Private GKE Pods/VMs (10.10.x.x / 10.20.x.x)
+
+
+-----------------------------
+
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: payments-api-pdb
+  namespace: prod
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: payments-api
+
+
+------------------------------
+
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: team-payments-quota
+  namespace: team-payments
+spec:
+  hard:
+    requests.cpu: "16"
+    requests.memory: 32Gi
+    limits.cpu: "32"
+    limits.memory: 64Gi
+    pods: "50"
+
+------------------------------
+
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: default-container-limits
+  namespace: team-payments
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        cpu: 250m
+        memory: 256Mi
+      default:
+        cpu: "1"
+        memory: 1Gi
+      max:
+        cpu: "4"
+        memory: 8Gi
+
+------------------------------
+
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: tier-1-critical
+value: 100000
+globalDefault: false
+preemptionPolicy: PreemptLowerPriority
+description: "Customer-facing critical services"
+
+------------------------------
