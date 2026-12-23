@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1430" viewBox="0 0 2200 1430" font-family="'Segoe UI',Inter,'Noto Sans','DejaVu Sans',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<rect width="2200" height="1430" fill="#fff"/>
+<text x="40" y="58" font-size="45" font-weight="700" text-anchor="start" fill="#1e293b">GCP traffic rules: firewall, load balancer, NAT in Terraform</text>
+<text x="2160" y="56" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">purple = Terraform resource</text>
+<rect x="40" y="80" width="2120" height="262" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<text x="64" y="116" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">One request, every check in order</text>
+<text x="2136" y="116" font-size="20" font-weight="400" text-anchor="end" fill="#64748b">firewall rules are checked at the VM, not at the subnet</text>
+<rect x="400" y="134" width="720" height="194" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray=""/>
+<text x="444" y="160" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Google&#x27;s edge</text>
+<rect x="1290" y="134" width="840" height="194" rx="12" fill="#e4ecfd" stroke="#7c9ce8" stroke-width="1.5" stroke-dasharray=""/>
+<text x="1334" y="160" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Your VPC</text>
+<path d="M148 196H490" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M548 196H740" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M798 196H980" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1038 196H1260" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1318 196H1610" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1668 196H1960" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="94.0" y="170.0" width="52" height="52" rx="13" fill="#475569"/><g transform="translate(120 196) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="7"/><path d="M-13 14c0-16 26-16 26 0z"/></g>
+<text x="120" y="246" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">Users</text>
+<text x="120" y="268" font-size="18" font-weight="400" text-anchor="middle" fill="#64748b"></text>
+<rect x="494.0" y="170.0" width="52" height="52" rx="13" fill="#0f766e"/><g transform="translate(520 196) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/></g>
+<text x="520" y="246" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">Cloud Armor</text>
+<text x="520" y="268" font-size="18" font-weight="400" text-anchor="middle" fill="#64748b">blocks bad requests</text>
+<rect x="744.0" y="170.0" width="52" height="52" rx="13" fill="#7c3aed"/><g transform="translate(770 196) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
+<text x="770" y="246" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">Load balancer</text>
+<text x="770" y="268" font-size="18" font-weight="400" text-anchor="middle" fill="#64748b">ends HTTPS</text>
+<rect x="984.0" y="170.0" width="52" height="52" rx="13" fill="#7c3aed"/><g transform="translate(1010 196) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="16"/><circle r="9"/><circle r="2"/></g>
+<text x="1010" y="246" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">Backend service</text>
+<text x="1010" y="268" font-size="18" font-weight="400" text-anchor="middle" fill="#64748b">picks a healthy VM</text>
+<rect x="1264.0" y="170.0" width="52" height="52" rx="13" fill="#7c3aed"/><g transform="translate(1290 196) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 12V4c0-6 5-6 14-6s14-4 14-10M9-8l5-5 5 5M-14 4v-16M-19-8l5-5 5 5"/></g>
+<rect x="1220.0" y="226" width="140" height="50" rx="7" fill="#fff" stroke="#cbd5e1" stroke-width="1" stroke-dasharray=""/>
+<text x="1290" y="246" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">Route</text>
+<text x="1290" y="268" font-size="18" font-weight="400" text-anchor="middle" fill="#64748b">to the subnet</text>
+<rect x="1614.0" y="170.0" width="52" height="52" rx="13" fill="#c81e1e"/><g transform="translate(1640 196) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
+<text x="1640" y="246" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">Firewall rule</text>
+<text x="1640" y="268" font-size="18" font-weight="400" text-anchor="middle" fill="#64748b">8080 from Google, to tag app</text>
+<rect x="1964.0" y="170.0" width="52" height="52" rx="13" fill="#e8710a"/><g transform="translate(1990 196) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
+<text x="1990" y="246" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">VM</text>
+<text x="1990" y="268" font-size="18" font-weight="400" text-anchor="middle" fill="#64748b">listens on 8080</text>
+<path d="M1990 304H122" fill="none" stroke="#475569" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="120" y="290" font-size="20" font-weight="700" text-anchor="middle" fill="#475569">reply</text>
+<rect x="1578" y="289" width="124" height="30" rx="7" fill="#fff" stroke="#c81e1e" stroke-width="1.5" stroke-dasharray=""/>
+<text x="1640" y="310" font-size="18" font-weight="700" text-anchor="middle" fill="#c81e1e">automatic</text>
+<text x="64" y="379" font-size="23" font-weight="700" text-anchor="start" fill="#1e293b">What you want</text>
+<circle cx="336" cy="371" r="15" fill="#1e293b"/>
+<text x="336" y="378" font-size="20" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="360" y="379" font-size="23" font-weight="700" fill="#1e293b">Create it<tspan font-size="20" font-weight="400" fill="#64748b"> · the main piece</tspan></text>
+<circle cx="798" cy="371" r="15" fill="#1e293b"/>
+<text x="798" y="378" font-size="20" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="822" y="379" font-size="23" font-weight="700" fill="#1e293b">Add the detail<tspan font-size="20" font-weight="400" fill="#64748b"> · who, what, where</tspan></text>
+<circle cx="1260" cy="371" r="15" fill="#1e293b"/>
+<text x="1260" y="378" font-size="20" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="1284" y="379" font-size="23" font-weight="700" fill="#1e293b">Connect it<tspan font-size="20" font-weight="400" fill="#64748b"> · to your VMs</tspan></text>
+<circle cx="1722" cy="371" r="15" fill="#1e293b"/>
+<text x="1722" y="378" font-size="20" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<text x="1746" y="379" font-size="23" font-weight="700" fill="#1e293b">What you get<tspan font-size="20" font-weight="400" fill="#64748b"> · the result</tspan></text>
+<rect x="40" y="394" width="2120" height="175" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="455.5" width="52" height="52" rx="13" fill="#7c3aed"/><g transform="translate(84 481.5) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
+<text x="120" y="476.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Let users in</text>
+<text x="120" y="502.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">HTTPS, port 443</text>
+<rect x="320" y="400" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M760 481.5H781" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="336" y="426" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_compute_backend_service</text>
+<text x="336" y="451" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">name                  = <tspan font-weight="700" fill="#1e293b">app</tspan></text>
+<text x="336" y="476" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">load_balancing_scheme = <tspan font-weight="700" fill="#1e293b">EXTERNAL_MANAGED</tspan></text>
+<text x="336" y="501" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">backend.group         = <tspan font-weight="700" fill="#1e293b">app VM group</tspan></text>
+<text x="336" y="526" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">health_checks         = <tspan font-weight="700" fill="#1e293b">app, on /healthz</tspan></text>
+<text x="336" y="551" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">security_policy       = <tspan font-weight="700" fill="#1e293b">waf (Cloud Armor)</tspan></text>
+<rect x="782" y="400" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1222 481.5H1243" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="798" y="426" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_compute_url_map</text>
+<text x="798" y="451" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">name            = <tspan font-weight="700" fill="#1e293b">web</tspan></text>
+<text x="798" y="476" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">default_service = <tspan font-weight="700" fill="#1e293b">app</tspan></text>
+<text x="798" y="501" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Add host and path rules here.</text>
+<rect x="1244" y="400" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1684 481.5H1705" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1260" y="426" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_compute_target_https_proxy</text>
+<text x="1260" y="451" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">url_map          = <tspan font-weight="700" fill="#1e293b">web</tspan></text>
+<text x="1260" y="476" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">ssl_certificates = <tspan font-weight="700" fill="#1e293b">shop-cert</tspan></text>
+<text x="1260" y="501" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_compute_global_forwarding_rule</text>
+<text x="1260" y="526" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">target           = <tspan font-weight="700" fill="#1e293b">web</tspan></text>
+<text x="1260" y="551" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">port_range       = <tspan font-weight="700" fill="#1e293b">443</tspan></text>
+<rect x="1706" y="400" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="426" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">One public IP for the whole world</text>
+<text x="1722" y="451" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">HTTPS ends at the load balancer.</text>
+<text x="1722" y="476" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">VMs get HTTP on 8080, no public IP.</text>
+<rect x="40" y="577" width="2120" height="175" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="638.5" width="52" height="52" rx="13" fill="#c81e1e"/><g transform="translate(84 664.5) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
+<text x="120" y="659.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Load balancer</text>
+<text x="120" y="685.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">to app, port 8080</text>
+<rect x="320" y="583" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M760 664.5H781" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="336" y="609" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_compute_firewall</text>
+<text x="336" y="634" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">name      = <tspan font-weight="700" fill="#1e293b">allow-lb</tspan></text>
+<text x="336" y="659" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">network   = <tspan font-weight="700" fill="#1e293b">main</tspan></text>
+<text x="336" y="684" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">direction = <tspan font-weight="700" fill="#1e293b">INGRESS</tspan></text>
+<text x="336" y="709" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">allow     = <tspan font-weight="700" fill="#1e293b">tcp, 8080</tspan></text>
+<rect x="782" y="583" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1222 664.5H1243" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="798" y="609" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Same resource</text>
+<text x="798" y="634" font-size="14.9" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">source_ranges = <tspan font-weight="700" fill="#1e293b">130.211.0.0/22, 35.191.0.0/16</tspan></text>
+<text x="798" y="659" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">target_tags   = <tspan font-weight="700" fill="#1e293b">app</tspan></text>
+<text x="798" y="684" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Google&#x27;s own ranges, always these two.</text>
+<rect x="1244" y="583" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1684 664.5H1705" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1260" y="609" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_compute_instance_template</text>
+<text x="1260" y="634" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">name = <tspan font-weight="700" fill="#1e293b">app</tspan></text>
+<text x="1260" y="659" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">tags = <tspan font-weight="700" fill="#1e293b">app</tspan></text>
+<text x="1260" y="684" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">The tag is the only link to the rule.</text>
+<rect x="1706" y="583" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="609" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Only the load balancer reaches the app</text>
+<text x="1722" y="634" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Health checks use the same ranges, so</text>
+<text x="1722" y="659" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">without this rule every VM is unhealthy.</text>
+<rect x="40" y="760" width="2120" height="175" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="821.5" width="52" height="52" rx="13" fill="#c81e1e"/><g transform="translate(84 847.5) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
+<text x="120" y="842.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">App to cache</text>
+<text x="120" y="868.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">port 6379</text>
+<rect x="320" y="766" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M760 847.5H781" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="336" y="792" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_compute_firewall</text>
+<text x="336" y="817" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">name      = <tspan font-weight="700" fill="#1e293b">allow-cache</tspan></text>
+<text x="336" y="842" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">network   = <tspan font-weight="700" fill="#1e293b">main</tspan></text>
+<text x="336" y="867" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">direction = <tspan font-weight="700" fill="#1e293b">INGRESS</tspan></text>
+<text x="336" y="892" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">allow     = <tspan font-weight="700" fill="#1e293b">tcp, 6379</tspan></text>
+<rect x="782" y="766" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1222 847.5H1243" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="798" y="792" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Same resource</text>
+<text x="798" y="817" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">source_tags = <tspan font-weight="700" fill="#1e293b">app</tspan></text>
+<text x="798" y="842" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">target_tags = <tspan font-weight="700" fill="#1e293b">cache</tspan></text>
+<text x="798" y="867" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Like naming a security group as source.</text>
+<rect x="1244" y="766" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1684 847.5H1705" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1260" y="792" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_compute_instance</text>
+<text x="1260" y="817" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">name = <tspan font-weight="700" fill="#1e293b">cache</tspan></text>
+<text x="1260" y="842" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">tags = <tspan font-weight="700" fill="#1e293b">cache</tspan></text>
+<rect x="1706" y="766" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="792" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Any VM tagged app can connect</text>
+<text x="1722" y="817" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Works across subnets and zones.</text>
+<text x="1722" y="842" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">New VMs get access by their tag.</text>
+<rect x="40" y="943" width="2120" height="175" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="1004.5" width="52" height="52" rx="13" fill="#2f5fd0"/><g transform="translate(84 1030.5) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="120" y="1025.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">App to Cloud SQL</text>
+<text x="120" y="1051.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">port 5432</text>
+<rect x="320" y="949" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M760 1030.5H781" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="336" y="975" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_compute_global_address</text>
+<text x="336" y="1000" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">name          = <tspan font-weight="700" fill="#1e293b">google-services</tspan></text>
+<text x="336" y="1025" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">purpose       = <tspan font-weight="700" fill="#1e293b">VPC_PEERING</tspan></text>
+<text x="336" y="1050" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">address_type  = <tspan font-weight="700" fill="#1e293b">INTERNAL</tspan></text>
+<text x="336" y="1075" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">prefix_length = <tspan font-weight="700" fill="#1e293b">20</tspan></text>
+<text x="336" y="1100" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">network       = <tspan font-weight="700" fill="#1e293b">main</tspan></text>
+<rect x="782" y="949" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1222 1030.5H1243" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="798" y="975" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_service_networking_connection</text>
+<text x="798" y="1000" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">network = <tspan font-weight="700" fill="#1e293b">main</tspan></text>
+<text x="798" y="1025" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">service = <tspan font-weight="700" fill="#1e293b">servicenetworking.googleapis.com</tspan></text>
+<text x="798" y="1050" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">reserved_peering_ranges = <tspan font-weight="700" fill="#1e293b">google-services</tspan></text>
+<rect x="1244" y="949" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1684 1030.5H1705" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1260" y="975" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_sql_database_instance</text>
+<text x="1260" y="1000" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">name            = <tspan font-weight="700" fill="#1e293b">orders</tspan></text>
+<text x="1260" y="1025" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">settings.ip_configuration</text>
+<text x="1260" y="1050" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">ipv4_enabled    = <tspan font-weight="700" fill="#1e293b">false</tspan></text>
+<text x="1260" y="1075" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">private_network = <tspan font-weight="700" fill="#1e293b">main</tspan></text>
+<rect x="1706" y="949" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="975" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">A private IP in 10.100.0.0/20</text>
+<text x="1722" y="1000" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Your inbound rules do not apply to it.</text>
+<text x="1722" y="1025" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Limit it with outbound rules on the app:</text>
+<text x="1722" y="1050" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">allow 5432 to that range, deny the rest.</text>
+<rect x="40" y="1126" width="2120" height="175" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="1187.5" width="52" height="52" rx="13" fill="#7c3aed"/><g transform="translate(84 1213.5) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-16-10h10v20h-10M-6 0h21M8-7l8 7-8 7"/></g>
+<text x="120" y="1208.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Out to internet</text>
+<text x="120" y="1234.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">no public IP on VMs</text>
+<rect x="320" y="1132" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M760 1213.5H781" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="336" y="1158" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_compute_subnetwork</text>
+<text x="336" y="1183" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">name                     = <tspan font-weight="700" fill="#1e293b">app</tspan></text>
+<text x="336" y="1208" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">ip_cidr_range            = <tspan font-weight="700" fill="#1e293b">10.10.0.0/20</tspan></text>
+<text x="336" y="1233" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">network                  = <tspan font-weight="700" fill="#1e293b">main</tspan></text>
+<text x="336" y="1258" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">private_ip_google_access = <tspan font-weight="700" fill="#1e293b">true</tspan></text>
+<rect x="782" y="1132" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1222 1213.5H1243" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="798" y="1158" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_compute_router</text>
+<text x="798" y="1183" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">name    = <tspan font-weight="700" fill="#1e293b">main</tspan></text>
+<text x="798" y="1208" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">network = <tspan font-weight="700" fill="#1e293b">main</tspan></text>
+<text x="798" y="1233" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">region  = <tspan font-weight="700" fill="#1e293b">europe-west1</tspan></text>
+<text x="798" y="1258" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Only a holder for the NAT.</text>
+<rect x="1244" y="1132" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1684 1213.5H1705" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1260" y="1158" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_compute_router_nat</text>
+<text x="1260" y="1183" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">router = <tspan font-weight="700" fill="#1e293b">main</tspan></text>
+<text x="1260" y="1208" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">nat_ip_allocate_option = <tspan font-weight="700" fill="#1e293b">AUTO_ONLY</tspan></text>
+<text x="1260" y="1233" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">source_subnetwork_ip_ranges_to_nat = <tspan font-weight="700" fill="#1e293b"></tspan></text>
+<text x="1260" y="1258" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">    <tspan font-weight="700" fill="#1e293b">LIST_OF_SUBNETWORKS</tspan></text>
+<text x="1260" y="1283" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">subnetwork.name = <tspan font-weight="700" fill="#1e293b">app</tspan></text>
+<rect x="1706" y="1132" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="1158" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Outbound only, replies come back</text>
+<text x="1722" y="1183" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">No route to add: a new VPC already has</text>
+<text x="1722" y="1208" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">0.0.0.0/0. Google APIs skip the NAT.</text>
+<text x="40" y="1362" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">IDs are shortened to names, and some required arguments are left out. A VPC denies all inbound until a rule allows it, and allows all outbound until a rule denies it.</text>
+<text x="40" y="1398" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">Timeout? Check the tag on the VM, then the firewall rule. 502 or 503 from the load balancer: check allow-lb and the health check. Add a logged deny-all rule at priority 65534 to see blocks.</text>
+</svg>
