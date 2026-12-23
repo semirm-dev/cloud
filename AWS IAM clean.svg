@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1430" viewBox="0 0 2200 1430" font-family="'Segoe UI',Inter,'Noto Sans','DejaVu Sans',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<rect width="2200" height="1430" fill="#fff"/>
+<text x="40" y="58" font-size="45" font-weight="700" text-anchor="start" fill="#1e293b">AWS IAM: who can do what</text>
+<rect x="40" y="80" width="1430" height="235" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<text x="64" y="118" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">What each one does</text>
+<text x="1446" y="116" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">Terraform resources</text>
+<text x="64" y="150" font-size="19" font-weight="700" text-anchor="start" fill="#7c3aed">aws_iam_role</text>
+<text x="410" y="150" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">creates a role, a standalone object to reuse</text>
+<text x="64" y="176" font-size="19" font-weight="700" text-anchor="start" fill="#7c3aed">aws_iam_policy</text>
+<text x="410" y="176" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">creates a policy, a standalone object to reuse</text>
+<text x="64" y="202" font-size="19" font-weight="700" text-anchor="start" fill="#7c3aed">aws_iam_role_policy_attachment</text>
+<text x="410" y="202" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">attaches an existing policy to an existing role</text>
+<text x="64" y="228" font-size="19" font-weight="700" text-anchor="start" fill="#7c3aed">aws_iam_role_policy</text>
+<text x="410" y="228" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">creates a policy inside a role, in one go; not reusable, deleted with the role</text>
+<text x="64" y="254" font-size="19" font-weight="700" text-anchor="start" fill="#7c3aed">aws_iam_instance_profile</text>
+<text x="410" y="254" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">wraps a role for EC2; then set it as iam_instance_profile on the aws_instance</text>
+<text x="64" y="280" font-size="19" font-weight="700" text-anchor="start" fill="#7c3aed">aws_eks_pod_identity_association</text>
+<text x="410" y="280" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">links a role to a service account; every pod using that account gets it</text>
+<text x="64" y="306" font-size="19" font-weight="700" text-anchor="start" fill="#c81e1e">Must match</text>
+<text x="410" y="306" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">the role must trust who uses it: one that trusts only ec2.amazonaws.com will not work for a pod</text>
+<rect x="40" y="335" width="1430" height="265" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<text x="64" y="373" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">Two ways to give a role permissions</text>
+<text x="1446" y="371" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">step 2 in the examples below</text>
+<g transform="translate(0 30)">
+<rect x="64" y="363" width="440" height="195" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="80" y="394" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Write it inside one role</text>
+<text x="80" y="420" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_iam_role_policy</text>
+<text x="80" y="443" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">arguments: role, policy</text>
+<text x="80" y="544" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">For a permission only this role needs</text>
+<rect x="80" y="456" width="408" height="58" rx="10" fill="#fff6e0" stroke="#e8a33d" stroke-width="2" stroke-dasharray=""/>
+<text x="98" y="492" font-size="19" font-weight="600" text-anchor="start" fill="#1e293b">orders-api</text>
+<rect x="230" y="467" width="240" height="36" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="350.0" y="492.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">allow s3:GetObject</text>
+<rect x="530" y="363" width="906" height="195" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="546" y="394" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Attach an existing policy</text>
+<text x="546" y="420" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_iam_role_policy_attachment</text>
+<text x="546" y="443" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">arguments: role, policy_arn</text>
+<text x="546" y="476" font-size="19" font-weight="400" text-anchor="start" fill="#1e293b">AWS wrote it</text>
+<text x="546" y="510" font-size="19" font-weight="400" text-anchor="start" fill="#1e293b">you wrote it:</text>
+<text x="660" y="510" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_iam_policy</text>
+<rect x="830" y="454" width="266" height="30" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="963.0" y="476.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">CloudWatchReadOnlyAccess</text>
+<rect x="830" y="488" width="266" height="30" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="963.0" y="510.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">read-invoices</text>
+<path d="M1096 469H1140V503H1096" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/>
+<path d="M1140 486H1187" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1190" y="468" width="160" height="36" rx="8" fill="#fff6e0" stroke="#e8a33d" stroke-width="2" stroke-dasharray=""/>
+<text x="1270.0" y="493.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">orders-api</text>
+<text x="546" y="544" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">Any policy with an ARN works, no matter who wrote it</text>
+</g>
+<rect x="40" y="620" width="1430" height="335" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<text x="64" y="658" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">Set it up: an app on EC2 reads S3</text>
+<text x="1446" y="656" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">a role for a server</text>
+<rect x="64" y="678" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<circle cx="92" cy="710" r="15" fill="#1e293b"/>
+<text x="92" y="717" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="116" y="718" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Create the role</text>
+<rect x="330.0" y="688.0" width="44" height="44" rx="13" fill="#7c3aed"/><g transform="translate(352 710) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-11" width="30" height="22" rx="3"/><circle cx="-6" cy="-2" r="3.500"/><path d="M-11 6c1-4 9-4 10 0M4-4h7M4 3h7"/></g>
+<text x="80" y="755" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_iam_role</text>
+<text x="80" y="786" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">name</text>
+<text x="80" y="809" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-api</text>
+<text x="80" y="840" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">assume_role_policy: who may use it</text>
+<text x="80" y="863" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">ec2.amazonaws.com</text>
+<text x="80" y="894" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">with action</text>
+<text x="80" y="917" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">sts:AssumeRole</text>
+<path d="M384 808H409" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="412" y="678" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<circle cx="440" cy="710" r="15" fill="#1e293b"/>
+<text x="440" y="717" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="464" y="718" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Add permissions</text>
+<rect x="678.0" y="688.0" width="44" height="44" rx="13" fill="#7c3aed"/><g transform="translate(700 710) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 0l5 5 8-9"/></g>
+<text x="428" y="755" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_iam_role_policy</text>
+<text x="428" y="786" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">role</text>
+<text x="428" y="809" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-api</text>
+<text x="428" y="840" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">policy: allow</text>
+<text x="428" y="863" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">s3:GetObject</text>
+<text x="428" y="894" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">policy: on</text>
+<text x="428" y="917" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">acme-invoices/*</text>
+<path d="M732 808H757" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="760" y="678" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<circle cx="788" cy="710" r="15" fill="#1e293b"/>
+<text x="788" y="717" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="812" y="718" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Attach to EC2</text>
+<rect x="1026.0" y="688.0" width="44" height="44" rx="13" fill="#e8710a"/><g transform="translate(1048 710) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
+<text x="776" y="755" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_iam_instance_profile</text>
+<text x="776" y="786" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">role</text>
+<text x="776" y="809" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-api</text>
+<text x="776" y="840" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">then on the aws_instance, set</text>
+<text x="776" y="863" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">iam_instance_profile</text>
+<text x="776" y="894" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Meaning</text>
+<text x="776" y="917" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">this server gets the role</text>
+<path d="M1080 808H1105" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1108" y="678" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<circle cx="1136" cy="710" r="15" fill="#1e293b"/>
+<text x="1136" y="717" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<text x="1160" y="718" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">App reads S3</text>
+<rect x="1374.0" y="688.0" width="44" height="44" rx="13" fill="#4b8b2b"/><g transform="translate(1396 710) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-11h28l-4 24h-20z"/></g>
+<text x="1124" y="755" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">nothing more to create</text>
+<text x="1124" y="786" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">In the app</text>
+<text x="1124" y="809" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">no keys, the SDK finds them</text>
+<text x="1124" y="840" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Check on the server</text>
+<text x="1124" y="863" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">aws sts get-caller-identity</text>
+<text x="1124" y="894" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Must show</text>
+<text x="1124" y="917" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-api</text>
+<rect x="40" y="975" width="1430" height="335" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<text x="64" y="1013" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">Set it up: a pod in EKS reads a queue</text>
+<text x="1446" y="1011" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">example 1 on the right</text>
+<rect x="64" y="1033" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<circle cx="92" cy="1065" r="15" fill="#1e293b"/>
+<text x="92" y="1072" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="116" y="1073" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Create the role</text>
+<rect x="330.0" y="1043.0" width="44" height="44" rx="13" fill="#7c3aed"/><g transform="translate(352 1065) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-11" width="30" height="22" rx="3"/><circle cx="-6" cy="-2" r="3.500"/><path d="M-11 6c1-4 9-4 10 0M4-4h7M4 3h7"/></g>
+<text x="80" y="1110" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_iam_role</text>
+<text x="80" y="1141" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">name</text>
+<text x="80" y="1164" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-worker</text>
+<text x="80" y="1195" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">assume_role_policy: who may use it</text>
+<text x="80" y="1218" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">pods.eks.amazonaws.com</text>
+<text x="80" y="1249" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">with actions</text>
+<text x="80" y="1272" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">sts:AssumeRole, TagSession</text>
+<path d="M384 1163H409" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="412" y="1033" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<circle cx="440" cy="1065" r="15" fill="#1e293b"/>
+<text x="440" y="1072" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="464" y="1073" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Add permissions</text>
+<rect x="678.0" y="1043.0" width="44" height="44" rx="13" fill="#7c3aed"/><g transform="translate(700 1065) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 0l5 5 8-9"/></g>
+<text x="428" y="1110" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_iam_role_policy</text>
+<text x="428" y="1141" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">role</text>
+<text x="428" y="1164" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-worker</text>
+<text x="428" y="1195" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">policy: allow</text>
+<text x="428" y="1218" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">sqs: Receive, DeleteMessage</text>
+<text x="428" y="1249" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">policy: on</text>
+<text x="428" y="1272" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">the orders queue only</text>
+<path d="M732 1163H757" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="760" y="1033" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<circle cx="788" cy="1065" r="15" fill="#1e293b"/>
+<text x="788" y="1072" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="812" y="1073" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Link the account</text>
+<rect x="1026.0" y="1043.0" width="44" height="44" rx="13" fill="#7c3aed"/><g transform="translate(1048 1065) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-18" y="-6" width="20" height="12" rx="6"/><rect x="-2" y="-6" width="20" height="12" rx="6"/></g>
+<text x="776" y="1110" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_eks_pod_identity_association</text>
+<text x="776" y="1141" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">role_arn</text>
+<text x="776" y="1164" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-worker</text>
+<text x="776" y="1195" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">cluster_name, namespace</text>
+<text x="776" y="1218" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">prod, shop</text>
+<text x="776" y="1249" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">service_account</text>
+<text x="776" y="1272" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-worker</text>
+<path d="M1080 1163H1105" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1108" y="1033" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<circle cx="1136" cy="1065" r="15" fill="#1e293b"/>
+<text x="1136" y="1072" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<text x="1160" y="1073" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Pod reads SQS</text>
+<rect x="1374.0" y="1043.0" width="44" height="44" rx="13" fill="#d6336c"/><g transform="translate(1396 1065) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-10h8v20h-8zM-3-10h8v20h-8zM10 0h7"/></g>
+<text x="1124" y="1110" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">Kubernetes, in the pod spec</text>
+<text x="1124" y="1141" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">serviceAccountName</text>
+<text x="1124" y="1164" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-worker</text>
+<text x="1124" y="1195" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Once per cluster: aws_eks_addon</text>
+<text x="1124" y="1218" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">eks-pod-identity-agent</text>
+<text x="1124" y="1249" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Who gets the role</text>
+<text x="1124" y="1272" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">every pod with this account</text>
+<rect x="1530" y="80" width="630" height="300" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<circle cx="1562" cy="110" r="15" fill="#1e293b"/>
+<text x="1562" y="117" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="1588" y="119" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">A pod in EKS</text>
+<text x="2142" y="116" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">Pod Identity</text>
+<path d="M1652 172H1809" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1877 172H2034" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1730" y="160" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">assume</text>
+<text x="1955" y="160" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">read</text>
+<rect x="1588.0" y="140.0" width="64" height="64" rx="13" fill="#475569"/><g transform="translate(1620 172) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 7v17L0 16l-14-8V-9zM-14-9L0-2l14-7M0-2v18"/></g>
+<text x="1620" y="228.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="1813.0" y="140.0" width="64" height="64" rx="13" fill="#7c3aed"/><g transform="translate(1845 172) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-11" width="30" height="22" rx="3"/><circle cx="-6" cy="-2" r="3.500"/><path d="M-11 6c1-4 9-4 10 0M4-4h7M4 3h7"/></g>
+<text x="1845" y="228.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">orders-worker</text>
+<rect x="2038.0" y="140.0" width="64" height="64" rx="13" fill="#d6336c"/><g transform="translate(2070 172) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-10h8v20h-8zM-3-10h8v20h-8zM10 0h7"/></g>
+<text x="2070" y="228.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">SQS</text>
+<text x="1552" y="280" font-size="21" font-weight="700" text-anchor="start" fill="#7c3aed">Trusts</text>
+<text x="1632" y="280" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">pods.eks.amazonaws.com</text>
+<text x="1552" y="313" font-size="21" font-weight="700" text-anchor="start" fill="#2f5fd0">Allows</text>
+<text x="1632" y="313" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">sqs:ReceiveMessage, DeleteMessage</text>
+<text x="1552" y="346" font-size="21" font-weight="700" text-anchor="start" fill="#64748b">Note</text>
+<text x="1632" y="346" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">other pods on the node do not get this role</text>
+<rect x="1530" y="390" width="630" height="300" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<circle cx="1562" cy="420" r="15" fill="#1e293b"/>
+<text x="1562" y="427" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="1588" y="429" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">GitHub Actions</text>
+<text x="2142" y="426" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">OIDC, no stored keys</text>
+<path d="M1652 482H1809" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1877 482H2034" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1730" y="470" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">assume</text>
+<text x="1955" y="470" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">push</text>
+<rect x="1588.0" y="450.0" width="64" height="64" rx="13" fill="#475569"/><g transform="translate(1620 482) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-8" cy="-10" r="4"/><circle cx="-8" cy="11" r="4"/><circle cx="10" cy="-4" r="4"/><path d="M-8-6V7M10 0c0 6-12 3-17 8"/></g>
+<text x="1620" y="538.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">Pipeline</text>
+<rect x="1813.0" y="450.0" width="64" height="64" rx="13" fill="#7c3aed"/><g transform="translate(1845 482) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-11" width="30" height="22" rx="3"/><circle cx="-6" cy="-2" r="3.500"/><path d="M-11 6c1-4 9-4 10 0M4-4h7M4 3h7"/></g>
+<text x="1845" y="538.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">shop-ci</text>
+<rect x="2038.0" y="450.0" width="64" height="64" rx="13" fill="#e8710a"/><g transform="translate(2070 482) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 7v17L0 16l-14-8V-9zM-14-9L0-2l14-7M0-2v18"/></g>
+<text x="2070" y="538.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">ECR</text>
+<text x="1552" y="590" font-size="21" font-weight="700" text-anchor="start" fill="#7c3aed">Trusts</text>
+<text x="1632" y="590" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">repo acme/shop, branch main only</text>
+<text x="1552" y="623" font-size="21" font-weight="700" text-anchor="start" fill="#2f5fd0">Allows</text>
+<text x="1632" y="623" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">pushing images to the shop repository</text>
+<text x="1552" y="656" font-size="21" font-weight="700" text-anchor="start" fill="#64748b">Note</text>
+<text x="1632" y="656" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">a fork or another branch cannot use it</text>
+<rect x="1530" y="700" width="630" height="300" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<circle cx="1562" cy="730" r="15" fill="#1e293b"/>
+<text x="1562" y="737" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="1588" y="739" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">Another AWS account</text>
+<text x="2142" y="736" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">cross-account role</text>
+<path d="M1652 792H1809" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1877 792H2034" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1730" y="780" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">assume</text>
+<text x="1955" y="780" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">write</text>
+<rect x="1588.0" y="760.0" width="64" height="64" rx="13" fill="#475569"/><g transform="translate(1620 792) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-11" width="30" height="22" rx="3"/><circle cx="-6" cy="-2" r="3.500"/><path d="M-11 6c1-4 9-4 10 0M4-4h7M4 3h7"/></g>
+<text x="1620" y="848.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">Role: ci</text>
+<rect x="1813.0" y="760.0" width="64" height="64" rx="13" fill="#7c3aed"/><g transform="translate(1845 792) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-11" width="30" height="22" rx="3"/><circle cx="-6" cy="-2" r="3.500"/><path d="M-11 6c1-4 9-4 10 0M4-4h7M4 3h7"/></g>
+<text x="1845" y="848.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">site-deployer</text>
+<rect x="2038.0" y="760.0" width="64" height="64" rx="13" fill="#4b8b2b"/><g transform="translate(2070 792) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-11h28l-4 24h-20z"/></g>
+<text x="2070" y="848.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">S3</text>
+<text x="1552" y="900" font-size="21" font-weight="700" text-anchor="start" fill="#7c3aed">Trusts</text>
+<text x="1632" y="900" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">role ci in account 111122223333</text>
+<text x="1552" y="933" font-size="21" font-weight="700" text-anchor="start" fill="#2f5fd0">Allows</text>
+<text x="1632" y="933" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">s3:PutObject on acme-site/*</text>
+<text x="1552" y="966" font-size="21" font-weight="700" text-anchor="start" fill="#64748b">Note</text>
+<text x="1632" y="966" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">ci also needs sts:AssumeRole on this role</text>
+<rect x="1530" y="1010" width="630" height="300" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<circle cx="1562" cy="1040" r="15" fill="#1e293b"/>
+<text x="1562" y="1047" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<text x="1588" y="1049" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">A person</text>
+<text x="2142" y="1046" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">SSO, no IAM user</text>
+<path d="M1652 1102H1809" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1877 1102H2034" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1730" y="1090" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">assume</text>
+<text x="1955" y="1090" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">view</text>
+<rect x="1588.0" y="1070.0" width="64" height="64" rx="13" fill="#475569"/><g transform="translate(1620 1102) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="7"/><path d="M-13 14c0-16 26-16 26 0z"/></g>
+<text x="1620" y="1158.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">Developer</text>
+<rect x="1813.0" y="1070.0" width="64" height="64" rx="13" fill="#7c3aed"/><g transform="translate(1845 1102) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-11" width="30" height="22" rx="3"/><circle cx="-6" cy="-2" r="3.500"/><path d="M-11 6c1-4 9-4 10 0M4-4h7M4 3h7"/></g>
+<text x="1845" y="1158.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">read-only</text>
+<rect x="2038.0" y="1070.0" width="64" height="64" rx="13" fill="#d6336c"/><g transform="translate(2070 1102) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-13v26h30M-9 6l6-9 6 5 8-12"/></g>
+<text x="2070" y="1158.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">CloudWatch</text>
+<text x="1552" y="1210" font-size="21" font-weight="700" text-anchor="start" fill="#7c3aed">Trusts</text>
+<text x="1632" y="1210" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">IAM Identity Center (your SSO login)</text>
+<text x="1552" y="1243" font-size="21" font-weight="700" text-anchor="start" fill="#2f5fd0">Allows</text>
+<text x="1632" y="1243" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">CloudWatchReadOnlyAccess</text>
+<text x="1552" y="1276" font-size="21" font-weight="700" text-anchor="start" fill="#64748b">Note</text>
+<text x="1632" y="1276" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">disable the SSO user: no new sessions</text>
+<path d="M40 1365H86" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="98" y="1373" font-size="24" font-weight="400" text-anchor="start" fill="#1e293b">assume a role</text>
+<path d="M290 1365H336" fill="none" stroke="#2f5fd0" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="348" y="1373" font-size="24" font-weight="400" text-anchor="start" fill="#1e293b">API call</text>
+<text x="40" y="1413" font-size="22.5" font-weight="400" text-anchor="start" fill="#64748b">A role gives temporary keys, so none are stored. Everything is denied until a policy allows it, and an explicit Deny always wins. A blocked call fails with AccessDenied. Account-wide limits (SCPs) can block it too.</text>
+</svg>
