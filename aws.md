@@ -1,29 +1,35 @@
 # AWS notes
 
-Region -> VPC -> Subnet -> Route table -> Security Group -> EC2
+Region -> VPC -> Subnet (in one AZ) -> EC2
 
-- VPC CIDRs can overlap, but then those VPCs can not be connected (peering, Transit Gateway)
+Inbound path: Internet Gateway -> route table -> NACL -> Security Group -> EC2
+
+- VPC CIDRs can overlap, but then those VPCs can not route to each other (peering, Transit Gateway), Private Link still works
 - Subnet IP range is a part of the VPC CIDR
-- Same subnet can not be shared across AZs
+- Same subnet can not be shared across AZs, for high availability create one per AZ
+- AWS reserves 5 IPs in every subnet
 
 Created on VPC:
 
 - subnets
 - route tables
-- internet gateways
-- nat gateways (created in a public subnet, only the newer regional type is created on the VPC itself)
+- security groups and nacls
+- internet gateways (created separately, then attached to the VPC)
+- nat gateways (zonal type is created in a public subnet, only the newer regional type is created on the VPC itself)
 
 ## Subnet
 
 - associated with: route table and nacl
-- private subnet needs route table with nat gateway target for internet access
+- public subnet -> its route table has 0.0.0.0/0 to the internet gateway
+- private subnet -> no route to the internet gateway, needs 0.0.0.0/0 to a nat gateway for internet access
 
 ## Route table
 
 - determine where traffic from subnet will go (destination)
 - destination + target, use target to reach destination
 - one route table can be used in many subnets
-- one subnet can be in only one route table
+- one subnet can be in only one route table, without one it uses the main route table of the VPC
+- most specific route wins: 10.20.0.0/16 before 0.0.0.0/0
 - local route is for VPC destination, this is what connects subnets to each other
 
 ## Internet Gateway
@@ -35,16 +41,18 @@ Created on VPC:
 ## NAT Gateway
 
 - internet access for instances with private IP (subnets, ec2)
-- sits on public subnet (regional type does not need one)
+- zonal type sits on public subnet, create one per AZ, otherwise one AZ failure cuts internet access for all
+- regional type does not need a public subnet and covers all AZs by itself
 - outbound only: connections start from inside, replies come back, internet can not start a connection
 
 ## Security Group
 
-- firewall on Network Interface which is attached to EC2
-- multiple Network Interfaces can be attached to EC2
+- firewall on Network Interface: EC2, but also load balancer, RDS, interface endpoint
+- multiple Network Interfaces can be attached to EC2, multiple SGs to one Network Interface
 - stateful
 - response automatically allowed in both directions, no matter who started the connection
 - by default a new one blocks all inbound and allows all outbound
+- the default one of the VPC also allows inbound from itself
 
 ## NACL
 
@@ -72,7 +80,7 @@ Created on VPC:
 ## Load Balancer (ELB)
 
 - listener (port, certificate) -> rule (host, path) -> target group (port, health check) -> EC2, IP, Lambda
-- target group sends traffic only to healthy targets
+- only healthy targets get traffic, but if all are unhealthy then all of them get it (fail open)
 - internet-facing -> public subnets, internal -> private subnets
 - ALB needs subnets in at least 2 AZs
 - EC2 stays in a private subnet, its SG allows only the SG of the load balancer
@@ -83,6 +91,7 @@ Types:
 
 - ALB -> HTTP/HTTPS, routes by host or path, default for web apps and APIs, can use WAF
 - NLB -> TCP/UDP/TLS, one fixed IP per AZ, very fast, used behind Private Link
+  - attach an SG when creating it, can not be added later if created without one
 - GWLB -> all IP traffic, sends it through firewall appliances, rarely needed
 
 ## VPC peering
@@ -91,26 +100,32 @@ Types:
 - one to one connection
 - can be harder to manage with many VPCs
 - manually connect all VPCs, traffic does not pass through one VPC to reach a third
+- needs routes in the route tables on both sides, and SGs that allow the traffic
+- works across regions and accounts
 
 ## Transit Gateway
 
 - connection between VPCs
 - many VPCs connect to one gateway/router/hub/bus
 - can be easier to manage
-- acts like router between VPCs
+- acts like router between VPCs, also connects Site-to-Site VPN and Direct Connect
+- each VPC still needs a route to it in its route tables
+- regional, peer two of them to connect regions
+- paid per attachment and per GB, peering has no hourly cost
 
 ## Site-to-Site VPN
 
 - connects corp data center to VPC over the internet, encrypted
 - quick to set up, cheap, speed depends on the internet
 - VGW -> AWS side, attached to the VPC (or use a Transit Gateway)
-- CGW -> customer side, the router in the data center
+- CGW -> customer side, the AWS object that describes the router in the data center
+- one connection has 2 tunnels, configure both for failover
 
 ## Direct Connect
 
 - connects corp data center to VPC over a private line, not the internet
 - steady speed, but expensive and takes weeks to set up
-- not encrypted by default, run a VPN over it if you need that
+- not encrypted by default, run a VPN over it if you need that (or MACsec, where supported)
 - connection goes to VGW on VPC, or to a Transit Gateway (through a Direct Connect gateway)
 - often the main link, with Site-to-Site VPN as backup
 
@@ -124,4 +139,6 @@ Types:
 
 - privately connect to AWS public services
 - Gateway -> associated with route table (only S3 and DynamoDB), free
-- Interface -> sits in subnet, associated with SG (cloudformation, cloudwatch...), paid, uses Private Link
+- Interface -> sits in subnet, associated with SG (cloudformation, cloudwatch, also S3 and DynamoDB...), paid, uses Private Link
+- Gateway works only from inside the VPC, from the data center or a peered VPC use Interface
+- private DNS on Interface -> the normal service name resolves to the private IP, no app change

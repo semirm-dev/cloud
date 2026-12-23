@@ -1,5 +1,29 @@
 # GCP notes
 
+VPC (global) -> Subnet (regional) -> VM (in one zone)
+
+- VPC is global and has no IP range of its own, only its subnets do
+- one subnet spans all zones in the region (AWS: one subnet, one AZ)
+- GCP reserves 4 IPs in the main range of every subnet
+
+## Routes
+
+- belong to the VPC, there is no route table per subnet
+- subnet routes are automatic and connect all subnets, also across regions
+- route can be limited to some VMs with a network tag
+- most specific route wins
+
+## Internet access
+
+- no internet gateway to create, the default route 0.0.0.0/0 is there from the start
+- VM with external IP -> direct access, inbound only if a firewall rule allows it
+- VM without external IP -> Cloud NAT
+
+## Cloud NAT
+
+- outbound only, set on a Cloud Router in one region
+- not in a subnet, not a route target, covers all zones in the region
+
 ## Firewall rule
 
 - the firewall, each rule belongs to the VPC, not to a subnet
@@ -8,6 +32,8 @@
 - stateful, response automatically allowed
 - rules allow or deny, priority 0-65535, lowest number wins, default is 1000
 - by default blocks all inbound and allows all outbound
+- the `default` VPC also comes with rules that allow SSH, RDP and ICMP from anywhere, do not use it for prod
+- same priority -> deny wins over allow
 - to limit outbound add a deny all egress rule with a higher number than the allow rules
 - blocked traffic is not logged by default, add a deny all rule with logging (e.g. priority 65534)
 
@@ -19,6 +45,7 @@
 - new VM with the tag -> existing rules already cover it
 - one VM can have many tags
 - anyone who can edit the VM can change its tags, use a service account as target when that matters
+- one rule can not mix tags and service accounts
 - not the same as a label (env = prod), firewall rules can not use those
 
 ## Firewall rule vs network tag
@@ -40,3 +67,46 @@ Firewall rule is the guard with the list, network tag is the badge the rules ref
 - no NACL in GCP
 - AWS security group is both in one: the rules and the name other rules refer to
 - Azure has the same split: NSG holds the rules, ASG is the name
+
+## Load Balancer
+
+- forwarding rule -> URL map (host, path) -> backend service (AWS: target group) -> group of VMs
+- Application Load Balancer -> HTTP/HTTPS, global or regional, can use Cloud Armor (AWS: ALB)
+- Network Load Balancer -> TCP/UDP (AWS: NLB)
+- health checks come from 130.211.0.0/22 and 35.191.0.0/16 for most types, a firewall rule must allow them
+
+## VPC peering
+
+- one to one connection between VPCs, subnet ranges must not overlap
+- traffic does not pass through one VPC to reach a third
+- must be created on both sides, subnet routes are added automatically
+
+## Shared VPC
+
+- one VPC in a host project, other projects put their VMs in its subnets
+- same VPC, so no peering is needed
+
+## Network Connectivity Center
+
+- one hub, many VPCs, VPNs and Interconnects connect to it (AWS: Transit Gateway)
+
+## Cloud VPN
+
+- connects corp data center to VPC over the internet, encrypted
+- HA VPN -> 2 tunnels, routes are learned over BGP by Cloud Router
+
+## Cloud Interconnect
+
+- connects corp data center to VPC over a private line, not the internet (AWS: Direct Connect)
+- Dedicated -> your own line, Partner -> through a provider
+- not encrypted by default, run HA VPN over it if you need that
+
+## Private Service Connect
+
+- private connection to one service: Google APIs, your own in another VPC, or another company's
+- connection goes to an endpoint with a private IP in your VPC (AWS: Private Link)
+
+## Private Google Access
+
+- lets VMs without external IP reach Google APIs (Cloud Storage, BigQuery...)
+- a switch on the subnet, free, no endpoint (closest to AWS Gateway endpoint)

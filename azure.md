@@ -1,5 +1,36 @@
 # Azure notes
 
+Region -> VNet -> Subnet -> NIC -> VM
+
+- VNet ranges can overlap, but then those VNets can not be peered
+- one subnet spans all AZs in the region (AWS: one subnet, one AZ)
+- Azure reserves 5 IPs in every subnet
+
+## Subnet
+
+- associated with: route table, NSG and NAT gateway, all optional
+- some services need their own subnet: Application Gateway, VPN/ExpressRoute gateway (`GatewaySubnet`), Postgres Flexible Server (delegated)
+
+## Route table
+
+- optional, built-in routes already connect subnets to each other and to the internet
+- add one only to change a path, e.g. 0.0.0.0/0 to a firewall
+- one route table can be used in many subnets, one subnet can have only one
+- most specific route wins
+
+## Internet access
+
+- no internet gateway to create
+- inbound -> public IP on the VM or load balancer, Standard public IP is closed until an NSG allows traffic
+- outbound -> NAT gateway, older VNets also gave VMs a default outbound IP
+- new VNets (API versions after 31 March 2026) have private subnets by default, so outbound must be set up
+
+## NAT Gateway
+
+- outbound only, set on the subnet, no route needed
+- does not sit in a subnet, has its own public IP
+- Standard -> one AZ, StandardV2 -> all AZs (not in every region)
+
 ## NSG (Network Security Group)
 
 - the firewall, holds the rules and checks traffic
@@ -10,6 +41,8 @@
 - also checks traffic between VMs in the same subnet
 - by default allows everything inside the VNet and all outbound to internet, blocks inbound from internet
 - to limit traffic inside the VNet add a deny rule (e.g. priority 4096)
+- deny from any source also blocks load balancer health probes, allow the `AzureLoadBalancer` tag before it
+- `VirtualNetwork` tag also covers peered VNets and the connected data center, not only your VNet
 
 ## ASG (Application Security Group)
 
@@ -38,3 +71,46 @@ NSG is the guard with the list of rules, ASG is the badge the rules refer to.
 - NSG on the Postgres Flexible Server subnet can not use ASGs, only IP ranges
 - usual setup: one NSG per subnet, ASGs where needed
 - AWS security group is both in one: the rules and the name other rules refer to
+
+## Load Balancer
+
+- listener -> rule -> backend pool (AWS: target group), health probe skips failing VMs
+- Application Gateway -> HTTP/HTTPS, routes by host or path, can use WAF (AWS: ALB)
+- Azure Load Balancer -> TCP/UDP (AWS: NLB)
+- Front Door -> global HTTP/HTTPS at Microsoft's edge, can use WAF
+- NSG on the Application Gateway subnet must allow 65200-65535 from `GatewayManager`
+
+## VNet peering
+
+- one to one connection between VNets, works across regions
+- traffic does not pass through one VNet to reach a third
+- must be created on both sides, routes are added automatically
+
+## Virtual WAN
+
+- managed hub, many VNets, VPNs and ExpressRoute connect to it (AWS: Transit Gateway)
+- the alternative is your own hub VNet with a firewall, peered to every other VNet
+
+## Site-to-Site VPN
+
+- connects corp data center to VNet over the internet, encrypted
+- VPN gateway -> Azure side, sits in `GatewaySubnet` (AWS: VGW)
+- local network gateway -> the Azure object that describes the data center router (AWS: CGW)
+
+## ExpressRoute
+
+- connects corp data center to VNet over a private line, not the internet (AWS: Direct Connect)
+- not encrypted by default, run a VPN over it if you need that
+- needs an ExpressRoute gateway in `GatewaySubnet`
+
+## Private Link
+
+- private connection to one service: Azure service, your own, or another company's
+- connection goes to a Private Endpoint, a private IP in your subnet, paid (AWS: Interface endpoint)
+- needs a private DNS zone, so the normal service name resolves to the private IP
+- NSG does not apply to a Private Endpoint until network policies are enabled on the subnet
+
+## Service Endpoint
+
+- set on the subnet, free, service keeps its public IP (closest to AWS Gateway endpoint)
+- only for some services (Storage, SQL, Key Vault...), does not work from the data center
