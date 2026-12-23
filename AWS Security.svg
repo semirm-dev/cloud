@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1430" viewBox="0 0 2200 1430" font-family="'Segoe UI',Inter,'Noto Sans','DejaVu Sans',Arial,sans-serif">
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
 <rect width="2200" height="1430" fill="#fff"/>
-<text x="40" y="58" font-size="45" font-weight="700" text-anchor="start" fill="#1e293b">AWS traffic rules: routes, firewalls, load balancers</text>
+<text x="40" y="58" font-size="45" font-weight="700" text-anchor="start" fill="#1e293b">AWS traffic rules: routes, firewalls, load balancer in Terraform</text>
 <text x="2160" y="56" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">purple = Terraform resource</text>
 <rect x="40" y="80" width="2120" height="262" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
 <text x="64" y="116" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">One request, every check in order</text>
@@ -65,204 +65,185 @@
 <text x="1480" y="310" font-size="18" font-weight="700" text-anchor="middle" fill="#0f766e">needs a rule</text>
 <rect x="1658" y="289" width="124" height="30" rx="7" fill="#fff" stroke="#c81e1e" stroke-width="1.5" stroke-dasharray=""/>
 <text x="1720" y="310" font-size="18" font-weight="700" text-anchor="middle" fill="#c81e1e">automatic</text>
+<text x="64" y="379" font-size="23" font-weight="700" text-anchor="start" fill="#1e293b">What you want</text>
 <circle cx="336" cy="371" r="15" fill="#1e293b"/>
 <text x="336" y="378" font-size="20" font-weight="700" text-anchor="middle" fill="#fff">1</text>
-<text x="360" y="379" font-size="23" font-weight="700" fill="#1e293b">Route table<tspan font-size="20" font-weight="400" fill="#64748b"> · where traffic can go</tspan></text>
+<text x="360" y="379" font-size="23" font-weight="700" fill="#1e293b">Create it<tspan font-size="20" font-weight="400" fill="#64748b"> · the main piece</tspan></text>
 <circle cx="798" cy="371" r="15" fill="#1e293b"/>
 <text x="798" y="378" font-size="20" font-weight="700" text-anchor="middle" fill="#fff">2</text>
-<text x="822" y="379" font-size="23" font-weight="700" fill="#1e293b">NACL<tspan font-size="20" font-weight="400" fill="#64748b"> · firewall around the whole subnet</tspan></text>
-<circle cx="1490" cy="371" r="15" fill="#1e293b"/>
-<text x="1490" y="378" font-size="20" font-weight="700" text-anchor="middle" fill="#fff">3</text>
-<text x="1514" y="379" font-size="23" font-weight="700" fill="#1e293b">Security group (SG)<tspan font-size="20" font-weight="400" fill="#64748b"> · firewall around each resource</tspan></text>
-<text x="64" y="379" font-size="23" font-weight="700" text-anchor="start" fill="#1e293b">Subnets</text>
-<rect x="40" y="394" width="2120" height="188" rx="22" fill="#e3f4dc" stroke="#6aa84f" stroke-width="1.5" stroke-dasharray=""/>
-<rect x="62.0" y="430.0" width="52" height="52" rx="13" fill="#7c3aed"/><g transform="translate(88 456) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
-<text x="126" y="450" font-size="21" font-weight="700" text-anchor="start" fill="#1e293b">Public</text>
-<text x="126" y="475" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">load balancer, NAT</text>
-<text x="62" y="524" font-size="19" font-weight="400" text-anchor="start" fill="#64748b">10.10.0.0/24</text>
-<text x="62" y="549" font-size="19" font-weight="400" text-anchor="start" fill="#64748b">10.10.1.0/24</text>
-<rect x="320" y="402" width="440" height="172" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<rect x="336.0" y="410.0" width="28" height="28" rx="7" fill="#7c3aed"/><g transform="translate(350 424) scale(0.504)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 12V4c0-6 5-6 14-6s14-4 14-10M9-8l5-5 5 5M-14 4v-16M-19-8l5-5 5 5"/></g>
-<text x="372" y="430" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_route_table</text>
-<text x="744" y="430" font-size="18" font-weight="700" text-anchor="end" fill="#1e293b">public</text>
-<rect x="782" y="402" width="670" height="172" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<rect x="798.0" y="410.0" width="28" height="28" rx="7" fill="#0f766e"/><g transform="translate(812 424) scale(0.504)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-12h30v24h-30zM-15-4h30M-15 4h30M-4-12v8M6-4v8M-4 4v8"/></g>
-<text x="834" y="430" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_network_acl</text>
-<text x="1436" y="430" font-size="18" font-weight="700" text-anchor="end" fill="#1e293b">public</text>
-<rect x="1474" y="402" width="672" height="172" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<rect x="1490.0" y="410.0" width="28" height="28" rx="7" fill="#c81e1e"/><g transform="translate(1504 424) scale(0.504)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
-<text x="1526" y="430" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_security_group</text>
-<text x="2130" y="430" font-size="18" font-weight="700" text-anchor="end" fill="#1e293b">alb</text>
-<text x="336" y="460" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">10.10.0.0/16</text>
-<text x="500" y="460" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">→ local</text>
-<text x="336" y="485" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">0.0.0.0/0</text>
-<text x="500" y="485" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">→ internet gateway</text>
-<text x="336" y="558" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">The internet gateway route makes it public.</text>
-<text x="798" y="460" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">in  100 allow 443        from 0.0.0.0/0</text>
-<text x="1230" y="460" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">users; app to NAT</text>
-<text x="798" y="485" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">in  110 allow 1024-65535 from 0.0.0.0/0</text>
-<text x="1230" y="485" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">replies</text>
-<text x="798" y="510" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">out 100 allow 443        to   0.0.0.0/0</text>
-<text x="1230" y="510" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">NAT to internet</text>
-<text x="798" y="535" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">out 110 allow 1024-65535 to   0.0.0.0/0</text>
-<text x="1230" y="535" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">replies; 8080 to app</text>
-<text x="798" y="560" font-size="16" font-weight="400" text-anchor="start" fill="#64748b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">*   deny everything else</text>
-<text x="1490" y="460" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">in   443   from 0.0.0.0/0</text>
-<text x="1770" y="460" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">users on the internet</text>
-<text x="1490" y="485" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">out  8080  to   SG app</text>
-<text x="1770" y="485" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">only to the app</text>
-<text x="1490" y="510" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">anything not listed is blocked</text>
-<rect x="40" y="592" width="2120" height="188" rx="22" fill="#e4ecfd" stroke="#7c9ce8" stroke-width="1.5" stroke-dasharray=""/>
-<rect x="62.0" y="628.0" width="52" height="52" rx="13" fill="#e8710a"/><g transform="translate(88 654) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
-<text x="126" y="648" font-size="21" font-weight="700" text-anchor="start" fill="#1e293b">Private, app</text>
-<text x="126" y="673" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">EC2 or EKS nodes</text>
-<text x="62" y="722" font-size="19" font-weight="400" text-anchor="start" fill="#64748b">10.10.2.0/24</text>
-<text x="62" y="747" font-size="19" font-weight="400" text-anchor="start" fill="#64748b">10.10.3.0/24</text>
-<rect x="320" y="600" width="440" height="172" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<rect x="336.0" y="608.0" width="28" height="28" rx="7" fill="#7c3aed"/><g transform="translate(350 622) scale(0.504)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 12V4c0-6 5-6 14-6s14-4 14-10M9-8l5-5 5 5M-14 4v-16M-19-8l5-5 5 5"/></g>
-<text x="372" y="628" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_route_table</text>
-<text x="744" y="628" font-size="18" font-weight="700" text-anchor="end" fill="#1e293b">app</text>
-<rect x="782" y="600" width="670" height="172" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<rect x="798.0" y="608.0" width="28" height="28" rx="7" fill="#0f766e"/><g transform="translate(812 622) scale(0.504)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-12h30v24h-30zM-15-4h30M-15 4h30M-4-12v8M6-4v8M-4 4v8"/></g>
-<text x="834" y="628" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_network_acl</text>
-<text x="1436" y="628" font-size="18" font-weight="700" text-anchor="end" fill="#1e293b">app</text>
-<rect x="1474" y="600" width="672" height="172" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<rect x="1490.0" y="608.0" width="28" height="28" rx="7" fill="#c81e1e"/><g transform="translate(1504 622) scale(0.504)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
-<text x="1526" y="628" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_security_group</text>
-<text x="2130" y="628" font-size="18" font-weight="700" text-anchor="end" fill="#1e293b">app</text>
-<text x="336" y="658" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">10.10.0.0/16</text>
-<text x="500" y="658" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">→ local</text>
-<text x="336" y="683" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">S3 prefix list</text>
-<text x="500" y="683" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">→ gateway endpoint</text>
-<text x="336" y="708" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">0.0.0.0/0</text>
-<text x="500" y="708" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">→ NAT gateway</text>
-<text x="336" y="756" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">One table per zone, each to its own NAT.</text>
-<text x="798" y="658" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">in  100 allow 1024-65535 from 0.0.0.0/0</text>
-<text x="1230" y="658" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">8080; replies</text>
-<text x="798" y="683" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">out 100 allow 443        to   0.0.0.0/0</text>
-<text x="1230" y="683" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">internet, AWS APIs</text>
-<text x="798" y="708" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">out 110 allow 1024-65535 to   10.10.0.0/16</text>
-<text x="1230" y="708" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">replies; 5432 to db</text>
-<text x="798" y="733" font-size="16" font-weight="400" text-anchor="start" fill="#64748b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">*   deny everything else</text>
-<text x="1490" y="658" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">in   8080  from SG alb</text>
-<text x="1770" y="658" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">only the load balancer</text>
-<text x="1490" y="683" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">out  5432  to   SG db</text>
-<text x="1770" y="683" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">the database</text>
-<text x="1490" y="708" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">out  443   to   0.0.0.0/0</text>
-<text x="1770" y="708" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">internet through NAT, AWS APIs</text>
-<text x="1490" y="733" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">anything not listed is blocked</text>
-<rect x="40" y="790" width="2120" height="188" rx="22" fill="#e4ecfd" stroke="#7c9ce8" stroke-width="1.5" stroke-dasharray=""/>
-<rect x="62.0" y="826.0" width="52" height="52" rx="13" fill="#2f5fd0"/><g transform="translate(88 852) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
-<text x="126" y="846" font-size="21" font-weight="700" text-anchor="start" fill="#1e293b">Private, database</text>
-<text x="126" y="871" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">RDS Postgres</text>
-<text x="62" y="920" font-size="19" font-weight="400" text-anchor="start" fill="#64748b">10.10.11.0/24</text>
-<text x="62" y="945" font-size="19" font-weight="400" text-anchor="start" fill="#64748b">10.10.12.0/24</text>
-<rect x="320" y="798" width="440" height="172" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<rect x="336.0" y="806.0" width="28" height="28" rx="7" fill="#7c3aed"/><g transform="translate(350 820) scale(0.504)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 12V4c0-6 5-6 14-6s14-4 14-10M9-8l5-5 5 5M-14 4v-16M-19-8l5-5 5 5"/></g>
-<text x="372" y="826" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_route_table</text>
-<text x="744" y="826" font-size="18" font-weight="700" text-anchor="end" fill="#1e293b">db</text>
-<rect x="782" y="798" width="670" height="172" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<rect x="798.0" y="806.0" width="28" height="28" rx="7" fill="#0f766e"/><g transform="translate(812 820) scale(0.504)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-12h30v24h-30zM-15-4h30M-15 4h30M-4-12v8M6-4v8M-4 4v8"/></g>
-<text x="834" y="826" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_network_acl</text>
-<text x="1436" y="826" font-size="18" font-weight="700" text-anchor="end" fill="#1e293b">db</text>
-<rect x="1474" y="798" width="672" height="172" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<rect x="1490.0" y="806.0" width="28" height="28" rx="7" fill="#c81e1e"/><g transform="translate(1504 820) scale(0.504)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
-<text x="1526" y="826" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_security_group</text>
-<text x="2130" y="826" font-size="18" font-weight="700" text-anchor="end" fill="#1e293b">db</text>
-<text x="336" y="856" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">10.10.0.0/16</text>
-<text x="500" y="856" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">→ local</text>
-<text x="336" y="954" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">No way to the internet at all.</text>
-<text x="798" y="856" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">in  100 allow 5432       from 10.10.2.0/23</text>
-<text x="1230" y="856" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">both app subnets</text>
-<text x="798" y="881" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">out 100 allow 1024-65535 to   10.10.2.0/23</text>
-<text x="1230" y="881" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">replies</text>
-<text x="798" y="906" font-size="16" font-weight="400" text-anchor="start" fill="#64748b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">*   deny everything else</text>
-<text x="1490" y="856" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">in   5432  from SG app</text>
-<text x="1770" y="856" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">only the app</text>
-<text x="1490" y="881" font-size="16" font-weight="700" text-anchor="start" fill="#1e293b" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">out  none</text>
-<text x="1770" y="881" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">replies still go back</text>
-<text x="1490" y="906" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">anything not listed is blocked</text>
-<rect x="40" y="998" width="700" height="316" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<text x="64" y="1034" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">SG or NACL?</text>
-<text x="190" y="1068" font-size="20" font-weight="700" text-anchor="start" fill="#c81e1e">Security group</text>
-<text x="470" y="1068" font-size="20" font-weight="700" text-anchor="start" fill="#0f766e">NACL</text>
-<path d="M64 1076H716" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/>
-<text x="64" y="1097" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Protects</text>
-<text x="190" y="1097" font-size="19" font-weight="400" text-anchor="start" fill="#1e293b">one network interface</text>
-<text x="470" y="1097" font-size="19" font-weight="400" text-anchor="start" fill="#1e293b">a whole subnet</text>
-<path d="M64 1106H716" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/>
-<text x="64" y="1127" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Rules</text>
-<text x="190" y="1127" font-size="19" font-weight="400" text-anchor="start" fill="#1e293b">allow only</text>
-<text x="470" y="1127" font-size="19" font-weight="400" text-anchor="start" fill="#1e293b">allow and deny</text>
-<path d="M64 1136H716" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/>
-<text x="64" y="1157" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Replies</text>
-<text x="190" y="1157" font-size="19" font-weight="400" text-anchor="start" fill="#1e293b">automatic</text>
-<text x="470" y="1157" font-size="19" font-weight="400" text-anchor="start" fill="#1e293b">need their own rule</text>
-<path d="M64 1166H716" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/>
-<text x="64" y="1187" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Order</text>
-<text x="190" y="1187" font-size="19" font-weight="400" text-anchor="start" fill="#1e293b">all rules count</text>
-<text x="470" y="1187" font-size="19" font-weight="400" text-anchor="start" fill="#1e293b">lowest number wins</text>
-<path d="M64 1196H716" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/>
-<text x="64" y="1217" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Source</text>
-<text x="190" y="1217" font-size="19" font-weight="400" text-anchor="start" fill="#1e293b">IP range or another SG</text>
-<text x="470" y="1217" font-size="19" font-weight="400" text-anchor="start" fill="#1e293b">IP range only</text>
-<path d="M64 1226H716" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/>
-<text x="64" y="1247" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">New one</text>
-<text x="190" y="1247" font-size="19" font-weight="400" text-anchor="start" fill="#1e293b">blocks in, allows out *</text>
-<text x="470" y="1247" font-size="19" font-weight="400" text-anchor="start" fill="#1e293b">blocks everything</text>
-<path d="M64 1256H716" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="" stroke-linejoin="round"/>
-<text x="64" y="1277" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Use it</text>
-<text x="190" y="1277" font-size="19" font-weight="400" text-anchor="start" fill="#1e293b">always, main firewall</text>
-<text x="470" y="1277" font-size="19" font-weight="400" text-anchor="start" fill="#1e293b">often left at allow all</text>
-<text x="716" y="1034" font-size="17" font-weight="400" text-anchor="end" fill="#64748b">* Terraform blocks out too, until you add a rule</text>
-<rect x="760" y="998" width="700" height="316" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<text x="784" y="1034" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">Inside a load balancer</text>
-<rect x="780" y="1052" width="190" height="100" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<text x="792" y="1080" font-size="17" font-weight="700" text-anchor="start" fill="#7c3aed">aws_lb_listener</text>
-<text x="792" y="1108" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">HTTPS on 443</text>
-<text x="792" y="1134" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">certificate from ACM</text>
-<rect x="1005" y="1052" width="195" height="100" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<text x="1017" y="1080" font-size="17" font-weight="700" text-anchor="start" fill="#7c3aed">aws_lb_listener_rule</text>
-<text x="1017" y="1108" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">path /api/*</text>
-<text x="1017" y="1134" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">or host api.acme.com</text>
-<rect x="1235" y="1052" width="205" height="100" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<text x="1247" y="1080" font-size="17" font-weight="700" text-anchor="start" fill="#7c3aed">aws_lb_target_group</text>
-<text x="1247" y="1108" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">HTTP to 8080</text>
-<text x="1247" y="1134" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">checks GET /healthz</text>
-<path d="M970 1102H1003" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M1200 1102H1233" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M1290 1152V1186" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M1385 1152V1186" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="1264.0" y="1188.0" width="52" height="52" rx="13" fill="#e8710a"/><g transform="translate(1290 1214) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
-<rect x="1359.0" y="1188.0" width="52" height="52" rx="13" fill="#94a3b8"/><g transform="translate(1385 1214) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
-<text x="1290" y="1262" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">healthy</text>
-<text x="1385" y="1262" font-size="18" font-weight="700" text-anchor="middle" fill="#64748b">failing</text>
-<text x="1337" y="1290" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">failing ones get no traffic</text>
-<text x="784" y="1190" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_lb</text>
-<text x="850" y="1190" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">needs subnets in 2 zones (ALB)</text>
-<text x="784" y="1222" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">internet-facing</text>
-<text x="925" y="1222" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">in public subnets</text>
-<text x="784" y="1250" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">internal</text>
-<text x="925" y="1250" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">in private subnets, for</text>
-<text x="925" y="1274" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">service to service traffic</text>
-<rect x="1480" y="998" width="680" height="316" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<text x="1504" y="1034" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">Which load balancer?</text>
-<text x="2136" y="1034" font-size="20" font-weight="400" text-anchor="end" fill="#64748b">all three are ELB</text>
-<rect x="1500" y="1050" width="640" height="78" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<rect x="1516.0" y="1065.0" width="48" height="48" rx="12" fill="#7c3aed"/><g transform="translate(1540 1089) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
-<text x="1578" y="1083" font-size="21" font-weight="700" text-anchor="start" fill="#1e293b">ALB</text>
-<text x="1650" y="1083" font-size="20" font-weight="400" text-anchor="start" fill="#64748b">HTTP and HTTPS</text>
-<text x="1578" y="1110" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">Routes by host or path. The default for web apps and APIs.</text>
-<rect x="1500" y="1136" width="640" height="78" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<rect x="1516.0" y="1151.0" width="48" height="48" rx="12" fill="#7c3aed"/><g transform="translate(1540 1175) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
-<text x="1578" y="1169" font-size="21" font-weight="700" text-anchor="start" fill="#1e293b">NLB</text>
-<text x="1650" y="1169" font-size="20" font-weight="400" text-anchor="start" fill="#64748b">TCP, UDP and TLS</text>
-<text x="1578" y="1196" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">One fixed IP per zone, very fast. Used behind PrivateLink.</text>
-<rect x="1500" y="1222" width="640" height="78" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<rect x="1516.0" y="1237.0" width="48" height="48" rx="12" fill="#7c3aed"/><g transform="translate(1540 1261) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
-<text x="1578" y="1255" font-size="21" font-weight="700" text-anchor="start" fill="#1e293b">GWLB</text>
-<text x="1650" y="1255" font-size="20" font-weight="400" text-anchor="start" fill="#64748b">all IP traffic</text>
-<text x="1578" y="1282" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">Sends traffic through firewall appliances. Rarely needed.</text>
-<text x="40" y="1360" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">Timeout? Check the route table, then the NACL, then the security group. A 502, 503 or 504 means you reached the load balancer: check target health and SG app.</text>
-<text x="40" y="1398" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">Subnets have a route table and a NACL; resources have security groups. Traffic must pass all of them. Start with security groups, and add NACL rules only to block something.</text>
+<text x="822" y="379" font-size="23" font-weight="700" fill="#1e293b">Add the detail<tspan font-size="20" font-weight="400" fill="#64748b"> · who, what, where</tspan></text>
+<circle cx="1260" cy="371" r="15" fill="#1e293b"/>
+<text x="1260" y="378" font-size="20" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="1284" y="379" font-size="23" font-weight="700" fill="#1e293b">Connect it<tspan font-size="20" font-weight="400" fill="#64748b"> · to a subnet or resource</tspan></text>
+<circle cx="1722" cy="371" r="15" fill="#1e293b"/>
+<text x="1722" y="378" font-size="20" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<text x="1746" y="379" font-size="23" font-weight="700" fill="#1e293b">What you get<tspan font-size="20" font-weight="400" fill="#64748b"> · the result</tspan></text>
+<rect x="40" y="394" width="2120" height="147" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="441.5" width="52" height="52" rx="13" fill="#7c3aed"/><g transform="translate(84 467.5) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
+<text x="120" y="462.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Let users in</text>
+<text x="120" y="488.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">HTTPS, port 443</text>
+<rect x="320" y="400" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M760 467.5H781" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="336" y="422" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_lb</text>
+<text x="336" y="444" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">name               = <tspan font-weight="700" fill="#1e293b">web</tspan></text>
+<text x="336" y="466" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">load_balancer_type = <tspan font-weight="700" fill="#1e293b">application</tspan></text>
+<text x="336" y="488" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">subnets            = <tspan font-weight="700" fill="#1e293b">public 1, public 2</tspan></text>
+<text x="336" y="510" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">security_groups    = <tspan font-weight="700" fill="#1e293b">alb</tspan></text>
+<rect x="782" y="400" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1222 467.5H1243" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="798" y="422" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_lb_listener</text>
+<text x="798" y="444" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">load_balancer_arn = <tspan font-weight="700" fill="#1e293b">web</tspan></text>
+<text x="798" y="466" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">port              = <tspan font-weight="700" fill="#1e293b">443</tspan></text>
+<text x="798" y="488" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">certificate_arn   = <tspan font-weight="700" fill="#1e293b">shop-cert</tspan></text>
+<text x="798" y="510" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">default_action    = <tspan font-weight="700" fill="#1e293b">forward to app</tspan></text>
+<rect x="1244" y="400" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1684 467.5H1705" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1260" y="422" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_lb_target_group</text>
+<text x="1260" y="444" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">name              = <tspan font-weight="700" fill="#1e293b">app</tspan></text>
+<text x="1260" y="466" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">port              = <tspan font-weight="700" fill="#1e293b">8080</tspan></text>
+<text x="1260" y="488" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">vpc_id            = <tspan font-weight="700" fill="#1e293b">main</tspan></text>
+<text x="1260" y="510" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">health_check.path = <tspan font-weight="700" fill="#1e293b">/healthz</tspan></text>
+<rect x="1706" y="400" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="422" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">One public entry, private EC2s behind it</text>
+<text x="1722" y="444" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">SG alb allows 443 from 0.0.0.0/0.</text>
+<text x="1722" y="466" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">An Auto Scaling group joins the target</text>
+<text x="1722" y="488" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">group with target_group_arns.</text>
+<rect x="40" y="548" width="2120" height="147" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="595.5" width="52" height="52" rx="13" fill="#7c3aed"/><g transform="translate(84 621.5) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 12V4c0-6 5-6 14-6s14-4 14-10M9-8l5-5 5 5M-14 4v-16M-19-8l5-5 5 5"/></g>
+<text x="120" y="616.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Public subnet</text>
+<text x="120" y="642.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">route to the internet</text>
+<rect x="320" y="554" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M760 621.5H781" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="336" y="576" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_route_table</text>
+<text x="336" y="598" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">vpc_id = <tspan font-weight="700" fill="#1e293b">main</tspan></text>
+<text x="336" y="620" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Named &quot;public&quot; with a Name tag.</text>
+<text x="336" y="642" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">The local route is already in it.</text>
+<rect x="782" y="554" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1222 621.5H1243" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="798" y="576" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_route</text>
+<text x="798" y="598" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">route_table_id         = <tspan font-weight="700" fill="#1e293b">public</tspan></text>
+<text x="798" y="620" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">destination_cidr_block = <tspan font-weight="700" fill="#1e293b">0.0.0.0/0</tspan></text>
+<text x="798" y="642" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">gateway_id             = <tspan font-weight="700" fill="#1e293b">main</tspan></text>
+<rect x="1244" y="554" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1684 621.5H1705" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1260" y="576" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_route_table_association</text>
+<text x="1260" y="598" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">subnet_id      = <tspan font-weight="700" fill="#1e293b">public 1</tspan></text>
+<text x="1260" y="620" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">route_table_id = <tspan font-weight="700" fill="#1e293b">public</tspan></text>
+<text x="1260" y="642" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">One for each subnet that uses the table.</text>
+<rect x="1706" y="554" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="576" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">This route makes the subnet public</text>
+<text x="1722" y="598" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Without it, nothing in the subnet can</text>
+<text x="1722" y="620" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">reach or be reached from the internet.</text>
+<rect x="40" y="702" width="2120" height="147" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="749.5" width="52" height="52" rx="13" fill="#7c3aed"/><g transform="translate(84 775.5) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-16-10h10v20h-10M-6 0h21M8-7l8 7-8 7"/></g>
+<text x="120" y="770.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Out to internet</text>
+<text x="120" y="796.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">from the app subnets</text>
+<rect x="320" y="708" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M760 775.5H781" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="336" y="730" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_nat_gateway</text>
+<text x="336" y="752" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">subnet_id     = <tspan font-weight="700" fill="#1e293b">public 1</tspan></text>
+<text x="336" y="774" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">allocation_id = <tspan font-weight="700" fill="#1e293b">nat 1 (aws_eip)</tspan></text>
+<text x="336" y="796" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">It sits in a public subnet.</text>
+<rect x="782" y="708" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1222 775.5H1243" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="798" y="730" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_route</text>
+<text x="798" y="752" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">route_table_id         = <tspan font-weight="700" fill="#1e293b">app 1</tspan></text>
+<text x="798" y="774" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">destination_cidr_block = <tspan font-weight="700" fill="#1e293b">0.0.0.0/0</tspan></text>
+<text x="798" y="796" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">nat_gateway_id         = <tspan font-weight="700" fill="#1e293b">nat 1</tspan></text>
+<rect x="1244" y="708" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1684 775.5H1705" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1260" y="730" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_route_table_association</text>
+<text x="1260" y="752" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">subnet_id      = <tspan font-weight="700" fill="#1e293b">app 1</tspan></text>
+<text x="1260" y="774" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">route_table_id = <tspan font-weight="700" fill="#1e293b">app 1</tspan></text>
+<text x="1260" y="796" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Repeat all three steps for zone 2.</text>
+<rect x="1706" y="708" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="730" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Outbound only, replies come back</text>
+<text x="1722" y="752" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">For S3, a gateway aws_vpc_endpoint adds</text>
+<text x="1722" y="774" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">its own route and skips the NAT.</text>
+<rect x="40" y="856" width="2120" height="147" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="903.5" width="52" height="52" rx="13" fill="#c81e1e"/><g transform="translate(84 929.5) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
+<text x="120" y="924.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Load balancer</text>
+<text x="120" y="950.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">to app, port 8080</text>
+<rect x="320" y="862" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M760 929.5H781" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="336" y="884" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_security_group</text>
+<text x="336" y="906" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">name   = <tspan font-weight="700" fill="#1e293b">app</tspan></text>
+<text x="336" y="928" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">vpc_id = <tspan font-weight="700" fill="#1e293b">main</tspan></text>
+<text x="336" y="950" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Terraform starts it with no rules at all,</text>
+<text x="336" y="972" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">so outbound is blocked too.</text>
+<rect x="782" y="862" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1222 929.5H1243" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="798" y="884" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_vpc_security_group_ingress_rule</text>
+<text x="798" y="906" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">security_group_id            = <tspan font-weight="700" fill="#1e293b">app</tspan></text>
+<text x="798" y="928" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">referenced_security_group_id = <tspan font-weight="700" fill="#1e293b">alb</tspan></text>
+<text x="798" y="950" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">from_port                    = <tspan font-weight="700" fill="#1e293b">8080</tspan></text>
+<text x="798" y="972" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">to_port                      = <tspan font-weight="700" fill="#1e293b">8080</tspan></text>
+<rect x="1244" y="862" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1684 929.5H1705" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1260" y="884" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_instance</text>
+<text x="1260" y="906" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">vpc_security_group_ids = <tspan font-weight="700" fill="#1e293b">app</tspan></text>
+<text x="1260" y="928" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Same argument on aws_launch_template.</text>
+<rect x="1706" y="862" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="884" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Only the load balancer reaches the app</text>
+<text x="1722" y="906" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Replies are automatic. For outbound, add</text>
+<text x="1722" y="928" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">aws_vpc_security_group_egress_rule:</text>
+<text x="1722" y="950" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">5432 to SG db, 443 to 0.0.0.0/0.</text>
+<rect x="40" y="1010" width="2120" height="147" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="1057.5" width="52" height="52" rx="13" fill="#2f5fd0"/><g transform="translate(84 1083.5) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="120" y="1078.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">App to database</text>
+<text x="120" y="1104.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">port 5432</text>
+<rect x="320" y="1016" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M760 1083.5H781" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="336" y="1038" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_security_group</text>
+<text x="336" y="1060" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">name   = <tspan font-weight="700" fill="#1e293b">db</tspan></text>
+<text x="336" y="1082" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">vpc_id = <tspan font-weight="700" fill="#1e293b">main</tspan></text>
+<rect x="782" y="1016" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1222 1083.5H1243" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="798" y="1038" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_vpc_security_group_ingress_rule</text>
+<text x="798" y="1060" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">security_group_id            = <tspan font-weight="700" fill="#1e293b">db</tspan></text>
+<text x="798" y="1082" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">referenced_security_group_id = <tspan font-weight="700" fill="#1e293b">app</tspan></text>
+<text x="798" y="1104" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">from_port                    = <tspan font-weight="700" fill="#1e293b">5432</tspan></text>
+<text x="798" y="1126" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">to_port                      = <tspan font-weight="700" fill="#1e293b">5432</tspan></text>
+<rect x="1244" y="1016" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1684 1083.5H1705" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1260" y="1038" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_db_instance</text>
+<text x="1260" y="1060" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">vpc_security_group_ids = <tspan font-weight="700" fill="#1e293b">db</tspan></text>
+<text x="1260" y="1082" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">db_subnet_group_name   = <tspan font-weight="700" fill="#1e293b">db</tspan></text>
+<text x="1260" y="1104" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">publicly_accessible    = <tspan font-weight="700" fill="#1e293b">false</tspan></text>
+<rect x="1706" y="1016" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="1038" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">The chain: alb, then app, then db</text>
+<text x="1722" y="1060" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Each group names the one before it, so no</text>
+<text x="1722" y="1082" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">IPs to update. SG db needs no outbound.</text>
+<rect x="40" y="1164" width="2120" height="147" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="1211.5" width="52" height="52" rx="13" fill="#0f766e"/><g transform="translate(84 1237.5) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-12h30v24h-30zM-15-4h30M-15 4h30M-4-12v8M6-4v8M-4 4v8"/></g>
+<text x="120" y="1232.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Subnet firewall</text>
+<text x="120" y="1258.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">optional extra, here db</text>
+<rect x="320" y="1170" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M760 1237.5H781" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="336" y="1192" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_network_acl</text>
+<text x="336" y="1214" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">vpc_id     = <tspan font-weight="700" fill="#1e293b">main</tspan></text>
+<text x="336" y="1236" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">subnet_ids = <tspan font-weight="700" fill="#1e293b">db 1, db 2</tspan></text>
+<text x="336" y="1258" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Connected here, by subnet_ids.</text>
+<text x="336" y="1280" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Ends with a built-in deny for the rest.</text>
+<rect x="782" y="1170" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1222 1237.5H1243" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="798" y="1192" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_network_acl_rule  requests in</text>
+<text x="798" y="1214" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">rule_number = <tspan font-weight="700" fill="#1e293b">100</tspan></text>
+<text x="798" y="1236" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">cidr_block  = <tspan font-weight="700" fill="#1e293b">10.10.2.0/23</tspan></text>
+<text x="798" y="1258" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">from_port   = <tspan font-weight="700" fill="#1e293b">5432</tspan></text>
+<text x="798" y="1280" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">to_port     = <tspan font-weight="700" fill="#1e293b">5432</tspan></text>
+<rect x="1244" y="1170" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<path d="M1684 1237.5H1705" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1260" y="1192" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_network_acl_rule  replies out</text>
+<text x="1260" y="1214" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">egress     = <tspan font-weight="700" fill="#1e293b">true</tspan></text>
+<text x="1260" y="1236" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">cidr_block = <tspan font-weight="700" fill="#1e293b">10.10.2.0/23</tspan></text>
+<text x="1260" y="1258" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">from_port  = <tspan font-weight="700" fill="#1e293b">1024</tspan></text>
+<text x="1260" y="1280" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">to_port    = <tspan font-weight="700" fill="#1e293b">65535</tspan></text>
+<rect x="1706" y="1170" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="1192" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Replies need their own rule</text>
+<text x="1722" y="1214" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Forget step 3 and every query times out.</text>
+<text x="1722" y="1236" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Only IP ranges, no security groups.</text>
+<text x="1722" y="1258" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Most setups keep the default: allow all.</text>
+<text x="40" y="1362" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">IDs are shortened to names, and some required arguments are left out, like ip_protocol, protocol and rule_action. default_action is a block, not a single value.</text>
+<text x="40" y="1398" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">Timeout? Check the route table, then the NACL, then the security group. A 502, 503 or 504 means you reached the load balancer: check target health and SG app.</text>
 </svg>

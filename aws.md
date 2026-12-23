@@ -51,6 +51,38 @@ Created on VPC:
 - can be associated with multiple subnets
 - stateless
 - response not automatically allowed, needs its own rule
+- by default a new one blocks everything, the default one of the VPC allows everything
+
+## Security Group vs NACL
+
+| | Security Group | NACL |
+|---|---|---|
+| protects | network interface | whole subnet |
+| rules | allow only | allow and deny |
+| response | automatic | needs its own rule (ports 1024-65535) |
+| order | all rules count | lowest number wins |
+| source | IP range or another SG | IP range only |
+| same subnet traffic | checked | not checked |
+
+- use security groups as the main firewall, reference SG from SG: alb -> app -> db
+- keep the default NACL, add rules only to block something (e.g. an IP range)
+- Terraform removes the default allow all outbound from a new SG, add egress rules
+
+## Load Balancer (ELB)
+
+- listener (port, certificate) -> rule (host, path) -> target group (port, health check) -> EC2, IP, Lambda
+- target group sends traffic only to healthy targets
+- internet-facing -> public subnets, internal -> private subnets
+- ALB needs subnets in at least 2 AZs
+- EC2 stays in a private subnet, its SG allows only the SG of the load balancer
+- timeout -> check route table, NACL, SG
+- 502, 503, 504 -> load balancer was reached, check target health and SG of the app
+
+Types:
+
+- ALB -> HTTP/HTTPS, routes by host or path, default for web apps and APIs, can use WAF
+- NLB -> TCP/UDP/TLS, one fixed IP per AZ, very fast, used behind Private Link
+- GWLB -> all IP traffic, sends it through firewall appliances, rarely needed
 
 ## VPC peering
 
