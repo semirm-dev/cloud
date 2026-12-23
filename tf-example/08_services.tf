@@ -1,26 +1,65 @@
-resource "google_service_account" "services" {
-  for_each = local.sa_map
+resource "aws_iam_role" "services" {
+  for_each = local.service_roles
 
-  account_id   = each.value
-  display_name = each.key
-
-  depends_on = [google_project_service.apis]
+  name               = each.value
+  assume_role_policy = data.aws_iam_policy_document.pod_identity.json
 }
 
-# Lets the Kubernetes service account default/<service> act as the Google one
-resource "google_service_account_iam_member" "workload_identity" {
-  for_each = local.sa_map
+data "aws_iam_policy_document" "pod_identity" {
+  statement {
+    actions = ["sts:AssumeRole", "sts:TagSession"]
 
-  service_account_id = google_service_account.services[each.key].name
-  role               = "roles/iam.workloadIdentityUser"
-  member             = "serviceAccount:${module.gke_cluster.workload_pool}[default/${each.key}]"
+    principals {
+      type        = "Service"
+      identifiers = ["pods.eks.amazonaws.com"]
+    }
+  }
 }
 
-# Only the APIs talk to the database, the worker doesn't
-resource "google_secret_manager_secret_iam_member" "db_pass" {
+# A pod with the Kubernetes service account app/<service> gets the role, without any keys
+resource "aws_eks_pod_identity_association" "services" {
+  for_each = local.service_roles
+
+  cluster_name    = module.eks_cluster.name
+  namespace       = "app"
+  service_account = each.key
+  role_arn        = aws_iam_role.services[each.key].arn
+}
+
+# New value on every run, never stored in state. It is only sent to AWS when signing_key_version changes.
+ephemeral "random_password" "signing_key" {
+  length  = 64
+  special = false
+}
+
+# A deleted secret keeps its name for 30 days, name_prefix lets you rebuild before that
+resource "aws_secretsmanager_secret" "signing_key" {
+  name_prefix = "${local.name_prefix}-signing-key-"
+}
+
+resource "aws_secretsmanager_secret_version" "signing_key" {
+  secret_id                = aws_secretsmanager_secret.signing_key.id
+  secret_string_wo         = ephemeral.random_password.signing_key.result
+  secret_string_wo_version = var.signing_key_version
+}
+
+# Only the APIs use the database and the signing key, the worker doesn't
+data "aws_iam_policy_document" "api" {
+  statement {
+    actions   = ["rds-db:connect"]
+    resources = ["arn:aws:rds-db:${var.region}:${var.account_id}:dbuser:${aws_db_instance.main.resource_id}/orders_svc"]
+  }
+
+  statement {
+    actions   = ["secretsmanager:GetSecretValue"]
+    resources = [aws_secretsmanager_secret.signing_key.arn]
+  }
+}
+
+resource "aws_iam_role_policy" "api" {
   for_each = toset(local.apis_only)
 
-  secret_id = google_secret_manager_secret.db_pass.id
-  role      = "roles/secretmanager.secretAccessor"
-  member    = google_service_account.services[each.key].member
+  name   = "database-and-signing-key"
+  role   = aws_iam_role.services[each.key].name
+  policy = data.aws_iam_policy_document.api.json
 }

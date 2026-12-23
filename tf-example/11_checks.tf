@@ -1,13 +1,8 @@
-# Only a warning if it fails. The DNS endpoint checks your Google login on
-# every request, so the check sends the same token Terraform runs with.
-data "google_client_config" "current" {}
-
+# Only a warning if it fails. EKS answers /healthz without a login, but only from the ranges in kubectl_cidrs.
 check "cluster_health" {
   data "http" "healthz" {
-    url = "https://${module.gke_cluster.dns_endpoint}/healthz"
-    request_headers = {
-      Authorization = "Bearer ${data.google_client_config.current.access_token}"
-    }
+    url         = "${module.eks_cluster.endpoint}/healthz"
+    ca_cert_pem = module.eks_cluster.ca_certificate
   }
 
   assert {

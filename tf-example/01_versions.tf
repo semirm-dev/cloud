@@ -2,9 +2,9 @@ terraform {
   required_version = "~> 1.11" # 1.11 is the first version with write-only arguments
 
   required_providers {
-    google = {
-      source  = "hashicorp/google"
-      version = "~> 7.0"
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
     }
     random = {
       source  = "hashicorp/random"
@@ -18,7 +18,9 @@ terraform {
 
   # Backends can't read variables, so the bucket is passed at init:
   # terraform init -backend-config="bucket=<your-state-bucket>"
-  backend "gcs" {
-    prefix = "gke-platform"
+  backend "s3" {
+    key          = "platform.tfstate"
+    region       = "eu-central-1"
+    use_lockfile = true # one apply at a time, S3 has no locking without this
   }
 }

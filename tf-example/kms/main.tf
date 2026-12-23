@@ -1,25 +1,27 @@
-# The key that encrypts the cluster's Kubernetes Secrets. Apply this once per
-# environment, before the main folder, and never destroy it: GCP never deletes
-# a key ring and its name stays taken, so keeping it here lets the main folder
+# The keys that encrypt the cluster's Kubernetes Secrets and the copied database backups.
+# Apply this once per environment, before the main folder, and never destroy it: without
+# them the Secrets and the backups are unreadable. Keeping them here lets the main folder
 # be destroyed and rebuilt.
 
 terraform {
   required_version = "~> 1.11"
 
   required_providers {
-    google = {
-      source  = "hashicorp/google"
-      version = "~> 7.0"
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
     }
   }
 
   # terraform init -backend-config="bucket=<your-state-bucket>"
-  backend "gcs" {
-    prefix = "gke-platform-kms"
+  backend "s3" {
+    key          = "kms.tfstate"
+    region       = "eu-central-1"
+    use_lockfile = true
   }
 }
 
-variable "project_id" {
+variable "account_id" {
   type = string
 }
 
@@ -29,43 +31,78 @@ variable "environment" {
 
 variable "region" {
   type    = string
-  default = "europe-west1"
+  default = "eu-central-1"
 }
 
-provider "google" {
-  project = var.project_id
-  region  = var.region
+variable "dr_region" {
+  type    = string
+  default = "eu-west-1"
+}
 
-  default_labels = {
+locals {
+  name_prefix = "${var.environment}-platform" # same as in 04_locals.tf, which looks the keys up by name
+
+  tags = {
     env        = var.environment
-    platform   = "gke"
+    platform   = "eks"
     managed-by = "terraform"
   }
 }
 
-resource "google_project_service" "cloudkms" {
-  service            = "cloudkms.googleapis.com"
-  disable_on_destroy = false
-}
+provider "aws" {
+  region              = var.region
+  allowed_account_ids = [var.account_id]
 
-# Same name 06_gke.tf looks up
-resource "google_kms_key_ring" "gke" {
-  name     = "gke-${var.environment}-eu"
-  location = var.region
-
-  depends_on = [google_project_service.cloudkms]
-}
-
-resource "google_kms_crypto_key" "gke_secrets" {
-  name            = "gke-secrets"
-  key_ring        = google_kms_key_ring.gke.id
-  rotation_period = "7776000s" # 90 days
-
-  lifecycle {
-    prevent_destroy = true # without this key every Secret in the cluster is unreadable
+  default_tags {
+    tags = local.tags
   }
 }
 
-output "gke_secrets_key" {
-  value = google_kms_crypto_key.gke_secrets.id
+provider "aws" {
+  alias               = "dr"
+  region              = var.dr_region
+  allowed_account_ids = [var.account_id]
+
+  default_tags {
+    tags = local.tags
+  }
+}
+
+resource "aws_kms_key" "eks_secrets" {
+  description         = "Kubernetes Secrets of ${local.name_prefix}"
+  enable_key_rotation = true # a new key version every year, old data stays readable
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "aws_kms_alias" "eks_secrets" {
+  name          = "alias/${local.name_prefix}-eks-secrets"
+  target_key_id = aws_kms_key.eks_secrets.id
+}
+
+# Only prod copies its database backups to the second region
+resource "aws_kms_key" "db_backups" {
+  count    = var.environment == "prod" ? 1 : 0
+  provider = aws.dr
+
+  description         = "Copied database backups of ${local.name_prefix}"
+  enable_key_rotation = true
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "aws_kms_alias" "db_backups" {
+  count    = var.environment == "prod" ? 1 : 0
+  provider = aws.dr
+
+  name          = "alias/${local.name_prefix}-db-backups"
+  target_key_id = aws_kms_key.db_backups[0].id
+}
+
+output "eks_secrets_key" {
+  value = aws_kms_key.eks_secrets.arn
 }

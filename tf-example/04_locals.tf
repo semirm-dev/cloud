@@ -1,28 +1,42 @@
-data "google_project" "current" {}
+data "aws_availability_zones" "available" {
+  state            = "available"
+  exclude_zone_ids = ["use1-az3", "cac1-az3"] # EKS can't place a control plane in these
+
+  filter {
+    name   = "zone-type"
+    values = ["availability-zone"] # no Local Zones
+  }
+}
 
 locals {
-  name_prefix = "gke-${var.environment}-eu"
+  name_prefix = "${var.environment}-platform"
   is_prod     = var.environment == "prod"
-  node_tag    = "${local.name_prefix}-nodes"
 
-  # Offsets are relative to env_cidr, of any size; the comments show a /16
-  cidr = {
-    nodes      = cidrsubnet(var.env_cidr, 6, 0) # x.x.0.0/22
-    dr         = cidrsubnet(var.env_cidr, 6, 1) # x.x.4.0/22, the us-central1 subnet
-    proxy_only = cidrsubnet(var.env_cidr, 7, 4) # x.x.8.0/23
-    sql        = cidrsubnet(var.env_cidr, 4, 1) # x.x.16.0/20
-    services   = cidrsubnet(var.env_cidr, 4, 2) # x.x.32.0/20
-    pods       = cidrsubnet(var.env_cidr, 1, 1) # x.x.128.0/17
+  tags = {
+    env        = var.environment
+    platform   = "eks"
+    managed-by = "terraform"
   }
 
-  # Static so partners can allowlist them. Two in prod, so one can be swapped without an outage.
-  nat_ip_count = var.enable_cloud_nat ? (local.is_prod ? 2 : 1) : 0
+  # Subnets always span 3 zones, they're free. Nodes and NAT gateways cost money, so only prod has them in all 3.
+  zones      = slice(sort(data.aws_availability_zones.available.names), 0, 3)
+  node_zones = local.is_prod ? local.zones : slice(local.zones, 0, 1)
+  nat_zones  = var.enable_nat ? local.node_zones : []
 
-  # Project numbers are unique, so this bucket name is too
-  assets_bucket = "assets-${data.google_project.current.number}"
+  # Zone => range. Offsets are relative to env_cidr, of any size; the comments show a /16.
+  cidr = {
+    private       = { for i, zone in local.zones : zone => cidrsubnet(var.env_cidr, 2, i) }       # x.x.0.0/18, x.x.64.0/18, x.x.128.0/18
+    public        = { for i, zone in local.zones : zone => cidrsubnet(var.env_cidr, 6, 48 + i) }  # x.x.192.0/22, ...
+    database      = { for i, zone in local.zones : zone => cidrsubnet(var.env_cidr, 6, 52 + i) }  # x.x.208.0/22, ...
+    control_plane = { for i, zone in local.zones : zone => cidrsubnet(var.env_cidr, 8, 224 + i) } # x.x.224.0/24, ...
+  }
 
-  # { "orders-api" = "sa-orders-api", ... }
-  sa_map = { for svc in var.microservices : svc => "sa-${svc}" }
+  # Bucket names are global, the account ID makes them unique
+  assets_bucket    = "${local.name_prefix}-assets-${var.account_id}"
+  flow_logs_bucket = "${local.name_prefix}-flow-logs-${var.account_id}"
+
+  # { "orders-api" = "dev-platform-orders-api", ... }
+  service_roles = { for svc in var.microservices : svc => "${local.name_prefix}-${svc}" }
 
   # ["orders-api", "payments-api"]
   apis_only = [for svc in var.microservices : svc if endswith(svc, "-api")]

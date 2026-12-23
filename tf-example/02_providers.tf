@@ -1,24 +1,20 @@
-provider "google" {
-  project = var.project_id
-  region  = var.region
+provider "aws" {
+  region              = var.region
+  allowed_account_ids = [var.account_id] # stops you from applying dev.tfvars while logged in to prod
 
-  # Set on every resource that takes labels, so billing and the console can filter by them
-  default_labels = {
-    env        = var.environment
-    platform   = "gke"
-    managed-by = "terraform"
+  # Set on every resource that takes tags, so billing and the console can filter by them
+  default_tags {
+    tags = local.tags
   }
 }
 
-# Used by the DR subnet in 05_network.tf
-provider "google" {
-  alias   = "us"
-  project = var.project_id
-  region  = "us-central1"
+# Used by the database backup copies in 07_database.tf
+provider "aws" {
+  alias               = "dr"
+  region              = var.dr_region
+  allowed_account_ids = [var.account_id]
 
-  default_labels = {
-    env        = var.environment
-    platform   = "gke"
-    managed-by = "terraform"
+  default_tags {
+    tags = local.tags
   }
 }

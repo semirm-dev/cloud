@@ -1,163 +1,226 @@
-resource "google_project_service" "apis" {
-  for_each = toset([
-    "compute.googleapis.com",
-    "container.googleapis.com",
-    "iam.googleapis.com",
-    "secretmanager.googleapis.com",
-    "servicenetworking.googleapis.com",
-    "sqladmin.googleapis.com",
-  ])
+resource "aws_vpc" "vpc" {
+  cidr_block           = var.env_cidr
+  enable_dns_support   = true
+  enable_dns_hostnames = true # EKS needs both
 
-  service            = each.key
-  disable_on_destroy = false
+  tags = { Name = "${local.name_prefix}-vpc" }
 }
 
-resource "google_compute_network" "vpc" {
-  name                    = "${local.name_prefix}-vpc"
-  routing_mode            = "REGIONAL" # switch to GLOBAL for hybrid connectivity
-  auto_create_subnetworks = false
+# Nodes and pods. No public IPs, they go out through NAT.
+resource "aws_subnet" "private" {
+  for_each = local.cidr.private
 
-  # Nothing here references the API resource, so the order has to be explicit
-  depends_on = [google_project_service.apis]
+  vpc_id            = aws_vpc.vpc.id
+  availability_zone = each.key
+  cidr_block        = each.value
+
+  tags = {
+    Name                              = "${local.name_prefix}-private-${each.key}"
+    "kubernetes.io/role/internal-elb" = "1" # where Kubernetes puts internal load balancers
+  }
 }
 
-resource "google_compute_subnetwork" "gke" {
-  name                     = "${local.name_prefix}-subnet"
-  ip_cidr_range            = local.cidr.nodes
-  network                  = google_compute_network.vpc.id
-  private_ip_google_access = true
+# Load balancers and NAT gateways only
+resource "aws_subnet" "public" {
+  for_each = local.cidr.public
 
-  dynamic "secondary_ip_range" {
-    for_each = { pods = local.cidr.pods, services = local.cidr.services }
-    content {
-      range_name    = secondary_ip_range.key
-      ip_cidr_range = secondary_ip_range.value
+  vpc_id            = aws_vpc.vpc.id
+  availability_zone = each.key
+  cidr_block        = each.value
+
+  tags = {
+    Name                     = "${local.name_prefix}-public-${each.key}"
+    "kubernetes.io/role/elb" = "1" # where Kubernetes puts public load balancers
+  }
+}
+
+# Where the EKS control plane reaches into the VPC. Own subnets, so pods can't use up the IPs an upgrade needs.
+# No route table of their own: the VPC's main one only routes locally.
+resource "aws_subnet" "control_plane" {
+  for_each = local.cidr.control_plane
+
+  vpc_id            = aws_vpc.vpc.id
+  availability_zone = each.key
+  cidr_block        = each.value
+
+  tags = { Name = "${local.name_prefix}-control-plane-${each.key}" }
+}
+
+# RDS. Only routed inside the VPC, like the control plane subnets.
+resource "aws_subnet" "database" {
+  for_each = local.cidr.database
+
+  vpc_id            = aws_vpc.vpc.id
+  availability_zone = each.key
+  cidr_block        = each.value
+
+  tags = { Name = "${local.name_prefix}-database-${each.key}" }
+}
+
+# No rules, so nothing that lands in the default group by accident can talk to anything
+resource "aws_default_security_group" "default" {
+  vpc_id = aws_vpc.vpc.id
+}
+
+resource "aws_internet_gateway" "igw" {
+  vpc_id = aws_vpc.vpc.id
+
+  tags = { Name = "${local.name_prefix}-igw" }
+}
+
+resource "aws_route_table" "public" {
+  vpc_id = aws_vpc.vpc.id
+
+  tags = { Name = "${local.name_prefix}-public" }
+}
+
+resource "aws_route" "public" {
+  route_table_id         = aws_route_table.public.id
+  destination_cidr_block = "0.0.0.0/0"
+  gateway_id             = aws_internet_gateway.igw.id
+}
+
+resource "aws_route_table_association" "public" {
+  for_each = aws_subnet.public
+
+  subnet_id      = each.value.id
+  route_table_id = aws_route_table.public.id
+}
+
+# Static so partners can allowlist them.
+# No prevent_destroy, so enable_nat = false can still drop them. Add it once partners allowlist these.
+resource "aws_eip" "nat" {
+  for_each = toset(local.nat_zones)
+
+  domain = "vpc"
+
+  tags = { Name = "${local.name_prefix}-nat-${each.key}" }
+}
+
+# One per zone in prod, so losing a zone doesn't cut off the others
+resource "aws_nat_gateway" "nat" {
+  for_each = toset(local.nat_zones)
+
+  allocation_id = aws_eip.nat[each.key].id
+  subnet_id     = aws_subnet.public[each.key].id
+
+  tags = { Name = "${local.name_prefix}-nat-${each.key}" }
+
+  # Nothing here references the internet gateway, so the order has to be explicit
+  depends_on = [aws_internet_gateway.igw]
+}
+
+resource "aws_route_table" "private" {
+  for_each = local.cidr.private
+
+  vpc_id = aws_vpc.vpc.id
+
+  tags = { Name = "${local.name_prefix}-private-${each.key}" }
+}
+
+resource "aws_route" "private" {
+  for_each = var.enable_nat ? toset(local.zones) : toset([])
+
+  route_table_id         = aws_route_table.private[each.key].id
+  destination_cidr_block = "0.0.0.0/0"
+  nat_gateway_id         = aws_nat_gateway.nat[contains(local.nat_zones, each.key) ? each.key : local.nat_zones[0]].id
+}
+
+resource "aws_route_table_association" "private" {
+  for_each = aws_subnet.private
+
+  subnet_id      = each.value.id
+  route_table_id = aws_route_table.private[each.key].id
+
+  depends_on = [aws_route.private] # 06_eks.tf relies on this: an associated subnet already has its way out
+}
+
+# Free, and keeps S3 traffic (image layers) off the NAT gateways, which bill per GB
+resource "aws_vpc_endpoint" "s3" {
+  vpc_id            = aws_vpc.vpc.id
+  service_name      = "com.amazonaws.${var.region}.s3"
+  vpc_endpoint_type = "Gateway"
+  route_table_ids   = [for table in aws_route_table.private : table.id]
+
+  tags = { Name = "${local.name_prefix}-s3" }
+}
+
+# Flow logs: who talked to whom, for when something looks wrong. S3 is much cheaper than CloudWatch for this.
+resource "aws_s3_bucket" "flow_logs" {
+  bucket = local.flow_logs_bucket
+}
+
+resource "aws_s3_bucket_public_access_block" "flow_logs" {
+  bucket                  = aws_s3_bucket.flow_logs.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_lifecycle_configuration" "flow_logs" {
+  bucket = aws_s3_bucket.flow_logs.id
+
+  rule {
+    id     = "expire"
+    status = "Enabled"
+
+    filter {}
+
+    expiration {
+      days = local.is_prod ? 90 : 30
+    }
+  }
+}
+
+data "aws_iam_policy_document" "flow_logs" {
+  statement {
+    actions   = ["s3:PutObject"]
+    resources = ["${aws_s3_bucket.flow_logs.arn}/*"]
+
+    principals {
+      type        = "Service"
+      identifiers = ["delivery.logs.amazonaws.com"]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "aws:SourceAccount"
+      values   = [var.account_id]
     }
   }
 
-  # A sample of the connections to and from every VM, for when something looks wrong
-  log_config {
-    aggregation_interval = "INTERVAL_5_SEC"
-    flow_sampling        = local.is_prod ? 0.2 : 0.1 # billed per GB, raise it while you investigate
-    metadata             = "INCLUDE_ALL_METADATA"
+  statement {
+    actions   = ["s3:GetBucketAcl", "s3:ListBucket"]
+    resources = [aws_s3_bucket.flow_logs.arn]
+
+    principals {
+      type        = "Service"
+      identifiers = ["delivery.logs.amazonaws.com"]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "aws:SourceAccount"
+      values   = [var.account_id]
+    }
   }
 }
 
-# Needed by regional and internal L7 load balancers (Gateway classes gke-l7-rilb, gke-l7-regional-external-managed)
-resource "google_compute_subnetwork" "proxy_only" {
-  name          = "${local.name_prefix}-proxy-only"
-  network       = google_compute_network.vpc.id
-  ip_cidr_range = local.cidr.proxy_only
-  purpose       = "REGIONAL_MANAGED_PROXY"
-  role          = "ACTIVE"
+resource "aws_s3_bucket_policy" "flow_logs" {
+  bucket = aws_s3_bucket.flow_logs.id
+  policy = data.aws_iam_policy_document.flow_logs.json
+
+  depends_on = [aws_s3_bucket_public_access_block.flow_logs]
 }
 
-# Lands in us-central1 because of the aliased provider
-resource "google_compute_subnetwork" "dr" {
-  provider = google.us
+resource "aws_flow_log" "vpc" {
+  vpc_id               = aws_vpc.vpc.id
+  traffic_type         = "ALL"
+  log_destination_type = "s3"
+  log_destination      = aws_s3_bucket.flow_logs.arn
 
-  name                     = "${local.name_prefix}-dr-subnet"
-  ip_cidr_range            = local.cidr.dr
-  network                  = google_compute_network.vpc.id
-  private_ip_google_access = true
-}
+  tags = { Name = "${local.name_prefix}-vpc" }
 
-resource "google_compute_router" "router" {
-  count = var.enable_cloud_nat ? 1 : 0
-
-  name    = "${local.name_prefix}-router"
-  network = google_compute_network.vpc.id
-}
-
-# No prevent_destroy, so enable_cloud_nat = false can still drop them. Add it once partners allowlist these.
-resource "google_compute_address" "nat" {
-  count = local.nat_ip_count
-
-  name = "${local.name_prefix}-nat-${count.index}"
-
-  depends_on = [google_project_service.apis]
-}
-
-resource "google_compute_router_nat" "nat" {
-  count = var.enable_cloud_nat ? 1 : 0
-
-  name                                = "${local.name_prefix}-nat"
-  router                              = google_compute_router.router[0].name
-  nat_ip_allocate_option              = "MANUAL_ONLY"
-  nat_ips                             = google_compute_address.nat[*].self_link
-  source_subnetwork_ip_ranges_to_nat  = "LIST_OF_SUBNETWORKS"
-  enable_dynamic_port_allocation      = true  # a busy node gets more ports instead of a fixed 64
-  enable_endpoint_independent_mapping = false # must be off with dynamic port allocation
-  min_ports_per_vm                    = 64
-  max_ports_per_vm                    = 4096
-
-  subnetwork {
-    name                    = google_compute_subnetwork.gke.id
-    source_ip_ranges_to_nat = ["ALL_IP_RANGES"]
-  }
-
-  # Only the connections NAT had to drop, like when a node ran out of ports
-  log_config {
-    enable = true
-    filter = "ERRORS_ONLY"
-  }
-}
-
-resource "google_compute_firewall" "allow_internal" {
-  name          = "${local.name_prefix}-allow-internal"
-  network       = google_compute_network.vpc.id
-  direction     = "INGRESS"
-  priority      = 1000
-  source_ranges = [local.cidr.nodes, local.cidr.pods]
-
-  allow {
-    protocol = "all"
-  }
-}
-
-resource "google_compute_firewall" "allow_lb_health_checks" {
-  name          = "${local.name_prefix}-allow-lb-health-checks"
-  network       = google_compute_network.vpc.id
-  direction     = "INGRESS"
-  priority      = 1000
-  source_ranges = ["35.191.0.0/16", "130.211.0.0/22"]
-  target_tags   = [local.node_tag]
-
-  allow {
-    protocol = "tcp"
-  }
-}
-
-# GCP already drops what no rule allows, but that implied rule logs nothing. This one does.
-resource "google_compute_firewall" "deny_all_ingress" {
-  name          = "${local.name_prefix}-deny-all-ingress"
-  network       = google_compute_network.vpc.id
-  direction     = "INGRESS"
-  priority      = 65534
-  source_ranges = ["0.0.0.0/0"]
-
-  deny {
-    protocol = "all"
-  }
-
-  log_config {
-    metadata = "INCLUDE_ALL_METADATA"
-  }
-}
-
-# Private connection between the VPC and Google-managed services (Cloud SQL)
-resource "google_compute_global_address" "sql_range" {
-  name          = "${local.name_prefix}-sql-range"
-  purpose       = "VPC_PEERING"
-  address_type  = "INTERNAL"
-  address       = cidrhost(local.cidr.sql, 0)
-  prefix_length = tonumber(split("/", local.cidr.sql)[1])
-  network       = google_compute_network.vpc.id
-}
-
-resource "google_service_networking_connection" "sql" {
-  network                 = google_compute_network.vpc.id
-  service                 = "servicenetworking.googleapis.com"
-  reserved_peering_ranges = [google_compute_global_address.sql_range.name]
-  deletion_policy         = "ABANDON" # otherwise destroy fails while Cloud SQL still holds the range
+  depends_on = [aws_s3_bucket_policy.flow_logs]
 }

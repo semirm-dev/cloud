@@ -1,6 +1,6 @@
 # Terraform HCL Reference & Cheat Sheet
 
-A practical reference covering core Terraform configuration blocks, loops, conditionals, and resource meta-arguments with real-world GCP & GKE examples.
+A practical reference covering core Terraform configuration blocks, loops, conditionals, and resource meta-arguments with real-world AWS & EKS examples.
 
 ---
 
@@ -8,22 +8,24 @@ A practical reference covering core Terraform configuration blocks, loops, condi
 
 ### 1. `terraform` (Settings & Backend Block)
 * **What it does:** Configures Terraform's own behavior, minimum CLI version, required provider sources/versions, and where the `.tfstate` file is stored remotely.
-* **What it is used for:** Pinning provider versions across a team so `terraform apply` behaves identically on every laptop and CI runner, and enabling remote state locking (GCS/S3).
+* **What it is used for:** Pinning provider versions across a team so `terraform apply` behaves identically on every laptop and CI runner, and enabling remote state locking (S3 needs `use_lockfile = true`).
 
 ```hcl
 terraform {
   required_version = "~> 1.11"
 
   required_providers {
-    google = {
-      source  = "hashicorp/google"
-      version = "~> 7.0"
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
     }
   }
 
-  backend "gcs" {
-    bucket = "my-org-tfstate-prod"
-    prefix = "prod/gke-platform"
+  backend "s3" {
+    bucket       = "my-org-tfstate-prod"
+    key          = "prod/eks-platform.tfstate"
+    region       = "eu-central-1"
+    use_lockfile = true # S3 has no locking without this
   }
 }
 ```
@@ -31,20 +33,23 @@ terraform {
 ---
 
 ### 2. `provider` (Cloud API Plugin Configuration)
-* **What it does:** Configures authentication, default project, and default region for a cloud or SaaS API (Google Cloud, AWS, Cloudflare, Kubernetes).
-* **What it is used for:** Connecting HCL declarations to actual cloud APIs, or defining multiple `alias` providers to deploy across two regions or two GCP projects in one run.
+* **What it does:** Configures authentication, default region, and default tags for a cloud or SaaS API (AWS, Google Cloud, Cloudflare, Kubernetes).
+* **What it is used for:** Connecting HCL declarations to actual cloud APIs, or defining multiple `alias` providers to deploy across two regions or two AWS accounts in one run.
 
 ```hcl
-provider "google" {
-  project = "my-prod-project"
-  region  = "europe-west1"
+provider "aws" {
+  region              = "eu-central-1"
+  allowed_account_ids = ["222222222222"] # refuses to run while logged in to another account
+
+  default_tags {
+    tags = { env = "prod", managed-by = "terraform" }
+  }
 }
 
 # Secondary aliased provider for multi-region resources
-provider "google" {
-  alias   = "us"
-  project = "my-prod-project"
-  region  = "us-central1"
+provider "aws" {
+  alias  = "dr"
+  region = "eu-west-1"
 }
 ```
 
@@ -66,12 +71,12 @@ variable "environment" {
 }
 
 variable "node_pools" {
-  description = "Map of GKE node pool configurations"
+  description = "Map of EKS node pool configurations"
   type = map(object({
-    machine_type = string
-    min_nodes    = number
-    max_nodes    = number
-    spot         = optional(bool, false)
+    instance_types = list(string)
+    min_nodes      = number
+    max_nodes      = number
+    spot           = optional(bool, false)
   }))
 }
 ```
@@ -80,16 +85,16 @@ variable "node_pools" {
 
 ### 4. `locals` (Private Computed Values & Constants)
 * **What it does:** Defines internal named expressions scoped strictly to the current `.tf` module.
-* **What it is used for:** Avoiding repetitive string interpolation, merging common labels/tags, and reshaping variables for loops.
+* **What it is used for:** Avoiding repetitive string interpolation, merging common tags, and reshaping variables for loops.
 
 ```hcl
 locals {
-  name_prefix = "gke-${var.environment}-eu"
+  name_prefix = "${var.environment}-platform"
 
-  common_labels = {
-    environment = var.environment
-    managed_by  = "terraform"
-    team        = "platform"
+  common_tags = {
+    env        = var.environment
+    managed-by = "terraform"
+    team       = "platform"
   }
 }
 ```
@@ -98,30 +103,29 @@ locals {
 
 ### 5. `data` (Read-Only External Lookups)
 * **What it does:** Queries existing infrastructure or metadata from cloud APIs without taking ownership or modifying it.
-* **What it is used for:** Fetching a Shared VPC created by another team, looking up the current GCP project number, or reading outputs from another state file.
+* **What it is used for:** Fetching a VPC created by another team, looking up the current AWS account ID, or reading outputs from another state file.
 
 ```hcl
-data "google_project" "current" {}
+data "aws_caller_identity" "current" {}
 
-data "google_compute_network" "shared_vpc" {
-  name    = "vpc-prod"
-  project = "net-host-project"
+data "aws_vpc" "shared" {
+  tags = { Name = "prod-vpc" }
 }
 ```
 
 ---
 
 ### 6. `resource` (Managed Infrastructure Objects)
-* **What it does:** Declares a real cloud object (VPC, subnet, GKE cluster, IAM binding) that Terraform creates, updates, and destroys to match your code.
+* **What it does:** Declares a real cloud object (VPC, subnet, EKS cluster, IAM role) that Terraform creates, updates, and destroys to match your code.
 * **What it is used for:** Every piece of infrastructure owned and lifecycle-managed by this Terraform state.
 
 ```hcl
-resource "google_compute_subnetwork" "gke_nodes" {
-  name                     = "${local.name_prefix}-subnet"
-  ip_cidr_range            = "10.10.0.0/20"
-  region                   = "europe-west1"
-  network                  = data.google_compute_network.shared_vpc.id
-  private_ip_google_access = true
+resource "aws_subnet" "nodes" {
+  vpc_id            = data.aws_vpc.shared.id
+  availability_zone = "eu-central-1a"
+  cidr_block        = "10.10.0.0/20"
+
+  tags = { Name = "${local.name_prefix}-nodes" }
 }
 ```
 
@@ -129,12 +133,12 @@ resource "google_compute_subnetwork" "gke_nodes" {
 
 ### 7. `output` (Return Values)
 * **What it does:** Exports values from a module or root stack to the CLI terminal, parent modules, or `terraform_remote_state` consumers.
-* **What it is used for:** Passing created VPC IDs, cluster endpoints, or Service Account emails into downstream layers.
+* **What it is used for:** Passing created VPC IDs, cluster endpoints, or IAM role ARNs into downstream layers.
 
 ```hcl
 output "subnet_id" {
-  description = "Self-link ID of the GKE worker nodes subnet"
-  value       = google_compute_subnetwork.gke_nodes.id
+  description = "ID of the EKS worker nodes subnet"
+  value       = aws_subnet.nodes.id
 }
 ```
 
@@ -142,15 +146,14 @@ output "subnet_id" {
 
 ### 8. `module` (Reusable Infrastructure Packages)
 * **What it does:** Instantiates another directory of `.tf` files (local path, Git repo, or Terraform Registry) as a single encapsulated component.
-* **What it is used for:** Reusing identical VPC, GKE, or IAM patterns across `dev`, `staging`, and `prod` without copy-pasting hundreds of lines of HCL.
+* **What it is used for:** Reusing identical VPC, EKS, or IAM patterns across `dev`, `staging`, and `prod` without copy-pasting hundreds of lines of HCL.
 
 ```hcl
-module "gke_cluster" {
-  source = "../../modules/gke_cluster"
+module "eks_cluster" {
+  source = "../../modules/eks_cluster"
 
-  cluster_name = local.name_prefix
-  subnet_id    = google_compute_subnetwork.gke_nodes.id
-  labels       = local.common_labels
+  cluster_name    = local.name_prefix
+  node_subnet_ids = { "eu-central-1a" = aws_subnet.nodes.id }
 }
 ```
 
@@ -158,35 +161,22 @@ module "gke_cluster" {
 
 ### 9. `ephemeral` & Write-Only Arguments (Secrets Without State Storage)
 * **What it does:** Generates or fetches temporary values (passwords, short-lived tokens) during `plan`/`apply` that are **never persisted** to `terraform.tfstate`. Paired with `*_wo` (write-only) resource arguments.
-* **What it is used for:** Provisioning database passwords or API secrets cleanly without leaking plaintext secrets into remote state files.
+* **What it is used for:** Provisioning API secrets or signing keys cleanly without leaking plaintext secrets into remote state files. For an RDS admin password you don't need it: `manage_master_user_password = true` lets AWS generate and rotate it.
 
 ```hcl
-ephemeral "random_password" "db_pass" {
-  length           = 24
-  special          = true
-  override_special = "!#$%&*()-_=+[]{}<>:?"
+ephemeral "random_password" "signing_key" {
+  length  = 64
+  special = false
 }
 
-resource "google_sql_user" "app_user" {
-  name                = "orders_svc"
-  instance            = google_sql_database_instance.main.name
-  password_wo         = ephemeral.random_password.db_pass.result
-  password_wo_version = 1 # Increment this number to rotate the password
+resource "aws_secretsmanager_secret" "signing_key" {
+  name_prefix = "orders-signing-key-"
 }
 
-# Save the same value to Secret Manager, otherwise nobody can ever read it
-resource "google_secret_manager_secret" "db_pass" {
-  secret_id = "orders-db-password"
-
-  replication {
-    auto {}
-  }
-}
-
-resource "google_secret_manager_secret_version" "db_pass" {
-  secret                 = google_secret_manager_secret.db_pass.id
-  secret_data_wo         = ephemeral.random_password.db_pass.result
-  secret_data_wo_version = 1 # Increment together with password_wo_version
+resource "aws_secretsmanager_secret_version" "signing_key" {
+  secret_id                = aws_secretsmanager_secret.signing_key.id
+  secret_string_wo         = ephemeral.random_password.signing_key.result
+  secret_string_wo_version = 1 # Increment this number to rotate the key
 }
 ```
 
@@ -197,24 +187,24 @@ resource "google_secret_manager_secret_version" "db_pass" {
 * **What it is used for:**
   * `moved`: Renaming a resource or moving it inside a module safely.
   * `import`: Adopting an existing manually created cloud resource into Terraform.
-  * `removed`: Detaching a resource from Terraform state while leaving it running in GCP/AWS.
+  * `removed`: Detaching a resource from Terraform state while leaving it running in AWS.
 
 ```hcl
-# Safely rename a resource without destroying the live GKE pool
+# Safely rename a resource without destroying the live node group
 moved {
-  from = google_container_node_pool.default
-  to   = google_container_node_pool.app_general
+  from = aws_eks_node_group.default
+  to   = aws_eks_node_group.app_general
 }
 
-# Adopt an existing manual GCS bucket into Terraform code
+# Adopt an existing manual S3 bucket into Terraform code
 import {
-  to = google_storage_bucket.assets
+  to = aws_s3_bucket.assets
   id = "my-existing-prod-assets-bucket"
 }
 
-# Stop managing a resource in Terraform without deleting it in GCP
+# Stop managing a resource in Terraform without deleting it in AWS
 removed {
-  from = google_compute_firewall.legacy_rule
+  from = aws_security_group.legacy
   lifecycle {
     destroy = false
   }
@@ -246,28 +236,27 @@ check "api_health" {
 
 ### 1. `for_each` (Map/Set Resource Loop — **Preferred**)
 * **What it does:** Creates one instance of a `resource` or `module` per item in a `map` or `set(string)`, tracking each instance by its **key name** (`each.key` and `each.value`).
-* **What it is used for:** Creating multiple node pools, subnets, firewall rules, or microservice IAM accounts where adding/removing one item must not affect the others.
+* **What it is used for:** Creating multiple node groups, subnets, security group rules, or microservice IAM roles where adding/removing one item must not affect the others.
 
 ```hcl
-resource "google_container_node_pool" "pools" {
+resource "aws_eks_node_group" "pools" {
   for_each = var.node_pools
 
-  name     = "${each.key}-pool"
-  cluster  = google_container_cluster.primary.id
-  location = "europe-west1"
+  cluster_name    = aws_eks_cluster.primary.name
+  node_group_name = each.key
+  node_role_arn   = aws_iam_role.nodes.arn
+  subnet_ids      = [aws_subnet.nodes.id]
+  instance_types  = each.value.instance_types
+  capacity_type   = each.value.spot ? "SPOT" : "ON_DEMAND"
 
-  autoscaling {
-    min_node_count = each.value.min_nodes
-    max_node_count = each.value.max_nodes
-  }
-
-  node_config {
-    machine_type = each.value.machine_type
-    spot         = each.value.spot
+  scaling_config {
+    min_size     = each.value.min_nodes
+    max_size     = each.value.max_nodes
+    desired_size = each.value.min_nodes
   }
 }
 # Reference a specific instance later via:
-# google_container_node_pool.pools["system"].id
+# aws_eks_node_group.pools["system"].id
 ```
 
 ---
@@ -277,15 +266,12 @@ resource "google_container_node_pool" "pools" {
 * **What it is used for:** **Boolean feature flags** (`count = var.enable_nat ? 1 : 0`) or identical numbered instances. *(Avoid `count` on lists—deleting element `0` shifts every subsequent index and forces Terraform to destroy/recreate resources).*
 
 ```hcl
-# Feature toggle: only create Cloud NAT when enabled
-resource "google_compute_router_nat" "nat" {
-  count = var.enable_cloud_nat ? 1 : 0
+# Feature toggle: only create the NAT gateway when enabled
+resource "aws_nat_gateway" "nat" {
+  count = var.enable_nat ? 1 : 0
 
-  name                               = "${local.name_prefix}-nat"
-  router                             = google_compute_router.router.name
-  region                             = "europe-west1"
-  nat_ip_allocate_option             = "AUTO_ONLY"
-  source_subnetwork_ip_ranges_to_nat = "ALL_SUBNETWORKS_ALL_IP_RANGES"
+  allocation_id = aws_eip.nat[0].id
+  subnet_id     = aws_subnet.public.id
 }
 ```
 
@@ -302,11 +288,11 @@ variable "microservices" {
 }
 
 locals {
-  # List transformation -> ["sa-orders-api", "sa-payments-api", "sa-billing-worker"]
-  sa_names = [for svc in var.microservices : "sa-${svc}"]
+  # List transformation -> ["prod-orders-api", "prod-payments-api", "prod-billing-worker"]
+  role_names = [for svc in var.microservices : "prod-${svc}"]
 
-  # Map transformation -> { "orders-api" = "sa-orders-api", ... }
-  sa_map = { for svc in var.microservices : svc => "sa-${svc}" }
+  # Map transformation -> { "orders-api" = "prod-orders-api", ... }
+  role_map = { for svc in var.microservices : svc => "prod-${svc}" }
 
   # Filtered list -> ["orders-api", "payments-api"]
   apis_only = [for svc in var.microservices : svc if endswith(svc, "-api")]
@@ -316,29 +302,30 @@ locals {
 ---
 
 ### 4. `dynamic` Blocks (Repeated Nested Blocks Inside One Resource)
-* **What it does:** Dynamically generates multiple nested configuration blocks *inside* a single resource (such as multiple `allow` rules inside one firewall or multiple secondary CIDR ranges inside one subnet).
+* **What it does:** Dynamically generates multiple nested configuration blocks *inside* a single resource (such as multiple alerts inside one budget or multiple taints inside one node group).
 * **What it is used for:** Avoiding hardcoded repetition of nested blocks when the number of entries varies by environment.
 
 ```hcl
-variable "secondary_ranges" {
-  type = map(string)
-  default = {
-    pods     = "10.16.0.0/16"
-    services = "10.17.0.0/20"
-  }
+variable "alert_thresholds" {
+  type    = list(number)
+  default = [50, 90, 100]
 }
 
-resource "google_compute_subnetwork" "gke" {
-  name          = "gke-subnet"
-  ip_cidr_range = "10.10.0.0/20"
-  region        = "europe-west1"
-  network       = "vpc-prod"
+resource "aws_budgets_budget" "monthly" {
+  name         = "monthly"
+  budget_type  = "COST"
+  limit_amount = "100"
+  limit_unit   = "USD"
+  time_unit    = "MONTHLY"
 
-  dynamic "secondary_ip_range" {
-    for_each = var.secondary_ranges
+  dynamic "notification" {
+    for_each = var.alert_thresholds
     content {
-      range_name    = secondary_ip_range.key
-      ip_cidr_range = secondary_ip_range.value
+      comparison_operator        = "GREATER_THAN"
+      threshold                  = notification.value
+      threshold_type             = "PERCENTAGE"
+      notification_type          = "ACTUAL"
+      subscriber_email_addresses = ["you@example.com"]
     }
   }
 }
@@ -348,17 +335,15 @@ resource "google_compute_subnetwork" "gke" {
 
 ### 5. Ternary Conditionals (`condition ? true_val : false_val`)
 * **What it does:** Evaluates a boolean condition inline and returns one of two expressions of the same type.
-* **What it is used for:** Adjusting sizing, deletion protection, or release channels between `prod` and non-prod environments.
+* **What it is used for:** Adjusting sizing, deletion protection, or high availability between `prod` and non-prod environments.
 
 ```hcl
-resource "google_container_cluster" "primary" {
-  name                = local.name_prefix
-  location            = "europe-west1"
+resource "aws_db_instance" "main" {
+  identifier          = "${local.name_prefix}-postgres"
+  instance_class      = var.environment == "prod" ? "db.m7g.large" : "db.t4g.medium"
+  multi_az            = var.environment == "prod"
   deletion_protection = var.environment == "prod"
-
-  release_channel {
-    channel = var.environment == "prod" ? "REGULAR" : "RAPID"
-  }
+  # ...
 }
 ```
 
@@ -366,20 +351,21 @@ resource "google_container_cluster" "primary" {
 
 ### 6. `depends_on` (Explicit Dependency Ordering)
 * **What it does:** Forces Terraform to finish creating/updating a target resource before starting the dependent resource, even when no attribute is referenced directly between them.
-* **What it is used for:** Waiting for GCP project APIs (`google_project_service`) or IAM permissions to propagate before provisioning resources that rely on them.
+* **What it is used for:** Waiting for IAM permissions or network routes before provisioning resources that rely on them. On a whole module it also delays every data source inside until apply, so prefer passing a value that already carries the dependency.
 
 ```hcl
-resource "google_project_service" "container_api" {
-  service            = "container.googleapis.com"
-  disable_on_destroy = false
+resource "aws_iam_role_policy_attachment" "nodes" {
+  role       = aws_iam_role.nodes.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"
 }
 
-resource "google_container_cluster" "primary" {
-  name     = "gke-prod"
-  location = "europe-west1"
+resource "aws_eks_node_group" "app" {
+  cluster_name  = aws_eks_cluster.primary.name
+  node_role_arn = aws_iam_role.nodes.arn # references the role, not its permissions
+  # ...
 
-  # Wait until the Kubernetes Engine API is enabled before calling it
-  depends_on = [google_project_service.container_api]
+  # Nodes that boot before the role has its permissions never join the cluster
+  depends_on = [aws_iam_role_policy_attachment.nodes]
 }
 ```
 
@@ -393,19 +379,23 @@ resource "google_container_cluster" "primary" {
   * `ignore_changes`: Prevents Terraform from reverting attributes managed externally (such as Cluster Autoscaler node counts or Kubernetes labels added by operators).
 
 ```hcl
-resource "google_sql_database_instance" "prod_db" {
-  name             = "prod-postgres-primary"
-  database_version = "POSTGRES_16"
-  region           = "europe-west1"
-
-  settings {
-    edition = "ENTERPRISE" # Postgres 16 defaults to ENTERPRISE_PLUS, which rejects db-custom tiers
-    tier    = "db-custom-4-16384"
-  }
+resource "aws_db_instance" "prod_db" {
+  identifier     = "prod-postgres"
+  engine         = "postgres"
+  engine_version = "16"
+  instance_class = "db.m7g.large"
+  # ...
 
   lifecycle {
     prevent_destroy = true
-    ignore_changes  = [settings[0].disk_size] # Allow storage auto-increase without drift
+  }
+}
+
+resource "aws_eks_node_group" "app" {
+  # ...
+
+  lifecycle {
+    ignore_changes = [scaling_config[0].desired_size] # The cluster autoscaler changes it
   }
 }
 ```
@@ -436,7 +426,7 @@ terraform plan
 ```
 
 ### 3. State Doesn't Match Reality
-* **How it happens:** Terraform was killed after the cloud created a resource but before saving it, the state upload failed, or someone changed things by hand. Often shows up as "resource already exists", but resources without unique names (like VMs with generated IDs) just get created twice. Check the cloud's audit log for what the run created.
+* **How it happens:** Terraform was killed after the cloud created a resource but before saving it, the state upload failed, or someone changed things by hand. Often shows up as "resource already exists", but resources without unique names (like EC2 instances with generated IDs) just get created twice. Check CloudTrail for what the run created.
 * **Fix:**
   * Resource exists but isn't in state: use an `import` block (Part 1, section 10) or `terraform import`.
   * State upload failed: Terraform leaves `errored.tfstate` in the working directory, so run `terraform state push errored.tfstate`. In CI the file disappears with the runner, so `ci/terraform_ci.yaml` retries the push and, if that fails too, keeps an encrypted copy as the `errored-tfstate` artifact for 7 days. To recover from it:

@@ -1,22 +1,22 @@
-# On a fresh project these do nothing. They matter when state already has
+# On a fresh account these do nothing. They matter when state already has
 # the old addresses, and can be deleted once every environment is applied.
 
-# The pool used to be a plain root resource, now it lives in the module's for_each
+# The node group used to be a plain root resource, now it lives in the module's for_each
 moved {
-  from = google_container_node_pool.default
-  to   = module.gke_cluster.google_container_node_pool.pools["system"]
+  from = aws_eks_node_group.default
+  to   = module.eks_cluster.aws_eks_node_group.pools["system-eu-central-1a"]
 }
 
 # Importing something that doesn't exist is an error, hence the toggle
 import {
   for_each = var.import_assets_bucket ? toset([local.assets_bucket]) : toset([])
-  to       = google_storage_bucket.assets
+  to       = aws_s3_bucket.assets
   id       = each.key
 }
 
-# Forget the old firewall rule but leave it running in GCP
+# Forget the old security group but leave it running in AWS
 removed {
-  from = google_compute_firewall.legacy_rule
+  from = aws_security_group.legacy
 
   lifecycle {
     destroy = false

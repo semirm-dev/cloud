@@ -1,23 +1,29 @@
-project_id  = "my-prod-project"
-environment = "prod"
-env_cidr    = "10.20.0.0/16" # 256 nodes at most
+account_id         = "222222222222"
+environment        = "prod"
+env_cidr           = "10.20.0.0/16"
+kubernetes_version = "1.36"
+kubectl_cidrs      = ["203.0.113.10/32"] # your office or VPN
 
-# Totals across the 3 zones: a multiple of 3 keeps them even
+monthly_budget_usd = 1500
+alert_emails       = ["you@example.com"]
+
+# Per zone, and prod has 3 of them
 node_pools = {
   system = {
-    machine_type = "e2-standard-2"
-    min_nodes    = 3
-    max_nodes    = 6
+    instance_types = ["t3a.large"]
+    min_per_zone   = 1
+    max_per_zone   = 2
   }
   app = {
-    machine_type = "e2-standard-4"
-    min_nodes    = 3
-    max_nodes    = 15
+    instance_types = ["m7a.xlarge"]
+    min_per_zone   = 1
+    max_per_zone   = 5
   }
+  # Several types of the same size, so there's nearly always Spot capacity
   batch = {
-    machine_type = "e2-standard-4"
-    min_nodes    = 0
-    max_nodes    = 15
-    spot         = true
+    instance_types = ["m7a.xlarge", "m6a.xlarge", "m7i.xlarge"]
+    min_per_zone   = 0
+    max_per_zone   = 5
+    spot           = true
   }
 }
