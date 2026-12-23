@@ -22,10 +22,10 @@
 <path d="M970 436V548" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M970 594V705H708" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M970 705H1232" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M680 790V822" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M1240 790V862H710" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M612 750H540V966H668V1034" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M1290 790V966H692V1034" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M680 733V834" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1260 733V862H708" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M652 705H540V966H680V1034" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1260 862V966H680" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/>
 <path d="M1288 705H1440V600" fill="none" stroke="#e8710a" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M1468 571H1525V152" fill="none" stroke="#e8710a" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
 <text x="1550" y="140" font-size="20" font-weight="600" text-anchor="end" fill="#e8710a">internet, outbound only</text>
@@ -58,10 +58,10 @@
 <text x="1268.0" y="410" font-size="18" font-weight="700" text-anchor="middle" fill="#0f766e">WAF policy</text>
 <rect x="1167.0" y="385.5" width="34" height="34" rx="8.5" fill="#0f766e"/><g transform="translate(1184 402.5) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><circle cy="0" r="7.500"/><path d="M-7 0h14M0-7c-4 4-4 10 0 14M0-7c4 4 4 10 0 14"/></g>
 <rect x="654.0" y="679.0" width="52" height="52" rx="13" fill="#e8710a"/><g transform="translate(680 705) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
-<text x="680" y="758" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">VM</text>
+<text x="654" y="758" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">VM</text>
 <rect x="696.0" y="663.0" width="28" height="28" rx="7" fill="#0f766e"/><g transform="translate(710 677) scale(0.504)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-9h17l12 9-12 9h-17zM-9 0h1"/></g>
 <rect x="1234.0" y="679.0" width="52" height="52" rx="13" fill="#e8710a"/><g transform="translate(1260 705) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
-<text x="1260" y="758" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">VM</text>
+<text x="1234" y="758" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">VM</text>
 <rect x="1276.0" y="663.0" width="28" height="28" rx="7" fill="#0f766e"/><g transform="translate(1290 677) scale(0.504)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-9h17l12 9-12 9h-17zM-9 0h1"/></g>
 <rect x="1010" y="775" width="150" height="31" rx="7" fill="#fff" stroke="#0f766e" stroke-width="2" stroke-dasharray=""/>
 <text x="1094.0" y="798" font-size="18" font-weight="700" text-anchor="middle" fill="#0f766e">ASG: app</text>

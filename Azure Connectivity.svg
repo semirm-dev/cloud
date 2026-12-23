@@ -25,17 +25,17 @@
 <text x="1305" y="742" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">one subnet spans the zones</text>
 <text x="1305" y="997" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">delegated to Flexible Server</text>
 <text x="40" y="58" font-size="45" font-weight="700" text-anchor="start" fill="#1e293b">Azure VNet: every way in and out</text>
-<path d="M960 138H800" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M800 164H960" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M986 138H794" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M794 164H986" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <text x="880" y="126" font-size="21" font-weight="400" text-anchor="middle" fill="#64748b">example.com?</text>
-<text x="880" y="192" font-size="21" font-weight="400" text-anchor="middle" fill="#64748b">54.55.56.57</text>
+<text x="888" y="192" font-size="21" font-weight="400" text-anchor="middle" fill="#64748b">54.55.56.57</text>
 <rect x="728.0" y="118.0" width="64" height="64" rx="13" fill="#7c3aed"/><g transform="translate(760 150) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="16"/><path d="M-16 0h32M0-16c-9 9-9 23 0 32M0-16c9 9 9 23 0 32"/></g>
 <text x="760" y="206.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">Azure DNS</text>
 <text x="760" y="229.0" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">DNS</text>
 <rect x="988.0" y="118.0" width="64" height="64" rx="13" fill="#475569"/><g transform="translate(1020 150) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="7"/><path d="M-13 14c0-16 26-16 26 0z"/></g>
-<text x="1020" y="206.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">Users</text>
+<text x="1062" y="158" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Users</text>
 <text x="1034" y="250" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">to 54.55.56.57</text>
-<path d="M1020 219V526" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1020 184V526" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M1020 592V822" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/>
 <path d="M1020 822H834" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M1020 822H1206" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
@@ -53,7 +53,7 @@
 <rect x="844.0" y="608" width="352" height="58" rx="7" fill="#fff" stroke="#c81e1e" stroke-width="1.5" stroke-dasharray=""/>
 <text x="1020" y="631" font-size="20" font-weight="700" text-anchor="middle" fill="#c81e1e">NSG: 443 from internet,</text>
 <text x="1020" y="656" font-size="20" font-weight="700" text-anchor="middle" fill="#c81e1e">65200-65535 from GatewayManager</text>
-<path d="M744 822V955H686V1080H674" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M744 822V955H693V1080H674" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M768 822H674" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <rect x="768.0" y="790.0" width="64" height="64" rx="13" fill="#e8710a"/><g transform="translate(800 822) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
 <text x="800" y="878.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">VM</text>
@@ -93,13 +93,13 @@
 <text x="88" y="426" font-size="21" font-weight="600" text-anchor="start" fill="#1e293b">10.20.0.0/16</text>
 <text x="282" y="426" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">→ VNet peering</text>
 <path d="M88 435H482" stroke="#e2e8f0"/>
-<text x="88" y="460" font-size="21" font-weight="600" text-anchor="start" fill="#1e293b">10.30 / 10.40 / 10.50</text>
+<text x="88" y="460" font-size="19" font-weight="600" text-anchor="start" fill="#1e293b">10.30 / 10.40 / 10.50</text>
 <text x="282" y="460" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">→ hub firewall</text>
 <path d="M88 469H482" stroke="#e2e8f0"/>
 <text x="88" y="494" font-size="21" font-weight="600" text-anchor="start" fill="#1e293b">192.168.0.0/16</text>
 <text x="282" y="494" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">→ your gateways</text>
 <path d="M88 503H482" stroke="#e2e8f0"/>
-<text x="88" y="528" font-size="21" font-weight="600" text-anchor="start" fill="#1e293b">Storage, Azure SQL</text>
+<text x="88" y="528" font-size="19" font-weight="600" text-anchor="start" fill="#1e293b">Storage, Azure SQL</text>
 <text x="282" y="528" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">→ service endpoint</text>
 <path d="M88 537H482" stroke="#e2e8f0"/>
 <text x="88" y="562" font-size="21" font-weight="600" text-anchor="start" fill="#1e293b">0.0.0.0/0</text>

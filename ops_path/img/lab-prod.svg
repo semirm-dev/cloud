@@ -27,7 +27,7 @@
   <text class="t" x="840" y="47">Terraform + CI</text>
 
   <rect x="20" y="100" width="960" height="520" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text class="t" x="36" y="122" style="text-anchor:start">AWS account · prod</text>
+  <text class="t" x="304" y="122" style="text-anchor:start">AWS account · prod</text>
 
   <rect class="sv" x="40" y="138" width="180" height="44" rx="6"/>
   <text class="m" x="130" y="157">Route 53</text>

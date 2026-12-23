@@ -23,20 +23,20 @@
 <rect x="440" y="540" width="510" height="512" rx="14" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
 <text x="695" y="1040" font-size="21" font-weight="600" text-anchor="middle" fill="#64748b">Zone A</text>
 <rect x="990" y="540" width="510" height="512" rx="14" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
-<text x="1245" y="1040" font-size="21" font-weight="600" text-anchor="middle" fill="#64748b">Zone B</text>
+<text x="1200" y="1040" font-size="21" font-weight="600" text-anchor="middle" fill="#64748b">Zone B</text>
 <rect x="456" y="556" width="1028" height="456" rx="12" fill="#e4ecfd" stroke="#7c9ce8" stroke-width="1.5" stroke-dasharray=""/>
 <text x="474" y="586" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Subnet app</text>
 <text x="474" y="610" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">10.10.0.0/20, one subnet in both zones</text>
-<path d="M980 294V324" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M980 282V324" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M980 372V690H672" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M980 690H1248" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <rect x="850" y="326" width="260" height="44" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
 <rect x="858.0" y="332.0" width="32" height="32" rx="8" fill="#7c3aed"/><g transform="translate(874 348) scale(0.576)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="16"/><circle r="9"/><circle r="2"/></g>
 <text x="898" y="355" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Backend service: app</text>
-<path d="M640 772V852" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M1260 772V880H670" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M640 718V852" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1280 718V880H668" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M612 690H530V1108H952" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M1300 772V1108H1008" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1280 880V1108H1008" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M1308 690H1440V530" fill="none" stroke="#e8710a" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M1440 472V152" fill="none" stroke="#e8710a" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
 <text x="1440" y="140" font-size="20" font-weight="600" text-anchor="middle" fill="#e8710a">internet, outbound only</text>
@@ -45,14 +45,14 @@
 <text x="1402" y="520" font-size="18" font-weight="400" text-anchor="end" fill="#64748b">on the region, not in a subnet</text>
 <rect x="578" y="649" width="124" height="122" rx="14" fill="none" stroke="#c81e1e" stroke-width="3" stroke-dasharray="8 5"/>
 <rect x="614.0" y="664.0" width="52" height="52" rx="13" fill="#e8710a"/><g transform="translate(640 690) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
-<text x="640" y="743" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">VM</text>
+<text x="614" y="743" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">VM</text>
 <rect x="588" y="756" width="118" height="31" rx="7" fill="#fff" stroke="#0f766e" stroke-width="2" stroke-dasharray=""/>
 <text x="656.0" y="779" font-size="18" font-weight="700" text-anchor="middle" fill="#0f766e">tag: app</text>
 <rect x="571.0" y="754.5" width="34" height="34" rx="8.5" fill="#0f766e"/><g transform="translate(588 771.5) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-9h17l12 9-12 9h-17zM-9 0h1"/></g>
 <rect x="561.0" y="632.0" width="34" height="34" rx="8.5" fill="#c81e1e"/><g transform="translate(578 649) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
 <rect x="1218" y="649" width="124" height="122" rx="14" fill="none" stroke="#c81e1e" stroke-width="3" stroke-dasharray="8 5"/>
 <rect x="1254.0" y="664.0" width="52" height="52" rx="13" fill="#e8710a"/><g transform="translate(1280 690) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
-<text x="1280" y="743" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">VM</text>
+<text x="1254" y="743" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">VM</text>
 <rect x="1228" y="756" width="118" height="31" rx="7" fill="#fff" stroke="#0f766e" stroke-width="2" stroke-dasharray=""/>
 <text x="1296.0" y="779" font-size="18" font-weight="700" text-anchor="middle" fill="#0f766e">tag: app</text>
 <rect x="1211.0" y="754.5" width="34" height="34" rx="8.5" fill="#0f766e"/><g transform="translate(1228 771.5) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-9h17l12 9-12 9h-17zM-9 0h1"/></g>
@@ -75,7 +75,7 @@
 <text x="424" y="1172" font-size="21" font-weight="700" text-anchor="start" fill="#1e293b">Cloud SQL, in Google&#x27;s own VPC</text>
 <text x="424" y="1199" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">10.100.0.0/20, joined to yours by peering</text>
 <text x="424" y="1224" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">your inbound rules do not apply here</text>
-<path d="M980 1134V1150" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/>
+<path d="M980 1134V1152" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <rect x="955.0" y="1083.0" width="50" height="50" rx="12.5" fill="#7c3aed"/><g transform="translate(980 1108) scale(0.900)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-7" r="10"/><circle cx="7" r="10"/></g>
 <path d="M1008 1178H1250" fill="none" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
 <rect x="954.0" y="1154.0" width="52" height="52" rx="13" fill="#2f5fd0"/><g transform="translate(980 1180) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
