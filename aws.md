@@ -30,6 +30,7 @@ Created on VPC:
 
 - internet access for instances with public IP (subnets, ec2)
 - one per VPC
+- egress-only internet gateway -> same for IPv6, but outbound only
 
 ## NAT Gateway
 
@@ -97,6 +98,12 @@ Types:
 - many VPCs connect to one gateway/router/hub/bus
 - can be easier to manage
 - acts like router between VPCs
+
+## Site-to-Site VPN
+
+- encrypted connection between corp data center and VPC, over the internet
+- VGW -> AWS side, attached to the VPC (or use a Transit Gateway)
+- CGW -> customer side, the router in the data center
 
 ## Direct Connect
 
