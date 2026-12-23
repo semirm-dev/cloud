@@ -118,8 +118,8 @@
 <text x="1722" y="620" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">65200-65535. Block it and it breaks.</text>
 <rect x="40" y="702" width="2120" height="147" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
 <rect x="58.0" y="749.5" width="52" height="52" rx="13" fill="#c81e1e"/><g transform="translate(84 775.5) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
-<text x="120" y="770.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Gateway to app</text>
-<text x="120" y="796.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">port 8080</text>
+<text x="120" y="770.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">App firewall</text>
+<text x="120" y="796.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">from gateway, 8080</text>
 <rect x="320" y="708" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
 <path d="M760 775.5H781" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <text x="336" y="730" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_network_security_group</text>
@@ -145,8 +145,8 @@
 <text x="1722" y="796" font-size="16.0" fill="#475569" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace" xml:space="preserve">access   = <tspan font-weight="700" fill="#1e293b">Deny, from *</tspan></text>
 <rect x="40" y="856" width="2120" height="147" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
 <rect x="58.0" y="903.5" width="52" height="52" rx="13" fill="#0f766e"/><g transform="translate(84 929.5) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-9h17l12 9-12 9h-17zM-9 0h1"/></g>
-<text x="120" y="924.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">App to cache</text>
-<text x="120" y="950.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">port 6379</text>
+<text x="120" y="924.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Cache firewall</text>
+<text x="120" y="950.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">from app, port 6379</text>
 <rect x="320" y="862" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
 <path d="M760 929.5H781" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <text x="336" y="884" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_application_security_group  x2</text>

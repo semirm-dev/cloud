@@ -90,8 +90,8 @@
 <text x="1722" y="476" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">VMs get HTTP on 8080, no public IP.</text>
 <rect x="40" y="577" width="2120" height="175" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
 <rect x="58.0" y="638.5" width="52" height="52" rx="13" fill="#c81e1e"/><g transform="translate(84 664.5) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
-<text x="120" y="659.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Load balancer</text>
-<text x="120" y="685.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">to app, port 8080</text>
+<text x="120" y="659.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">App firewall</text>
+<text x="120" y="685.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">from LB, port 8080</text>
 <rect x="320" y="583" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
 <path d="M760 664.5H781" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <text x="336" y="609" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_compute_firewall</text>
@@ -117,8 +117,8 @@
 <text x="1722" y="659" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">without this rule every VM is unhealthy.</text>
 <rect x="40" y="760" width="2120" height="175" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
 <rect x="58.0" y="821.5" width="52" height="52" rx="13" fill="#c81e1e"/><g transform="translate(84 847.5) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
-<text x="120" y="842.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">App to cache</text>
-<text x="120" y="868.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">port 6379</text>
+<text x="120" y="842.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Cache firewall</text>
+<text x="120" y="868.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">from app, port 6379</text>
 <rect x="320" y="766" width="440" height="163" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
 <path d="M760 847.5H781" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <text x="336" y="792" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_compute_firewall</text>

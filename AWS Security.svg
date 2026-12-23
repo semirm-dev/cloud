@@ -162,8 +162,8 @@
 <text x="1722" y="774" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">its own route and skips the NAT.</text>
 <rect x="40" y="856" width="2120" height="147" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
 <rect x="58.0" y="903.5" width="52" height="52" rx="13" fill="#c81e1e"/><g transform="translate(84 929.5) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
-<text x="120" y="924.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Load balancer</text>
-<text x="120" y="950.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">to app, port 8080</text>
+<text x="120" y="924.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">App firewall</text>
+<text x="120" y="950.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">from ALB, port 8080</text>
 <rect x="320" y="862" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
 <path d="M760 929.5H781" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <text x="336" y="884" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_security_group</text>
@@ -190,8 +190,8 @@
 <text x="1722" y="950" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">5432 to SG db, 443 to 0.0.0.0/0.</text>
 <rect x="40" y="1010" width="2120" height="147" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
 <rect x="58.0" y="1057.5" width="52" height="52" rx="13" fill="#2f5fd0"/><g transform="translate(84 1083.5) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
-<text x="120" y="1078.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">App to database</text>
-<text x="120" y="1104.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">port 5432</text>
+<text x="120" y="1078.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Database firewall</text>
+<text x="120" y="1104.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">from app, port 5432</text>
 <rect x="320" y="1016" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
 <path d="M760 1083.5H781" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <text x="336" y="1038" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">aws_security_group</text>
