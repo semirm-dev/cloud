@@ -2,11 +2,11 @@
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
 <rect width="2200" height="1430" fill="#fff"/>
 <text x="40" y="58" font-size="45" font-weight="700" text-anchor="start" fill="#1e293b">Azure IAM: who can do what</text>
-<rect x="40" y="80" width="1430" height="235" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<text x="2160" y="56" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">purple = Terraform resource</text>
+<rect x="40" y="80" width="1230" height="235" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
 <text x="64" y="118" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">What each one does</text>
-<text x="1446" y="116" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">purple = Terraform</text>
 <text x="64" y="150" font-size="19" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_user_assigned_identity</text>
-<text x="430" y="150" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">creates a managed identity: an identity for an app, reusable, with no permissions yet</text>
+<text x="430" y="150" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">creates a managed identity: an identity for an app, with no permissions yet</text>
 <text x="64" y="176" font-size="19" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_role_assignment</text>
 <text x="430" y="176" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">gives an identity a role on a scope: one resource, a group or a subscription</text>
 <text x="64" y="202" font-size="19" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_role_definition</text>
@@ -19,228 +19,187 @@
 <text x="430" y="280" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">Azure creates one just for this VM; not reusable, deleted with the VM</text>
 <text x="64" y="306" font-size="19" font-weight="700" text-anchor="start" fill="#c81e1e">Not like AWS</text>
 <text x="430" y="306" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">a role is only a list of permissions, nobody assumes it. The identity is the managed identity</text>
-<rect x="40" y="335" width="1430" height="265" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<text x="64" y="373" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">Where to give a role</text>
-<text x="1446" y="371" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">step 2 in the examples below</text>
-<rect x="64" y="393" width="440" height="195" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<text x="80" y="424" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">On one resource</text>
-<text x="80" y="450" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_role_assignment</text>
-<text x="80" y="473" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">scope = the storage account</text>
-<rect x="80" y="486" width="408" height="58" rx="10" fill="#fff6e0" stroke="#e8a33d" stroke-width="2" stroke-dasharray=""/>
-<text x="94" y="522" font-size="19" font-weight="600" text-anchor="start" fill="#1e293b">acmeinvoices</text>
-<rect x="236" y="497" width="240" height="36" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
-<text x="356.0" y="522.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">orders-api: read</text>
-<text x="80" y="574" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">Prefer this: it reaches nothing else</text>
-<rect x="530" y="393" width="906" height="195" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<text x="546" y="424" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">On a whole group or subscription</text>
-<text x="546" y="450" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_role_assignment</text>
-<text x="546" y="473" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">scope = the resource group or the subscription</text>
-<rect x="546" y="497" width="240" height="36" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
-<text x="666.0" y="522.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">orders-api: read</text>
-<path d="M786 515H836" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="840" y="486" width="580" height="58" rx="10" fill="none" stroke="#e8a33d" stroke-width="2" stroke-dasharray="6 5"/>
-<rect x="852" y="499" width="180" height="32" rx="8" fill="#fff6e0" stroke="#e8a33d" stroke-width="2" stroke-dasharray=""/>
-<text x="942.0" y="522.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">acmeinvoices</text>
-<rect x="1040" y="499" width="180" height="32" rx="8" fill="#fff6e0" stroke="#e8a33d" stroke-width="2" stroke-dasharray=""/>
-<text x="1130.0" y="522.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">acmesite</text>
-<rect x="1228" y="499" width="180" height="32" rx="8" fill="#fff6e0" stroke="#e8a33d" stroke-width="2" stroke-dasharray=""/>
-<text x="1318.0" y="522.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">every other one</text>
-<text x="546" y="574" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">Same resource, wider scope: it reaches everything inside, also what you create later</text>
-<rect x="40" y="620" width="1430" height="335" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<text x="64" y="658" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">Set it up: an app on a VM reads Blob Storage</text>
-<text x="1446" y="656" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">an identity for a server</text>
-<rect x="64" y="678" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<circle cx="92" cy="710" r="15" fill="#1e293b"/>
-<text x="92" y="717" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">1</text>
-<text x="116" y="718" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Create identity</text>
-<rect x="330.0" y="688.0" width="44" height="44" rx="13" fill="#7c3aed"/><g transform="translate(352 710) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-11" width="30" height="22" rx="3"/><circle cx="-6" cy="-2" r="3.500"/><path d="M-11 6c1-4 9-4 10 0M4-4h7M4 3h7"/></g>
-<text x="80" y="755" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_user_assigned_identity</text>
-<text x="80" y="786" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">name</text>
-<text x="80" y="809" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-api</text>
-<text x="80" y="840" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Permissions at the start</text>
-<text x="80" y="863" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">none</text>
-<text x="80" y="894" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Password or key</text>
-<text x="80" y="917" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">none, Azure handles it</text>
-<path d="M384 808H409" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="412" y="678" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<circle cx="440" cy="710" r="15" fill="#1e293b"/>
-<text x="440" y="717" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">2</text>
-<text x="464" y="718" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Give it a role</text>
-<rect x="678.0" y="688.0" width="44" height="44" rx="13" fill="#7c3aed"/><g transform="translate(700 710) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 0l5 5 8-9"/></g>
-<text x="428" y="755" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_role_assignment</text>
-<text x="428" y="786" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">principal_id</text>
-<text x="428" y="809" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-api</text>
-<text x="428" y="840" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">role_definition_name</text>
-<text x="428" y="863" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">Storage Blob Data Reader</text>
-<text x="428" y="894" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">scope</text>
-<text x="428" y="917" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">account acmeinvoices</text>
-<path d="M732 808H757" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="760" y="678" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<circle cx="788" cy="710" r="15" fill="#1e293b"/>
-<text x="788" y="717" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">3</text>
-<text x="812" y="718" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Attach to VM</text>
-<rect x="1026.0" y="688.0" width="44" height="44" rx="13" fill="#e8710a"/><g transform="translate(1048 710) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
-<text x="776" y="755" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_linux_virtual_machine</text>
-<text x="776" y="786" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">identity: type</text>
-<text x="776" y="809" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">UserAssigned</text>
-<text x="776" y="840" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">identity: identity_ids</text>
-<text x="776" y="863" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-api</text>
-<text x="776" y="894" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Meaning</text>
-<text x="776" y="917" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">this VM gets the identity</text>
-<path d="M1080 808H1105" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="1108" y="678" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<circle cx="1136" cy="710" r="15" fill="#1e293b"/>
-<text x="1136" y="717" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">4</text>
-<text x="1160" y="718" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">App reads it</text>
-<rect x="1374.0" y="688.0" width="44" height="44" rx="13" fill="#4b8b2b"/><g transform="translate(1396 710) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-11h28l-4 24h-20z"/></g>
-<text x="1124" y="755" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">nothing more to create</text>
-<text x="1124" y="786" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">In the app</text>
-<text x="1124" y="809" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">no keys, the SDK finds them</text>
-<text x="1124" y="840" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Set AZURE_CLIENT_ID to</text>
-<text x="1124" y="863" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">the client ID of orders-api</text>
-<text x="1124" y="894" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Check on the VM</text>
-<text x="1124" y="917" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">az login --identity</text>
-<rect x="40" y="975" width="1430" height="335" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<text x="64" y="1013" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">Set it up: a pod in AKS reads a queue</text>
-<text x="1446" y="1011" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">example 1 on the right</text>
-<rect x="64" y="1033" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<circle cx="92" cy="1065" r="15" fill="#1e293b"/>
-<text x="92" y="1072" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">1</text>
-<text x="116" y="1073" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Create identity</text>
-<rect x="330.0" y="1043.0" width="44" height="44" rx="13" fill="#7c3aed"/><g transform="translate(352 1065) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-11" width="30" height="22" rx="3"/><circle cx="-6" cy="-2" r="3.500"/><path d="M-11 6c1-4 9-4 10 0M4-4h7M4 3h7"/></g>
-<text x="80" y="1110" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_user_assigned_identity</text>
-<text x="80" y="1141" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">name</text>
-<text x="80" y="1164" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-worker</text>
-<text x="80" y="1195" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Once, on AKS: oidc_issuer_enabled</text>
-<text x="80" y="1218" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">workload_identity_enabled</text>
-<text x="80" y="1249" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Password or key</text>
-<text x="80" y="1272" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">none</text>
-<path d="M384 1163H409" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="412" y="1033" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<circle cx="440" cy="1065" r="15" fill="#1e293b"/>
-<text x="440" y="1072" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">2</text>
-<text x="464" y="1073" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Give it a role</text>
-<rect x="678.0" y="1043.0" width="44" height="44" rx="13" fill="#7c3aed"/><g transform="translate(700 1065) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 0l5 5 8-9"/></g>
-<text x="428" y="1110" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_role_assignment</text>
-<text x="428" y="1141" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">principal_id</text>
-<text x="428" y="1164" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-worker</text>
-<text x="428" y="1195" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">role_definition_name</text>
-<text x="428" y="1218" font-size="18.1" font-weight="600" text-anchor="start" fill="#1e293b">Azure Service Bus Data Receiver</text>
-<text x="428" y="1249" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">scope</text>
-<text x="428" y="1272" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">the orders queue only</text>
-<path d="M732 1163H757" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="760" y="1033" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<circle cx="788" cy="1065" r="15" fill="#1e293b"/>
-<text x="788" y="1072" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">3</text>
-<text x="812" y="1073" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Link the account</text>
-<rect x="1026.0" y="1043.0" width="44" height="44" rx="13" fill="#7c3aed"/><g transform="translate(1048 1065) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-18" y="-6" width="20" height="12" rx="6"/><rect x="-2" y="-6" width="20" height="12" rx="6"/></g>
-<text x="776" y="1110" font-size="15.6" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_federated_identity_credential</text>
-<text x="776" y="1141" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">for the identity</text>
-<text x="776" y="1164" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-worker</text>
-<text x="776" y="1195" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">issuer</text>
-<text x="776" y="1218" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">the OIDC URL of the cluster</text>
-<text x="776" y="1249" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">subject: system:serviceaccount:</text>
-<text x="776" y="1272" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">shop:orders-worker</text>
-<path d="M1080 1163H1105" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="1108" y="1033" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<circle cx="1136" cy="1065" r="15" fill="#1e293b"/>
-<text x="1136" y="1072" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">4</text>
-<text x="1160" y="1073" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Pod reads it</text>
-<rect x="1374.0" y="1043.0" width="44" height="44" rx="13" fill="#d6336c"/><g transform="translate(1396 1065) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-10h8v20h-8zM-3-10h8v20h-8zM10 0h7"/></g>
-<text x="1124" y="1110" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">Kubernetes, in the pod spec</text>
-<text x="1124" y="1141" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">serviceAccountName</text>
-<text x="1124" y="1164" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-worker</text>
-<text x="1124" y="1195" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">pod label, set to "true"</text>
-<text x="1124" y="1218" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">azure.workload.identity/use</text>
-<text x="1124" y="1249" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">on the account: its annotation</text>
-<text x="1124" y="1272" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">client-id of the identity</text>
-<rect x="1530" y="80" width="630" height="300" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<circle cx="1562" cy="110" r="15" fill="#1e293b"/>
-<text x="1562" y="117" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">1</text>
-<text x="1588" y="119" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">A pod in AKS</text>
-<text x="2142" y="116" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">Workload ID</text>
-<path d="M1652 172H1809" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M1877 172H2034" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<text x="1730" y="160" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">act as</text>
-<text x="1955" y="160" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">read</text>
-<rect x="1588.0" y="140.0" width="64" height="64" rx="13" fill="#475569"/><g transform="translate(1620 172) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 7v17L0 16l-14-8V-9zM-14-9L0-2l14-7M0-2v18"/></g>
-<text x="1620" y="228.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
-<rect x="1813.0" y="140.0" width="64" height="64" rx="13" fill="#7c3aed"/><g transform="translate(1845 172) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-11" width="30" height="22" rx="3"/><circle cx="-6" cy="-2" r="3.500"/><path d="M-11 6c1-4 9-4 10 0M4-4h7M4 3h7"/></g>
-<text x="1845" y="228.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">orders-worker</text>
-<rect x="2038.0" y="140.0" width="64" height="64" rx="13" fill="#d6336c"/><g transform="translate(2070 172) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-10h8v20h-8zM-3-10h8v20h-8zM10 0h7"/></g>
-<text x="2070" y="228.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">Service Bus</text>
-<text x="1552" y="280" font-size="21" font-weight="700" text-anchor="start" fill="#7c3aed">Who</text>
-<text x="1622" y="280" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">service account orders-worker in shop</text>
-<text x="1552" y="313" font-size="21" font-weight="700" text-anchor="start" fill="#2f5fd0">Can</text>
-<text x="1622" y="313" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">Azure Service Bus Data Receiver</text>
-<text x="1552" y="346" font-size="21" font-weight="700" text-anchor="start" fill="#64748b">Note</text>
-<text x="1622" y="346" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">the pod also needs the label</text>
-<rect x="1530" y="390" width="630" height="300" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<circle cx="1562" cy="420" r="15" fill="#1e293b"/>
-<text x="1562" y="427" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">2</text>
-<text x="1588" y="429" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">GitHub Actions</text>
-<text x="2142" y="426" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">OIDC, no stored keys</text>
-<path d="M1652 482H1809" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M1877 482H2034" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<text x="1730" y="470" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">act as</text>
-<text x="1955" y="470" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">push</text>
-<rect x="1588.0" y="450.0" width="64" height="64" rx="13" fill="#475569"/><g transform="translate(1620 482) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-8" cy="-10" r="4"/><circle cx="-8" cy="11" r="4"/><circle cx="10" cy="-4" r="4"/><path d="M-8-6V7M10 0c0 6-12 3-17 8"/></g>
-<text x="1620" y="538.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">Pipeline</text>
-<rect x="1813.0" y="450.0" width="64" height="64" rx="13" fill="#7c3aed"/><g transform="translate(1845 482) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-11" width="30" height="22" rx="3"/><circle cx="-6" cy="-2" r="3.500"/><path d="M-11 6c1-4 9-4 10 0M4-4h7M4 3h7"/></g>
-<text x="1845" y="538.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">shop-ci</text>
-<rect x="2038.0" y="450.0" width="64" height="64" rx="13" fill="#e8710a"/><g transform="translate(2070 482) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 7v17L0 16l-14-8V-9zM-14-9L0-2l14-7M0-2v18"/></g>
-<text x="2070" y="538.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">ACR</text>
-<text x="1552" y="590" font-size="21" font-weight="700" text-anchor="start" fill="#7c3aed">Who</text>
-<text x="1622" y="590" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">repo acme/shop, branch main only</text>
-<text x="1552" y="623" font-size="21" font-weight="700" text-anchor="start" fill="#2f5fd0">Can</text>
-<text x="1622" y="623" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">AcrPush on the one registry</text>
-<text x="1552" y="656" font-size="21" font-weight="700" text-anchor="start" fill="#64748b">Note</text>
-<text x="1622" y="656" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">every workflow on main can use it</text>
-<rect x="1530" y="700" width="630" height="300" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<circle cx="1562" cy="730" r="15" fill="#1e293b"/>
-<text x="1562" y="737" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">3</text>
-<text x="1588" y="739" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">Another subscription</text>
-<text x="2142" y="736" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">no switching</text>
-<path d="M1652 792H1809" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M1877 792H2034" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<text x="1730" y="780" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">runs as</text>
-<text x="1955" y="780" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">write</text>
-<rect x="1588.0" y="760.0" width="64" height="64" rx="13" fill="#475569"/><g transform="translate(1620 792) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-14h26v11h-26zM-13 3h26v11h-26zM-7-8h2M-7 9h2"/></g>
-<text x="1620" y="848.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">App</text>
-<rect x="1813.0" y="760.0" width="64" height="64" rx="13" fill="#7c3aed"/><g transform="translate(1845 792) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-11" width="30" height="22" rx="3"/><circle cx="-6" cy="-2" r="3.500"/><path d="M-11 6c1-4 9-4 10 0M4-4h7M4 3h7"/></g>
-<text x="1845" y="848.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">ci</text>
-<rect x="2038.0" y="760.0" width="64" height="64" rx="13" fill="#4b8b2b"/><g transform="translate(2070 792) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-11h28l-4 24h-20z"/></g>
-<text x="2070" y="848.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">Storage</text>
-<text x="1552" y="900" font-size="21" font-weight="700" text-anchor="start" fill="#7c3aed">Who</text>
-<text x="1622" y="900" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">identity ci, same Entra tenant</text>
-<text x="1552" y="933" font-size="21" font-weight="700" text-anchor="start" fill="#2f5fd0">Can</text>
-<text x="1622" y="933" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">Storage Blob Data Contributor on acmesite</text>
-<text x="1552" y="966" font-size="21" font-weight="700" text-anchor="start" fill="#64748b">Note</text>
-<text x="1622" y="966" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">give the role directly, nothing to assume</text>
-<rect x="1530" y="1010" width="630" height="300" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<circle cx="1562" cy="1040" r="15" fill="#1e293b"/>
-<text x="1562" y="1047" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">4</text>
-<text x="1588" y="1049" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">A person</text>
-<text x="2142" y="1046" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">Entra ID login</text>
-<path d="M1652 1102H1809" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M1877 1102H2034" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<text x="1730" y="1090" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">member of</text>
-<text x="1955" y="1090" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">view</text>
-<rect x="1588.0" y="1070.0" width="64" height="64" rx="13" fill="#475569"/><g transform="translate(1620 1102) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="7"/><path d="M-13 14c0-16 26-16 26 0z"/></g>
-<text x="1620" y="1158.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">Developer</text>
-<rect x="1813.0" y="1070.0" width="64" height="64" rx="13" fill="#7c3aed"/><g transform="translate(1845 1102) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-11" width="30" height="22" rx="3"/><circle cx="-6" cy="-2" r="3.500"/><path d="M-11 6c1-4 9-4 10 0M4-4h7M4 3h7"/></g>
-<text x="1845" y="1158.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">developers</text>
-<rect x="2038.0" y="1070.0" width="64" height="64" rx="13" fill="#d6336c"/><g transform="translate(2070 1102) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-13v26h30M-9 6l6-9 6 5 8-12"/></g>
-<text x="2070" y="1158.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">Monitor</text>
-<text x="1552" y="1210" font-size="21" font-weight="700" text-anchor="start" fill="#7c3aed">Who</text>
-<text x="1622" y="1210" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">Entra group developers</text>
-<text x="1552" y="1243" font-size="21" font-weight="700" text-anchor="start" fill="#2f5fd0">Can</text>
-<text x="1622" y="1243" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">Monitoring Reader</text>
-<text x="1552" y="1276" font-size="21" font-weight="700" text-anchor="start" fill="#64748b">Note</text>
-<text x="1622" y="1276" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">leaving the group removes the access</text>
-<path d="M40 1365H86" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
-<text x="98" y="1373" font-size="24" font-weight="400" text-anchor="start" fill="#1e293b">acts as an identity</text>
-<path d="M330 1365H376" fill="none" stroke="#2f5fd0" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
-<text x="388" y="1373" font-size="24" font-weight="400" text-anchor="start" fill="#1e293b">API call</text>
-<text x="40" y="1413" font-size="22.5" font-weight="400" text-anchor="start" fill="#64748b">Everything is denied until a role allows it. A role on a subscription or group reaches everything inside. Reading data needs a Data role, such as Storage Blob Data Reader.</text>
+<rect x="1290" y="80" width="870" height="235" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<text x="1314" y="118" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">Where to give a role</text>
+<text x="2136" y="116" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">step 2 below</text>
+<rect x="1308" y="134" width="370" height="166" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1324" y="162" font-size="21" font-weight="700" text-anchor="start" fill="#1e293b">On one resource</text>
+<text x="1324" y="186" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_role_assignment</text>
+<rect x="1324" y="211" width="160" height="36" rx="8" fill="#fff6e0" stroke="#e8a33d" stroke-width="2" stroke-dasharray=""/>
+<text x="1404.0" y="236.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">orders-api</text>
+<path d="M1484 229H1507" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1510" y="211" width="152" height="36" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="1586.0" y="236.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">acmeinvoices</text>
+<text x="1324" y="285" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">scope = the storage account</text>
+<rect x="1692" y="134" width="450" height="166" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1708" y="162" font-size="21" font-weight="700" text-anchor="start" fill="#1e293b">On a whole group or subscription</text>
+<text x="1708" y="186" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_role_assignment</text>
+<rect x="1708" y="211" width="130" height="36" rx="8" fill="#fff6e0" stroke="#e8a33d" stroke-width="2" stroke-dasharray=""/>
+<text x="1773.0" y="236.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">orders-api</text>
+<path d="M1838 229H1861" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1864" y="201" width="262" height="56" rx="10" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="1872" y="211" width="136" height="36" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="1940.0" y="236.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">acmeinvoices</text>
+<rect x="2014" y="211" width="104" height="36" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="2066.0" y="236.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">every other</text>
+<text x="1708" y="285" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">scope = the group; reaches future ones too</text>
+<text x="64" y="362" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Who uses it</text>
+<circle cx="336" cy="355" r="15" fill="#1e293b"/>
+<text x="336" y="362" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="360" y="362" font-size="22.5" font-weight="700" fill="#1e293b">Create the identity<tspan font-size="20" font-weight="400" fill="#64748b"> · who it is</tspan></text>
+<circle cx="798" cy="355" r="15" fill="#1e293b"/>
+<text x="798" y="362" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="822" y="362" font-size="22.5" font-weight="700" fill="#1e293b">Give it a role<tspan font-size="20" font-weight="400" fill="#64748b"> · what it can do</tspan></text>
+<circle cx="1260" cy="355" r="15" fill="#1e293b"/>
+<text x="1260" y="362" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="1284" y="362" font-size="22.5" font-weight="700" fill="#1e293b">Connect it<tspan font-size="20" font-weight="400" fill="#64748b"> · differs for each one</tspan></text>
+<circle cx="1722" cy="355" r="15" fill="#1e293b"/>
+<text x="1722" y="362" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<text x="1746" y="362" font-size="22.5" font-weight="700" fill="#1e293b">Use it<tspan font-size="20" font-weight="400" fill="#64748b"> · in the app</tspan></text>
+<rect x="40" y="384" width="2120" height="176" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="446.0" width="52" height="52" rx="13" fill="#e8710a"/><g transform="translate(84 472) scale(0.934)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
+<text x="120" y="467" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">App on a VM</text>
+<text x="120" y="494" font-size="20" font-weight="400" text-anchor="start" fill="#64748b">reads Storage</text>
+<rect x="320" y="392" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="336" y="422" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_user_assigned_identity</text>
+<text x="336" y="450" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">name = </tspan><tspan fill="#1e293b" font-weight="700">orders-api</tspan></text>
+<text x="336" y="476" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">It has no permissions yet.</text>
+<text x="336" y="502" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">No password or key, Azure handles it.</text>
+<path d="M760 472H779" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="782" y="392" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="798" y="422" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_role_assignment</text>
+<text x="798" y="450" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">scope        = </tspan><tspan fill="#1e293b" font-weight="700">acmeinvoices</tspan></text>
+<text x="798" y="476" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">role_definition_name =</tspan></text>
+<text x="798" y="502" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">  Storage Blob Data Reader</tspan></text>
+<text x="798" y="528" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">principal_id = </tspan><tspan fill="#1e293b" font-weight="700">orders-api</tspan></text>
+<path d="M1222 472H1241" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1244" y="392" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1260" y="422" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_linux_virtual_machine</text>
+<text x="1260" y="450" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">identity</tspan></text>
+<text x="1260" y="476" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">  type         = </tspan><tspan fill="#1e293b" font-weight="700">UserAssigned</tspan></text>
+<text x="1260" y="502" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">  identity_ids = </tspan><tspan fill="#1e293b" font-weight="700">orders-api</tspan></text>
+<path d="M1684 472H1703" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1706" y="392" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="422" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">On the server</text>
+<text x="1722" y="447" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">The SDK finds the login by itself.</text>
+<text x="1722" y="469" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Every app on this server gets the role.</text>
+<text x="1722" y="491" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Set this variable, then check the login:</text>
+<text x="1722" y="513" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">AZURE_CLIENT_ID=&lt;id of orders-api></tspan></text>
+<text x="1722" y="535" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">az login --identity</tspan></text>
+<rect x="40" y="572" width="2120" height="176" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="634.0" width="52" height="52" rx="13" fill="#475569"/><g transform="translate(84 660) scale(0.934)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 7v17L0 16l-14-8V-9zM-14-9L0-2l14-7M0-2v18"/></g>
+<text x="120" y="655" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Pod in AKS</text>
+<text x="120" y="682" font-size="20" font-weight="400" text-anchor="start" fill="#64748b">reads Service Bus</text>
+<rect x="320" y="580" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="336" y="610" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_user_assigned_identity</text>
+<text x="336" y="638" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">name                      = </tspan><tspan fill="#1e293b" font-weight="700">orders-worker</tspan></text>
+<text x="336" y="664" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_kubernetes_cluster</text>
+<text x="336" y="690" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">oidc_issuer_enabled       = </tspan><tspan fill="#1e293b" font-weight="700">true</tspan></text>
+<text x="336" y="716" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">workload_identity_enabled = </tspan><tspan fill="#1e293b" font-weight="700">true</tspan></text>
+<path d="M760 660H779" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="782" y="580" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="798" y="610" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_role_assignment</text>
+<text x="798" y="638" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">scope        = </tspan><tspan fill="#1e293b" font-weight="700">the orders queue</tspan></text>
+<text x="798" y="664" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">role_definition_name =</tspan></text>
+<text x="798" y="690" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">  Azure Service Bus Data Receiver</tspan></text>
+<text x="798" y="716" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">principal_id = </tspan><tspan fill="#1e293b" font-weight="700">orders-worker</tspan></text>
+<path d="M1222 660H1241" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1244" y="580" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1260" y="610" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_federated_identity_credential</text>
+<text x="1260" y="638" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">user_assigned_identity_id = </tspan><tspan fill="#1e293b" font-weight="700">orders-worker</tspan></text>
+<text x="1260" y="664" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">issuer = </tspan><tspan fill="#1e293b" font-weight="700">oidc_issuer_url of the cluster</tspan></text>
+<text x="1260" y="690" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">subject = </tspan><tspan fill="#1e293b" font-weight="700">system:serviceaccount:</tspan></text>
+<text x="1260" y="716" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">  shop:orders-worker</tspan></text>
+<path d="M1684 660H1703" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1706" y="580" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="610" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">Pod spec and ServiceAccount, Kubernetes</text>
+<text x="1722" y="635" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">serviceAccountName: orders-worker</tspan></text>
+<text x="1722" y="657" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Label on the pod:</text>
+<text x="1722" y="679" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">azure.workload.identity/use: "true"</tspan></text>
+<text x="1722" y="701" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Annotation on the ServiceAccount:</text>
+<text x="1722" y="723" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">azure.workload.identity/client-id</tspan></text>
+<rect x="40" y="760" width="2120" height="176" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="822.0" width="52" height="52" rx="13" fill="#475569"/><g transform="translate(84 848) scale(0.934)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-8" cy="-10" r="4"/><circle cx="-8" cy="11" r="4"/><circle cx="10" cy="-4" r="4"/><path d="M-8-6V7M10 0c0 6-12 3-17 8"/></g>
+<text x="120" y="843" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">GitHub Actions</text>
+<text x="120" y="870" font-size="20" font-weight="400" text-anchor="start" fill="#64748b">pushes to ACR</text>
+<rect x="320" y="768" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="336" y="798" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_user_assigned_identity</text>
+<text x="336" y="826" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">name = </tspan><tspan fill="#1e293b" font-weight="700">shop-ci</tspan></text>
+<text x="336" y="852" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">GitHub will act as this identity.</text>
+<path d="M760 848H779" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="782" y="768" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="798" y="798" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_role_assignment</text>
+<text x="798" y="826" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">scope                = </tspan><tspan fill="#1e293b" font-weight="700">the acme registry</tspan></text>
+<text x="798" y="852" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">role_definition_name = </tspan><tspan fill="#1e293b" font-weight="700">AcrPush</tspan></text>
+<text x="798" y="878" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">principal_id         = </tspan><tspan fill="#1e293b" font-weight="700">shop-ci</tspan></text>
+<path d="M1222 848H1241" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1244" y="768" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1260" y="798" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_federated_identity_credential</text>
+<text x="1260" y="826" font-size="16.6" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">user_assigned_identity_id = </tspan><tspan fill="#1e293b" font-weight="700">shop-ci</tspan></text>
+<text x="1260" y="852" font-size="16.6" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">issuer = </tspan><tspan fill="#1e293b" font-weight="700">token.actions.githubusercontent.com</tspan></text>
+<text x="1260" y="878" font-size="16.6" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">subject = </tspan><tspan fill="#1e293b" font-weight="700">repo acme/shop, branch main</tspan></text>
+<text x="1260" y="904" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Every workflow on main can use it.</text>
+<path d="M1684 848H1703" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1706" y="768" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="798" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">Workflow file, GitHub</text>
+<text x="1722" y="826" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">permissions: { id-token: write }</tspan></text>
+<text x="1722" y="852" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">uses: azure/login</tspan></text>
+<text x="1722" y="878" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">client-id: &lt;id of shop-ci></tspan></text>
+<text x="1722" y="904" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Also tenant-id and subscription-id.</text>
+<rect x="40" y="948" width="2120" height="176" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="1010.0" width="52" height="52" rx="13" fill="#475569"/><g transform="translate(84 1036) scale(0.934)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-14h26v11h-26zM-13 3h26v11h-26zM-7-8h2M-7 9h2"/></g>
+<text x="120" y="1031" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Other subscription</text>
+<text x="120" y="1058" font-size="20" font-weight="400" text-anchor="start" fill="#64748b">writes to our Storage</text>
+<rect x="320" y="956" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="336" y="986" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_user_assigned_identity</text>
+<text x="744" y="986" font-size="18" font-weight="400" text-anchor="end" fill="#64748b">theirs</text>
+<text x="336" y="1014" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">name = </tspan><tspan fill="#1e293b" font-weight="700">ci</tspan></text>
+<text x="336" y="1040" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">In the same Entra tenant as ours.</text>
+<path d="M760 1036H779" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="782" y="956" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="798" y="986" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_role_assignment</text>
+<text x="1206" y="986" font-size="18" font-weight="400" text-anchor="end" fill="#64748b">ours</text>
+<text x="798" y="1014" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">scope        = </tspan><tspan fill="#1e293b" font-weight="700">acmesite</tspan></text>
+<text x="798" y="1040" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">role_definition_name =</tspan></text>
+<text x="798" y="1066" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">  Storage Blob Data Contributor</tspan></text>
+<text x="798" y="1092" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">principal_id = </tspan><tspan fill="#1e293b" font-weight="700">ci</tspan></text>
+<path d="M1222 1036H1241" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1244" y="956" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1260" y="986" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">Nothing to create</text>
+<text x="1260" y="1014" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">The role goes straight to their identity.</text>
+<text x="1260" y="1040" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Unlike AWS, there is no role to assume.</text>
+<path d="M1684 1036H1703" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1706" y="956" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="986" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">Their app or pipeline</text>
+<text x="1722" y="1014" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">az storage blob upload</tspan></text>
+<text x="1722" y="1040" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">  --account-name acmesite</tspan></text>
+<text x="1722" y="1066" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">  --auth-mode login</tspan></text>
+<text x="1722" y="1092" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Runs as ci, no switching.</text>
+<rect x="40" y="1136" width="2120" height="176" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="1198.0" width="52" height="52" rx="13" fill="#475569"/><g transform="translate(84 1224) scale(0.934)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="7"/><path d="M-13 14c0-16 26-16 26 0z"/></g>
+<text x="120" y="1219" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">A person</text>
+<text x="120" y="1246" font-size="20" font-weight="400" text-anchor="start" fill="#64748b">views Monitor</text>
+<rect x="320" y="1144" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="336" y="1174" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azuread_group</text>
+<text x="336" y="1202" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">display_name     = </tspan><tspan fill="#1e293b" font-weight="700">developers</tspan></text>
+<text x="336" y="1228" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">security_enabled = </tspan><tspan fill="#1e293b" font-weight="700">true</tspan></text>
+<path d="M760 1224H779" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="782" y="1144" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="798" y="1174" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azurerm_role_assignment</text>
+<text x="798" y="1202" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">scope = </tspan><tspan fill="#1e293b" font-weight="700">subscription acme-prod</tspan></text>
+<text x="798" y="1228" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">role_definition_name = </tspan><tspan fill="#1e293b" font-weight="700">Monitoring Reader</tspan></text>
+<text x="798" y="1254" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">principal_id = </tspan><tspan fill="#1e293b" font-weight="700">developers</tspan></text>
+<path d="M1222 1224H1241" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1244" y="1144" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1260" y="1174" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">azuread_group_member</text>
+<text x="1260" y="1202" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">group_object_id  = </tspan><tspan fill="#1e293b" font-weight="700">developers</tspan></text>
+<text x="1260" y="1228" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">member_object_id = </tspan><tspan fill="#1e293b" font-weight="700">ana@acme.com</tspan></text>
+<path d="M1684 1224H1703" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1706" y="1144" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="1174" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">In a terminal</text>
+<text x="1722" y="1202" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">az login</tspan></text>
+<text x="1722" y="1228" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Or open the Azure portal.</text>
+<text x="1722" y="1254" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Leaving the group removes the access.</text>
+<text x="40" y="1366" font-size="22.5" font-weight="400" text-anchor="start" fill="#1e293b">IDs are shortened to names, and some required arguments are left out. Nobody here needs a stored key.</text>
+<text x="40" y="1402" font-size="22.5" font-weight="400" text-anchor="start" fill="#64748b">Everything is denied until a role allows it. A role on a subscription or group reaches everything inside. Reading data needs a Data role, such as Storage Blob Data Reader.</text>
 </svg>

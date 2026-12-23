@@ -2,13 +2,13 @@
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
 <rect width="2200" height="1430" fill="#fff"/>
 <text x="40" y="58" font-size="45" font-weight="700" text-anchor="start" fill="#1e293b">GCP IAM: who can do what</text>
-<rect x="40" y="80" width="1430" height="235" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<text x="2160" y="56" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">purple = Terraform resource</text>
+<rect x="40" y="80" width="1230" height="235" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
 <text x="64" y="118" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">What each one does</text>
-<text x="1446" y="116" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">purple = Terraform</text>
 <text x="64" y="150" font-size="19" font-weight="700" text-anchor="start" fill="#7c3aed">google_service_account</text>
-<text x="430" y="150" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">creates a service account: an identity for an app, reusable, with no permissions yet</text>
+<text x="430" y="150" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">creates a service account: an identity for an app, with no permissions yet</text>
 <text x="64" y="176" font-size="19" font-weight="700" text-anchor="start" fill="#7c3aed">google_storage_bucket_iam_member</text>
-<text x="430" y="176" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">gives an identity a role on one bucket; most services have their own version of this</text>
+<text x="430" y="176" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">gives an identity a role on one bucket; most services have their own version</text>
 <text x="64" y="202" font-size="19" font-weight="700" text-anchor="start" fill="#7c3aed">google_project_iam_member</text>
 <text x="430" y="202" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">gives an identity a role on everything in the project</text>
 <text x="64" y="228" font-size="19" font-weight="700" text-anchor="start" fill="#7c3aed">google_project_iam_custom_role</text>
@@ -16,231 +16,188 @@
 <text x="64" y="254" font-size="19" font-weight="700" text-anchor="start" fill="#7c3aed">google_service_account_iam_member</text>
 <text x="430" y="254" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">lets someone else use a service account, for example GitHub Actions</text>
 <text x="64" y="280" font-size="19" font-weight="700" text-anchor="start" fill="#7c3aed">service_account { }</text>
-<text x="430" y="280" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">a block inside google_compute_instance: the VM runs as that service account</text>
+<text x="430" y="280" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">a block inside google_compute_instance: the VM runs as that account</text>
 <text x="64" y="306" font-size="19" font-weight="700" text-anchor="start" fill="#c81e1e">Not like AWS</text>
 <text x="430" y="306" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">a role is only a list of permissions, nobody assumes it. The identity is the service account</text>
-<rect x="40" y="335" width="1430" height="265" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<text x="64" y="373" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">Where to give a role</text>
-<text x="1446" y="371" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">step 2 in the examples below</text>
-<rect x="64" y="393" width="440" height="195" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<text x="80" y="424" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">On one resource</text>
-<text x="80" y="450" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_storage_bucket_iam_member</text>
-<text x="80" y="473" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">arguments: bucket, role, member</text>
-<rect x="80" y="486" width="408" height="58" rx="10" fill="#fff6e0" stroke="#e8a33d" stroke-width="2" stroke-dasharray=""/>
-<text x="94" y="522" font-size="19" font-weight="600" text-anchor="start" fill="#1e293b">acme-invoices</text>
-<rect x="236" y="497" width="240" height="36" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
-<text x="356.0" y="522.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">orders-api: read</text>
-<text x="80" y="574" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">Prefer this: it reaches nothing else</text>
-<rect x="530" y="393" width="906" height="195" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<text x="546" y="424" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">On the whole project</text>
-<text x="546" y="450" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_project_iam_member</text>
-<text x="546" y="473" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">arguments: project, role, member</text>
-<rect x="546" y="497" width="240" height="36" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
-<text x="666.0" y="522.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">orders-api: read</text>
-<path d="M786 515H836" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="840" y="486" width="580" height="58" rx="10" fill="none" stroke="#e8a33d" stroke-width="2" stroke-dasharray="6 5"/>
-<rect x="852" y="499" width="180" height="32" rx="8" fill="#fff6e0" stroke="#e8a33d" stroke-width="2" stroke-dasharray=""/>
-<text x="942.0" y="522.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">acme-invoices</text>
-<rect x="1040" y="499" width="180" height="32" rx="8" fill="#fff6e0" stroke="#e8a33d" stroke-width="2" stroke-dasharray=""/>
-<text x="1130.0" y="522.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">acme-site</text>
-<rect x="1228" y="499" width="180" height="32" rx="8" fill="#fff6e0" stroke="#e8a33d" stroke-width="2" stroke-dasharray=""/>
-<text x="1318.0" y="522.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">every other bucket</text>
-<text x="546" y="574" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">The same role now reaches every bucket, also the ones you create later</text>
-<rect x="40" y="620" width="1430" height="335" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<text x="64" y="658" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">Set it up: an app on a VM reads Cloud Storage</text>
-<text x="1446" y="656" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">an identity for a server</text>
-<rect x="64" y="678" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<circle cx="92" cy="710" r="15" fill="#1e293b"/>
-<text x="92" y="717" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">1</text>
-<text x="116" y="718" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Create identity</text>
-<rect x="330.0" y="688.0" width="44" height="44" rx="13" fill="#7c3aed"/><g transform="translate(352 710) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-11" width="30" height="22" rx="3"/><circle cx="-6" cy="-2" r="3.500"/><path d="M-11 6c1-4 9-4 10 0M4-4h7M4 3h7"/></g>
-<text x="80" y="755" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_service_account</text>
-<text x="80" y="786" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">account_id</text>
-<text x="80" y="809" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-api</text>
-<text x="80" y="840" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Permissions at the start</text>
-<text x="80" y="863" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">none</text>
-<text x="80" y="894" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">JSON key</text>
-<text x="80" y="917" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">do not create one</text>
-<path d="M384 808H409" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="412" y="678" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<circle cx="440" cy="710" r="15" fill="#1e293b"/>
-<text x="440" y="717" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">2</text>
-<text x="464" y="718" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Give it a role</text>
-<rect x="678.0" y="688.0" width="44" height="44" rx="13" fill="#7c3aed"/><g transform="translate(700 710) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 0l5 5 8-9"/></g>
-<text x="428" y="755" font-size="16.3" font-weight="700" text-anchor="start" fill="#7c3aed">google_storage_bucket_iam_member</text>
-<text x="428" y="786" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">member</text>
-<text x="428" y="809" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-api</text>
-<text x="428" y="840" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">role</text>
-<text x="428" y="863" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">roles/storage.objectViewer</text>
-<text x="428" y="894" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">bucket</text>
-<text x="428" y="917" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">acme-invoices</text>
-<path d="M732 808H757" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="760" y="678" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<circle cx="788" cy="710" r="15" fill="#1e293b"/>
-<text x="788" y="717" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">3</text>
-<text x="812" y="718" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Attach to VM</text>
-<rect x="1026.0" y="688.0" width="44" height="44" rx="13" fill="#e8710a"/><g transform="translate(1048 710) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
-<text x="776" y="755" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_compute_instance</text>
-<text x="776" y="786" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">service_account: email</text>
-<text x="776" y="809" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-api</text>
-<text x="776" y="840" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">service_account: scopes</text>
-<text x="776" y="863" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">cloud-platform</text>
-<text x="776" y="894" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Meaning</text>
-<text x="776" y="917" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">the roles decide, not scopes</text>
-<path d="M1080 808H1105" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="1108" y="678" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<circle cx="1136" cy="710" r="15" fill="#1e293b"/>
-<text x="1136" y="717" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">4</text>
-<text x="1160" y="718" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">App reads it</text>
-<rect x="1374.0" y="688.0" width="44" height="44" rx="13" fill="#4b8b2b"/><g transform="translate(1396 710) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-11h28l-4 24h-20z"/></g>
-<text x="1124" y="755" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">nothing more to create</text>
-<text x="1124" y="786" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">In the app</text>
-<text x="1124" y="809" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">no keys, the SDK finds them</text>
-<text x="1124" y="840" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Check on the VM</text>
-<text x="1124" y="863" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">gcloud auth list</text>
-<text x="1124" y="894" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Must show</text>
-<text x="1124" y="917" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-api</text>
-<rect x="40" y="975" width="1430" height="335" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<text x="64" y="1013" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">Set it up: a pod in GKE reads a queue</text>
-<text x="1446" y="1011" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">example 1 on the right</text>
-<rect x="64" y="1033" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<circle cx="92" cy="1065" r="15" fill="#1e293b"/>
-<text x="92" y="1072" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">1</text>
-<text x="116" y="1073" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Pick the account</text>
-<rect x="330.0" y="1043.0" width="44" height="44" rx="13" fill="#7c3aed"/><g transform="translate(352 1065) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-11" width="30" height="22" rx="3"/><circle cx="-6" cy="-2" r="3.500"/><path d="M-11 6c1-4 9-4 10 0M4-4h7M4 3h7"/></g>
-<text x="80" y="1110" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">Kubernetes service account</text>
-<text x="80" y="1141" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">name</text>
-<text x="80" y="1164" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-worker</text>
-<text x="80" y="1195" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">namespace</text>
-<text x="80" y="1218" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">shop</text>
-<text x="80" y="1249" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Google service account</text>
-<text x="80" y="1272" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">not needed</text>
-<path d="M384 1163H409" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="412" y="1033" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<circle cx="440" cy="1065" r="15" fill="#1e293b"/>
-<text x="440" y="1072" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">2</text>
-<text x="464" y="1073" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Give it a role</text>
-<rect x="678.0" y="1043.0" width="44" height="44" rx="13" fill="#7c3aed"/><g transform="translate(700 1065) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 0l5 5 8-9"/></g>
-<text x="428" y="1110" font-size="14.1" font-weight="700" text-anchor="start" fill="#7c3aed">google_pubsub_subscription_iam_member</text>
-<text x="428" y="1141" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">member: principal://...</text>
-<text x="428" y="1164" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">/ns/shop/sa/orders-worker</text>
-<text x="428" y="1195" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">role</text>
-<text x="428" y="1218" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">roles/pubsub.subscriber</text>
-<text x="428" y="1249" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">subscription</text>
-<text x="428" y="1272" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders</text>
-<path d="M732 1163H757" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="760" y="1033" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<circle cx="788" cy="1065" r="15" fill="#1e293b"/>
-<text x="788" y="1072" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">3</text>
-<text x="812" y="1073" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Once per cluster</text>
-<rect x="1026.0" y="1043.0" width="44" height="44" rx="13" fill="#7c3aed"/><g transform="translate(1048 1065) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-18" y="-6" width="20" height="12" rx="6"/><rect x="-2" y="-6" width="20" height="12" rx="6"/></g>
-<text x="776" y="1110" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_container_cluster</text>
-<text x="776" y="1141" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">workload_identity_config: pool</text>
-<text x="776" y="1164" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">acme-prod.svc.id.goog</text>
-<text x="776" y="1195" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">on the node pools, metadata mode</text>
-<text x="776" y="1218" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">GKE_METADATA</text>
-<text x="776" y="1249" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Meaning</text>
-<text x="776" y="1272" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">pods get their own identity</text>
-<path d="M1080 1163H1105" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<rect x="1108" y="1033" width="320" height="260" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
-<circle cx="1136" cy="1065" r="15" fill="#1e293b"/>
-<text x="1136" y="1072" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">4</text>
-<text x="1160" y="1073" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Pod reads it</text>
-<rect x="1374.0" y="1043.0" width="44" height="44" rx="13" fill="#d6336c"/><g transform="translate(1396 1065) scale(0.791)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-10h8v20h-8zM-3-10h8v20h-8zM10 0h7"/></g>
-<text x="1124" y="1110" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">Kubernetes, in the pod spec</text>
-<text x="1124" y="1141" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">serviceAccountName</text>
-<text x="1124" y="1164" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">orders-worker</text>
-<text x="1124" y="1195" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">In the app</text>
-<text x="1124" y="1218" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">no keys, the SDK finds them</text>
-<text x="1124" y="1249" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Who gets the role</text>
-<text x="1124" y="1272" font-size="20" font-weight="600" text-anchor="start" fill="#1e293b">every pod with this account</text>
-<rect x="1530" y="80" width="630" height="300" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<circle cx="1562" cy="110" r="15" fill="#1e293b"/>
-<text x="1562" y="117" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">1</text>
-<text x="1588" y="119" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">A pod in GKE</text>
-<text x="2142" y="116" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">Workload Identity</text>
-<path d="M1652 172H1809" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M1877 172H2034" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<text x="1730" y="160" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">runs as</text>
-<text x="1955" y="160" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">read</text>
-<rect x="1588.0" y="140.0" width="64" height="64" rx="13" fill="#475569"/><g transform="translate(1620 172) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 7v17L0 16l-14-8V-9zM-14-9L0-2l14-7M0-2v18"/></g>
-<text x="1620" y="228.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
-<rect x="1813.0" y="140.0" width="64" height="64" rx="13" fill="#7c3aed"/><g transform="translate(1845 172) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-11" width="30" height="22" rx="3"/><circle cx="-6" cy="-2" r="3.500"/><path d="M-11 6c1-4 9-4 10 0M4-4h7M4 3h7"/></g>
-<text x="1845" y="228.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">orders-worker</text>
-<rect x="2038.0" y="140.0" width="64" height="64" rx="13" fill="#d6336c"/><g transform="translate(2070 172) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-10h8v20h-8zM-3-10h8v20h-8zM10 0h7"/></g>
-<text x="2070" y="228.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">Pub/Sub</text>
-<text x="1552" y="280" font-size="21" font-weight="700" text-anchor="start" fill="#7c3aed">Who</text>
-<text x="1622" y="280" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">Kubernetes account orders-worker in shop</text>
-<text x="1552" y="313" font-size="21" font-weight="700" text-anchor="start" fill="#2f5fd0">Can</text>
-<text x="1622" y="313" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">roles/pubsub.subscriber on orders</text>
-<text x="1552" y="346" font-size="21" font-weight="700" text-anchor="start" fill="#64748b">Note</text>
-<text x="1622" y="346" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">the role goes straight to that account</text>
-<rect x="1530" y="390" width="630" height="300" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<circle cx="1562" cy="420" r="15" fill="#1e293b"/>
-<text x="1562" y="427" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">2</text>
-<text x="1588" y="429" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">GitHub Actions</text>
-<text x="2142" y="426" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">OIDC, no stored keys</text>
-<path d="M1652 482H1809" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M1877 482H2034" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<text x="1730" y="470" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">act as</text>
-<text x="1955" y="470" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">push</text>
-<rect x="1588.0" y="450.0" width="64" height="64" rx="13" fill="#475569"/><g transform="translate(1620 482) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-8" cy="-10" r="4"/><circle cx="-8" cy="11" r="4"/><circle cx="10" cy="-4" r="4"/><path d="M-8-6V7M10 0c0 6-12 3-17 8"/></g>
-<text x="1620" y="538.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">Pipeline</text>
-<rect x="1813.0" y="450.0" width="64" height="64" rx="13" fill="#7c3aed"/><g transform="translate(1845 482) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-11" width="30" height="22" rx="3"/><circle cx="-6" cy="-2" r="3.500"/><path d="M-11 6c1-4 9-4 10 0M4-4h7M4 3h7"/></g>
-<text x="1845" y="538.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">shop-ci</text>
-<rect x="2038.0" y="450.0" width="64" height="64" rx="13" fill="#e8710a"/><g transform="translate(2070 482) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 7v17L0 16l-14-8V-9zM-14-9L0-2l14-7M0-2v18"/></g>
-<text x="2070" y="538.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">Artifacts</text>
-<text x="1552" y="590" font-size="21" font-weight="700" text-anchor="start" fill="#7c3aed">Who</text>
-<text x="1622" y="590" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">repo acme/shop, main, one workflow file</text>
-<text x="1552" y="623" font-size="21" font-weight="700" text-anchor="start" fill="#2f5fd0">Can</text>
-<text x="1622" y="623" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">roles/artifactregistry.writer on apps</text>
-<text x="1552" y="656" font-size="21" font-weight="700" text-anchor="start" fill="#64748b">Note</text>
-<text x="1622" y="656" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">needs workloadIdentityUser on shop-ci</text>
-<rect x="1530" y="700" width="630" height="300" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<circle cx="1562" cy="730" r="15" fill="#1e293b"/>
-<text x="1562" y="737" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">3</text>
-<text x="1588" y="739" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">Another project</text>
-<text x="2142" y="736" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">no switching</text>
-<path d="M1652 792H1809" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M1877 792H2034" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<text x="1730" y="780" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">runs as</text>
-<text x="1955" y="780" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">write</text>
-<rect x="1588.0" y="760.0" width="64" height="64" rx="13" fill="#475569"/><g transform="translate(1620 792) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-14h26v11h-26zM-13 3h26v11h-26zM-7-8h2M-7 9h2"/></g>
-<text x="1620" y="848.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">App</text>
-<rect x="1813.0" y="760.0" width="64" height="64" rx="13" fill="#7c3aed"/><g transform="translate(1845 792) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-11" width="30" height="22" rx="3"/><circle cx="-6" cy="-2" r="3.500"/><path d="M-11 6c1-4 9-4 10 0M4-4h7M4 3h7"/></g>
-<text x="1845" y="848.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">ci</text>
-<rect x="2038.0" y="760.0" width="64" height="64" rx="13" fill="#4b8b2b"/><g transform="translate(2070 792) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-11h28l-4 24h-20z"/></g>
-<text x="2070" y="848.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">Storage</text>
-<text x="1552" y="900" font-size="21" font-weight="700" text-anchor="start" fill="#7c3aed">Who</text>
-<text x="1622" y="900" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">service account ci from project acme-ci</text>
-<text x="1552" y="933" font-size="21" font-weight="700" text-anchor="start" fill="#2f5fd0">Can</text>
-<text x="1622" y="933" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">roles/storage.objectUser on acme-site</text>
-<text x="1552" y="966" font-size="21" font-weight="700" text-anchor="start" fill="#64748b">Note</text>
-<text x="1622" y="966" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">give the role directly, nothing to assume</text>
-<rect x="1530" y="1010" width="630" height="300" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<circle cx="1562" cy="1040" r="15" fill="#1e293b"/>
-<text x="1562" y="1047" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">4</text>
-<text x="1588" y="1049" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">A person</text>
-<text x="2142" y="1046" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">Google login</text>
-<path d="M1652 1102H1809" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M1877 1102H2034" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<text x="1730" y="1090" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">member of</text>
-<text x="1955" y="1090" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b">view</text>
-<rect x="1588.0" y="1070.0" width="64" height="64" rx="13" fill="#475569"/><g transform="translate(1620 1102) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="7"/><path d="M-13 14c0-16 26-16 26 0z"/></g>
-<text x="1620" y="1158.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">Developer</text>
-<rect x="1813.0" y="1070.0" width="64" height="64" rx="13" fill="#7c3aed"/><g transform="translate(1845 1102) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-11" width="30" height="22" rx="3"/><circle cx="-6" cy="-2" r="3.500"/><path d="M-11 6c1-4 9-4 10 0M4-4h7M4 3h7"/></g>
-<text x="1845" y="1158.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">developers</text>
-<rect x="2038.0" y="1070.0" width="64" height="64" rx="13" fill="#d6336c"/><g transform="translate(2070 1102) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-13v26h30M-9 6l6-9 6 5 8-12"/></g>
-<text x="2070" y="1158.0" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b">Monitoring</text>
-<text x="1552" y="1210" font-size="21" font-weight="700" text-anchor="start" fill="#7c3aed">Who</text>
-<text x="1622" y="1210" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">Google group developers@acme.com</text>
-<text x="1552" y="1243" font-size="21" font-weight="700" text-anchor="start" fill="#2f5fd0">Can</text>
-<text x="1622" y="1243" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">roles/monitoring.viewer</text>
-<text x="1552" y="1276" font-size="21" font-weight="700" text-anchor="start" fill="#64748b">Note</text>
-<text x="1622" y="1276" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">leaving the group removes the access</text>
-<path d="M40 1365H86" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
-<text x="98" y="1373" font-size="24" font-weight="400" text-anchor="start" fill="#1e293b">acts as an identity</text>
-<path d="M330 1365H376" fill="none" stroke="#2f5fd0" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
-<text x="388" y="1373" font-size="24" font-weight="400" text-anchor="start" fill="#1e293b">API call</text>
-<text x="40" y="1413" font-size="22.5" font-weight="400" text-anchor="start" fill="#64748b">Everything is denied until a role allows it. Roles on an organization, folder or project reach everything below. A deny policy wins over any role. Avoid JSON keys.</text>
+<rect x="1290" y="80" width="870" height="235" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<text x="1314" y="118" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">Where to give a role</text>
+<text x="2136" y="116" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">step 2 below</text>
+<rect x="1308" y="134" width="370" height="166" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1324" y="162" font-size="21" font-weight="700" text-anchor="start" fill="#1e293b">On one resource</text>
+<text x="1324" y="186" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_storage_bucket_iam_member</text>
+<rect x="1324" y="211" width="160" height="36" rx="8" fill="#fff6e0" stroke="#e8a33d" stroke-width="2" stroke-dasharray=""/>
+<text x="1404.0" y="236.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">orders-api</text>
+<path d="M1484 229H1507" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1510" y="211" width="152" height="36" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="1586.0" y="236.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">acme-invoices</text>
+<text x="1324" y="285" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">Prefer this: it reaches nothing else</text>
+<rect x="1692" y="134" width="450" height="166" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1708" y="162" font-size="21" font-weight="700" text-anchor="start" fill="#1e293b">On the whole project</text>
+<text x="1708" y="186" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_project_iam_member</text>
+<rect x="1708" y="211" width="130" height="36" rx="8" fill="#fff6e0" stroke="#e8a33d" stroke-width="2" stroke-dasharray=""/>
+<text x="1773.0" y="236.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">orders-api</text>
+<path d="M1838 229H1861" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1864" y="201" width="262" height="56" rx="10" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="1872" y="211" width="136" height="36" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="1940.0" y="236.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">acme-invoices</text>
+<rect x="2014" y="211" width="104" height="36" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="2066.0" y="236.0" font-size="19" font-weight="600" text-anchor="middle" fill="#1e293b">every other</text>
+<text x="1708" y="285" font-size="20" font-weight="400" text-anchor="start" fill="#1e293b">Reaches every bucket, also future ones</text>
+<text x="64" y="362" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Who uses it</text>
+<circle cx="336" cy="355" r="15" fill="#1e293b"/>
+<text x="336" y="362" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="360" y="362" font-size="22.5" font-weight="700" fill="#1e293b">Create the identity<tspan font-size="20" font-weight="400" fill="#64748b"> · who it is</tspan></text>
+<circle cx="798" cy="355" r="15" fill="#1e293b"/>
+<text x="798" y="362" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="822" y="362" font-size="22.5" font-weight="700" fill="#1e293b">Give it a role<tspan font-size="20" font-weight="400" fill="#64748b"> · what it can do</tspan></text>
+<circle cx="1260" cy="355" r="15" fill="#1e293b"/>
+<text x="1260" y="362" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="1284" y="362" font-size="22.5" font-weight="700" fill="#1e293b">Connect it<tspan font-size="20" font-weight="400" fill="#64748b"> · differs for each one</tspan></text>
+<circle cx="1722" cy="355" r="15" fill="#1e293b"/>
+<text x="1722" y="362" font-size="21" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<text x="1746" y="362" font-size="22.5" font-weight="700" fill="#1e293b">Use it<tspan font-size="20" font-weight="400" fill="#64748b"> · in the app</tspan></text>
+<rect x="40" y="384" width="2120" height="176" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="446.0" width="52" height="52" rx="13" fill="#e8710a"/><g transform="translate(84 472) scale(0.934)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
+<text x="120" y="467" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">App on a VM</text>
+<text x="120" y="494" font-size="20" font-weight="400" text-anchor="start" fill="#64748b">reads Storage</text>
+<rect x="320" y="392" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="336" y="422" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_service_account</text>
+<text x="336" y="450" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">account_id = </tspan><tspan fill="#1e293b" font-weight="700">orders-api</tspan></text>
+<text x="336" y="476" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">It has no permissions yet.</text>
+<text x="336" y="502" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Do not create a JSON key for it.</text>
+<path d="M760 472H779" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="782" y="392" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="798" y="422" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_storage_bucket_iam_member</text>
+<text x="798" y="450" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">bucket = </tspan><tspan fill="#1e293b" font-weight="700">acme-invoices</tspan></text>
+<text x="798" y="476" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">role   = </tspan><tspan fill="#1e293b" font-weight="700">roles/storage.objectViewer</tspan></text>
+<text x="798" y="502" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">member = </tspan><tspan fill="#1e293b" font-weight="700">serviceAccount:orders-api</tspan></text>
+<path d="M1222 472H1241" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1244" y="392" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1260" y="422" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_compute_instance</text>
+<text x="1260" y="450" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">service_account</tspan></text>
+<text x="1260" y="476" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">  email  = </tspan><tspan fill="#1e293b" font-weight="700">orders-api</tspan></text>
+<text x="1260" y="502" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">  scopes = </tspan><tspan fill="#1e293b" font-weight="700">cloud-platform</tspan></text>
+<text x="1260" y="528" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">The role decides the access, not scopes.</text>
+<path d="M1684 472H1703" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1706" y="392" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="422" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">On the server</text>
+<text x="1722" y="450" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">The SDK finds the login by itself.</text>
+<text x="1722" y="476" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Every app on this server gets the role.</text>
+<text x="1722" y="502" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Check which account is used:</text>
+<text x="1722" y="528" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">gcloud auth list</tspan></text>
+<rect x="40" y="572" width="2120" height="176" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="634.0" width="52" height="52" rx="13" fill="#475569"/><g transform="translate(84 660) scale(0.934)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 7v17L0 16l-14-8V-9zM-14-9L0-2l14-7M0-2v18"/></g>
+<text x="120" y="655" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Pod in GKE</text>
+<text x="120" y="682" font-size="20" font-weight="400" text-anchor="start" fill="#64748b">reads Pub/Sub</text>
+<rect x="320" y="580" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="336" y="610" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">ServiceAccount, Kubernetes</text>
+<text x="336" y="638" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">name: orders-worker</tspan></text>
+<text x="336" y="664" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">namespace: shop</tspan></text>
+<text x="336" y="690" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">No Google service account needed.</text>
+<path d="M760 660H779" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="782" y="580" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="798" y="610" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_pubsub_subscription_iam_member</text>
+<text x="798" y="638" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">subscription = </tspan><tspan fill="#1e293b" font-weight="700">orders</tspan></text>
+<text x="798" y="664" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">role         = </tspan><tspan fill="#1e293b" font-weight="700">roles/pubsub.subscriber</tspan></text>
+<text x="798" y="690" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">member       = </tspan><tspan fill="#1e293b" font-weight="700">principal://...</tspan></text>
+<text x="798" y="716" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">  /subject/ns/shop/sa/orders-worker</tspan></text>
+<path d="M1222 660H1241" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1244" y="580" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1260" y="610" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_container_cluster</text>
+<text x="1260" y="635" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">workload_identity_config</tspan></text>
+<text x="1260" y="657" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">  workload_pool = </tspan><tspan fill="#1e293b" font-weight="700">acme-prod.svc.id.goog</tspan></text>
+<text x="1260" y="679" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_container_node_pool</text>
+<text x="1260" y="701" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">workload_metadata_config</tspan></text>
+<text x="1260" y="723" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">  mode          = </tspan><tspan fill="#1e293b" font-weight="700">GKE_METADATA</tspan></text>
+<path d="M1684 660H1703" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1706" y="580" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="610" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">Pod spec, Kubernetes</text>
+<text x="1722" y="638" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">serviceAccountName: orders-worker</tspan></text>
+<text x="1722" y="664" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Every pod with this account gets the role.</text>
+<rect x="40" y="760" width="2120" height="176" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="822.0" width="52" height="52" rx="13" fill="#475569"/><g transform="translate(84 848) scale(0.934)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-8" cy="-10" r="4"/><circle cx="-8" cy="11" r="4"/><circle cx="10" cy="-4" r="4"/><path d="M-8-6V7M10 0c0 6-12 3-17 8"/></g>
+<text x="120" y="843" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">GitHub Actions</text>
+<text x="120" y="870" font-size="20" font-weight="400" text-anchor="start" fill="#64748b">pushes images</text>
+<rect x="320" y="768" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="336" y="798" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_service_account</text>
+<text x="336" y="826" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">account_id = </tspan><tspan fill="#1e293b" font-weight="700">shop-ci</tspan></text>
+<text x="336" y="852" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">GitHub will act as this account.</text>
+<path d="M760 848H779" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="782" y="768" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="798" y="798" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_artifact_registry_repository_iam_member</text>
+<text x="798" y="826" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">repository = </tspan><tspan fill="#1e293b" font-weight="700">apps</tspan></text>
+<text x="798" y="852" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">role       = </tspan><tspan fill="#1e293b" font-weight="700">roles/artifactregistry.writer</tspan></text>
+<text x="798" y="878" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">member     = </tspan><tspan fill="#1e293b" font-weight="700">serviceAccount:shop-ci</tspan></text>
+<path d="M1222 848H1241" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1244" y="768" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1260" y="798" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_iam_workload_identity_pool_provider</text>
+<text x="1260" y="823" font-size="15.2" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">issuer_uri = </tspan><tspan fill="#1e293b" font-weight="700">token.actions.githubusercontent.com</tspan></text>
+<text x="1260" y="845" font-size="15.2" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">attribute_condition = </tspan><tspan fill="#1e293b" font-weight="700">repo, branch, workflow</tspan></text>
+<text x="1260" y="867" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_service_account_iam_member</text>
+<text x="1260" y="889" font-size="15.2" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">role = </tspan><tspan fill="#1e293b" font-weight="700">roles/iam.workloadIdentityUser</tspan></text>
+<text x="1260" y="911" font-size="15.2" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">member = </tspan><tspan fill="#1e293b" font-weight="700">principalSet://.../acme/shop</tspan></text>
+<path d="M1684 848H1703" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1706" y="768" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="798" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">Workflow file, GitHub</text>
+<text x="1722" y="826" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">permissions: { id-token: write }</tspan></text>
+<text x="1722" y="852" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">uses: google-github-actions/auth</tspan></text>
+<text x="1722" y="878" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">workload_identity_provider: github</tspan></text>
+<text x="1722" y="904" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">service_account: shop-ci</tspan></text>
+<rect x="40" y="948" width="2120" height="176" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="1010.0" width="52" height="52" rx="13" fill="#475569"/><g transform="translate(84 1036) scale(0.934)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-14h26v11h-26zM-13 3h26v11h-26zM-7-8h2M-7 9h2"/></g>
+<text x="120" y="1031" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">Another project</text>
+<text x="120" y="1058" font-size="20" font-weight="400" text-anchor="start" fill="#64748b">writes to Storage</text>
+<rect x="320" y="956" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="336" y="986" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_service_account</text>
+<text x="744" y="986" font-size="18" font-weight="400" text-anchor="end" fill="#64748b">their project</text>
+<text x="336" y="1014" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">account_id = </tspan><tspan fill="#1e293b" font-weight="700">ci</tspan></text>
+<text x="336" y="1040" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">project    = </tspan><tspan fill="#1e293b" font-weight="700">acme-ci</tspan></text>
+<path d="M760 1036H779" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="782" y="956" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="798" y="986" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_storage_bucket_iam_member</text>
+<text x="1206" y="986" font-size="18" font-weight="400" text-anchor="end" fill="#64748b">ours</text>
+<text x="798" y="1014" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">bucket = </tspan><tspan fill="#1e293b" font-weight="700">acme-site</tspan></text>
+<text x="798" y="1040" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">role   = </tspan><tspan fill="#1e293b" font-weight="700">roles/storage.objectUser</tspan></text>
+<text x="798" y="1066" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">member = </tspan><tspan fill="#1e293b" font-weight="700">serviceAccount:ci@acme-ci</tspan></text>
+<path d="M1222 1036H1241" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1244" y="956" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1260" y="986" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">Nothing to create</text>
+<text x="1260" y="1014" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">The role goes straight to their account.</text>
+<text x="1260" y="1040" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Unlike AWS, there is no role to assume.</text>
+<path d="M1684 1036H1703" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1706" y="956" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="986" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">Their app or pipeline</text>
+<text x="1722" y="1014" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">gcloud storage cp index.html</tspan></text>
+<text x="1722" y="1040" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">  gs://acme-site</tspan></text>
+<text x="1722" y="1066" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Runs as ci, no switching.</text>
+<rect x="40" y="1136" width="2120" height="176" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58.0" y="1198.0" width="52" height="52" rx="13" fill="#475569"/><g transform="translate(84 1224) scale(0.934)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="7"/><path d="M-13 14c0-16 26-16 26 0z"/></g>
+<text x="120" y="1219" font-size="22.5" font-weight="700" text-anchor="start" fill="#1e293b">A person</text>
+<text x="120" y="1246" font-size="20" font-weight="400" text-anchor="start" fill="#64748b">views Monitoring</text>
+<rect x="320" y="1144" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="336" y="1174" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_cloud_identity_group</text>
+<text x="336" y="1202" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">group_key</tspan></text>
+<text x="336" y="1228" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">  id = </tspan><tspan fill="#1e293b" font-weight="700">developers@acme.com</tspan></text>
+<text x="336" y="1254" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Or create it in the Google admin console.</text>
+<path d="M760 1224H779" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="782" y="1144" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="798" y="1174" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_project_iam_member</text>
+<text x="798" y="1202" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">project = </tspan><tspan fill="#1e293b" font-weight="700">acme-prod</tspan></text>
+<text x="798" y="1228" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">role    = </tspan><tspan fill="#1e293b" font-weight="700">roles/monitoring.viewer</tspan></text>
+<text x="798" y="1254" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">member  = </tspan><tspan fill="#1e293b" font-weight="700">group:developers@acme.com</tspan></text>
+<path d="M1222 1224H1241" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1244" y="1144" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1260" y="1174" font-size="18" font-weight="700" text-anchor="start" fill="#7c3aed">google_cloud_identity_group_membership</text>
+<text x="1260" y="1202" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">group = </tspan><tspan fill="#1e293b" font-weight="700">developers</tspan></text>
+<text x="1260" y="1228" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">preferred_member_key</tspan></text>
+<text x="1260" y="1254" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">  id  = </tspan><tspan fill="#1e293b" font-weight="700">ana@acme.com</tspan></text>
+<text x="1260" y="1280" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#475569" font-weight="400">roles = </tspan><tspan fill="#1e293b" font-weight="700">MEMBER</tspan></text>
+<path d="M1684 1224H1703" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1706" y="1144" width="440" height="160" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
+<text x="1722" y="1174" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">In a terminal</text>
+<text x="1722" y="1202" font-size="17" xml:space="preserve" font-family="Consolas,Menlo,'DejaVu Sans Mono',monospace"><tspan fill="#1e293b" font-weight="700">gcloud auth login</tspan></text>
+<text x="1722" y="1228" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Or open the Google Cloud console.</text>
+<text x="1722" y="1254" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Leaving the group removes the access.</text>
+<text x="40" y="1366" font-size="22.5" font-weight="400" text-anchor="start" fill="#1e293b">Emails and IDs are shortened to names, and some required arguments are left out. Nobody here needs a stored key.</text>
+<text x="40" y="1402" font-size="22.5" font-weight="400" text-anchor="start" fill="#64748b">Everything is denied until a role allows it. Roles on an organization, folder or project reach everything below, and a deny policy wins over any role.</text>
 </svg>
