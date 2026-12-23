@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1430" viewBox="0 0 2200 1430" font-family="'Segoe UI',Inter,'Noto Sans','DejaVu Sans',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<rect width="2200" height="1430" fill="#fff"/>
+<text x="40" y="58" font-size="45" font-weight="700" text-anchor="start" fill="#1e293b">Azure AKS: where the nodes, pods and control plane sit</text>
+<rect x="40" y="200" width="1520" height="1060" rx="22" fill="#fff6e0" stroke="#e8a33d" stroke-width="3" stroke-dasharray=""/>
+<text x="64" y="246" font-size="31" font-weight="700" text-anchor="start" fill="#1e293b">Your VNet</text>
+<text x="64" y="276" font-size="22" font-weight="600" text-anchor="start" fill="#1e293b">10.10.0.0/16</text>
+<rect x="400" y="283" width="565" height="960" rx="14" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="682" y="1228" font-size="22" font-weight="600" text-anchor="middle" fill="#64748b">Availability Zone 1</text>
+<rect x="975" y="283" width="565" height="960" rx="14" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="1257" y="1228" font-size="22" font-weight="600" text-anchor="middle" fill="#64748b">Availability Zone 2</text>
+<rect x="420" y="315" width="980" height="205" rx="12" fill="#e3f4dc" stroke="#6aa84f" stroke-width="2" stroke-dasharray=""/>
+<text x="438" y="349" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Gateway subnet</text>
+<text x="438" y="373" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">10.10.0.0/24</text>
+<rect x="420" y="620" width="1070" height="325" rx="12" fill="#e4ecfd" stroke="#7c9ce8" stroke-width="2" stroke-dasharray=""/>
+<text x="438" y="654" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">App subnet</text>
+<text x="438" y="678" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">10.10.2.0/24</text>
+<rect x="420" y="990" width="1070" height="205" rx="12" fill="#e4ecfd" stroke="#c81e1e" stroke-width="3.5" stroke-dasharray="9 5"/>
+<text x="438" y="1024" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Database subnet</text>
+<text x="438" y="1048" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">10.10.11.0/24</text>
+<path d="M970 137V368" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M970 436V547" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M848 571H680V680H634V714" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M680 680H726V714" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1092 571H1260V680H1214V714" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1260 680H1306V714" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M680 861V1034" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1260 861V966H680" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/>
+<path d="M1352 760H1428V600" fill="none" stroke="#e8710a" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1468 571H1525V120" fill="none" stroke="#e8710a" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1525" y="108" font-size="20" font-weight="600" text-anchor="middle" fill="#e8710a">internet</text>
+<path d="M1352 830H1452V600" fill="none" stroke="#db2777" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M1440 542V185" fill="none" stroke="#db2777" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-start="url(#a)" marker-end="url(#a)"/>
+<rect x="944.0" y="84.0" width="52" height="52" rx="13" fill="#475569"/><g transform="translate(970 110) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="7"/><path d="M-13 14c0-16 26-16 26 0z"/></g>
+<text x="1010" y="117" font-size="21" font-weight="700" text-anchor="start" fill="#1e293b">Users</text>
+<rect x="772" y="370" width="396" height="64" rx="13" fill="#7c3aed" stroke="#7c3aed" stroke-width="0" stroke-dasharray=""/>
+<rect x="782.0" y="376.0" width="52" height="52" rx="13" fill="#7c3aed"/><g transform="translate(808 402) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
+<text x="846" y="397" font-size="21" font-weight="700" text-anchor="start" fill="#fff">App Gateway for Containers</text>
+<text x="846" y="421" font-size="18" font-weight="400" text-anchor="start" fill="#fff">run by Azure, joined to this subnet</text>
+<rect x="850" y="549" width="240" height="44" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="858.0" y="555.0" width="32" height="32" rx="8" fill="#7c3aed"/><g transform="translate(874 571) scale(0.576)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="16"/><circle r="9"/><circle r="2"/></g>
+<text x="898" y="578" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Backends: app</text>
+<rect x="1414.0" y="545.0" width="52" height="52" rx="13" fill="#7c3aed"/><g transform="translate(1440 571) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-16-10h10v20h-10M-6 0h21M8-7l8 7-8 7"/></g>
+<text x="1402" y="552" font-size="18" font-weight="700" text-anchor="end" fill="#1e293b">NAT gateway, on the app subnet</text>
+<text x="838" y="557" font-size="17" font-weight="600" text-anchor="end" fill="#64748b">pod IPs, not nodes</text>
+<rect x="1180" y="974" width="180" height="31" rx="7" fill="#fff" stroke="#c81e1e" stroke-width="2" stroke-dasharray=""/>
+<text x="1279.0" y="997" font-size="18" font-weight="700" text-anchor="middle" fill="#c81e1e">NSG db</text>
+<rect x="1163.0" y="972.5" width="34" height="34" rx="8.5" fill="#c81e1e"/><g transform="translate(1180 989.5) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
+<rect x="1184" y="387" width="150" height="31" rx="7" fill="#fff" stroke="#0f766e" stroke-width="2" stroke-dasharray=""/>
+<text x="1268.0" y="410" font-size="18" font-weight="700" text-anchor="middle" fill="#0f766e">WAF policy</text>
+<rect x="1167.0" y="385.5" width="34" height="34" rx="8.5" fill="#0f766e"/><g transform="translate(1184 402.5) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><circle cy="0" r="7.500"/><path d="M-7 0h14M0-7c-4 4-4 10 0 14M0-7c4 4 4 10 0 14"/></g>
+<rect x="577" y="692" width="206" height="180" rx="14" fill="none" stroke="#c81e1e" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="589" y="704" width="182" height="156" rx="12" fill="none" stroke="#e8710a" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="612.0" y="716.0" width="44" height="44" rx="11.0" fill="#2f5fd0"/><g transform="translate(634 738) scale(0.792)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="634" y="780" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<text x="634" y="799" font-size="14" font-weight="400" text-anchor="middle" fill="#64748b">100.64.0.12</text>
+<rect x="704.0" y="716.0" width="44" height="44" rx="11.0" fill="#2f5fd0"/><g transform="translate(726 738) scale(0.792)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="726" y="780" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<text x="726" y="799" font-size="14" font-weight="400" text-anchor="middle" fill="#64748b">100.64.0.13</text>
+<rect x="604.0" y="816.0" width="34" height="34" rx="8.5" fill="#e8710a"/><g transform="translate(621 833) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
+<text x="647" y="839" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Node (VM)</text>
+<rect x="560.0" y="675.0" width="34" height="34" rx="8.5" fill="#c81e1e"/><g transform="translate(577 692) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
+<rect x="1157" y="692" width="206" height="180" rx="14" fill="none" stroke="#c81e1e" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="1169" y="704" width="182" height="156" rx="12" fill="none" stroke="#e8710a" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="1192.0" y="716.0" width="44" height="44" rx="11.0" fill="#2f5fd0"/><g transform="translate(1214 738) scale(0.792)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="1214" y="780" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<text x="1214" y="799" font-size="14" font-weight="400" text-anchor="middle" fill="#64748b">100.64.1.12</text>
+<rect x="1284.0" y="716.0" width="44" height="44" rx="11.0" fill="#2f5fd0"/><g transform="translate(1306 738) scale(0.792)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="1306" y="780" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<text x="1306" y="799" font-size="14" font-weight="400" text-anchor="middle" fill="#64748b">100.64.1.13</text>
+<rect x="1184.0" y="816.0" width="34" height="34" rx="8.5" fill="#e8710a"/><g transform="translate(1201 833) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
+<text x="1227" y="839" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Node (VM)</text>
+<rect x="1140.0" y="675.0" width="34" height="34" rx="8.5" fill="#c81e1e"/><g transform="translate(1157 692) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
+<rect x="791" y="742" width="142" height="54" rx="7" fill="#fff" stroke="#c81e1e" stroke-width="2" stroke-dasharray=""/>
+<text x="862.0" y="765" font-size="17" font-weight="700" text-anchor="middle" fill="#c81e1e">NSG nodes</text>
+<text x="862.0" y="788" font-size="17" font-weight="700" text-anchor="middle" fill="#c81e1e">made by AKS</text>
+<rect x="1007" y="742" width="142" height="54" rx="7" fill="#fff" stroke="#c81e1e" stroke-width="2" stroke-dasharray=""/>
+<text x="1078.0" y="765" font-size="17" font-weight="700" text-anchor="middle" fill="#c81e1e">NSG nodes</text>
+<text x="1078.0" y="788" font-size="17" font-weight="700" text-anchor="middle" fill="#c81e1e">made by AKS</text>
+<text x="970" y="906" font-size="18" font-weight="400" text-anchor="middle" fill="#64748b">nodes get IPs from this subnet,</text>
+<text x="970" y="930" font-size="18" font-weight="400" text-anchor="middle" fill="#64748b">pods from 100.64.0.0/14, outside the VNet</text>
+<path d="M708 1062H1230" fill="none" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="654.0" y="1036.0" width="52" height="52" rx="13" fill="#2f5fd0"/><g transform="translate(680 1062) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="680" y="1115" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">Primary</text>
+<rect x="1234.0" y="1036.0" width="52" height="52" rx="13" fill="#2f5fd0"/><g transform="translate(1260 1062) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="1260" y="1115" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">Standby</text>
+<rect x="910" y="1047" width="120" height="30" rx="7" fill="#fff" stroke="#cbd5e1" stroke-width="1" stroke-dasharray=""/>
+<text x="970.0" y="1069" font-size="18" font-weight="600" text-anchor="middle" fill="#1e293b">replication</text>
+<rect x="820" y="1108" width="300" height="31" rx="7" fill="#fff" stroke="#c81e1e" stroke-width="2" stroke-dasharray=""/>
+<text x="970.0" y="1131" font-size="18" font-weight="700" text-anchor="middle" fill="#c81e1e">5432 from the app subnet</text>
+<path d="M350 390H420M385 390V1090H420M385 880H420" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/>
+<path d="M350 720H420" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/>
+<circle cx="420" cy="390" r="7" fill="#7c3aed"/>
+<circle cx="420" cy="720" r="7" fill="#7c3aed"/>
+<circle cx="420" cy="880" r="7" fill="#7c3aed"/>
+<circle cx="420" cy="1090" r="7" fill="#7c3aed"/>
+<rect x="60" y="320" width="290" height="176" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="74.0" y="332.0" width="28" height="28" rx="7" fill="#7c3aed"/><g transform="translate(88 346) scale(0.504)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 12V4c0-6 5-6 14-6s14-4 14-10M9-8l5-5 5 5M-14 4v-16M-19-8l5-5 5 5"/></g>
+<text x="108" y="352" font-size="19" font-weight="700" text-anchor="start" fill="#7c3aed">Built-in routes</text>
+<text x="334" y="352" font-size="17" font-weight="400" text-anchor="end" fill="#64748b">default</text>
+<text x="76" y="386" font-size="18" font-weight="600" text-anchor="start" fill="#1e293b">10.10.0.0/16</text>
+<text x="334" y="386" font-size="18" font-weight="400" text-anchor="end" fill="#1e293b">→ this VNet</text>
+<text x="76" y="416" font-size="18" font-weight="600" text-anchor="start" fill="#1e293b">0.0.0.0/0</text>
+<text x="334" y="416" font-size="18" font-weight="400" text-anchor="end" fill="#1e293b">→ internet</text>
+<text x="76" y="446" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">every subnet has them</text>
+<rect x="60" y="630" width="290" height="206" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="74.0" y="642.0" width="28" height="28" rx="7" fill="#7c3aed"/><g transform="translate(88 656) scale(0.504)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 12V4c0-6 5-6 14-6s14-4 14-10M9-8l5-5 5 5M-14 4v-16M-19-8l5-5 5 5"/></g>
+<text x="108" y="662" font-size="19" font-weight="700" text-anchor="start" fill="#7c3aed">Route table app</text>
+<text x="334" y="662" font-size="17" font-weight="400" text-anchor="end" fill="#64748b">optional</text>
+<text x="76" y="696" font-size="18" font-weight="600" text-anchor="start" fill="#1e293b">10.30.0.0/16</text>
+<text x="334" y="696" font-size="18" font-weight="400" text-anchor="end" fill="#1e293b">→ firewall</text>
+<text x="76" y="726" font-size="18" font-weight="600" text-anchor="start" fill="#1e293b">10.40.0.0/16</text>
+<text x="334" y="726" font-size="18" font-weight="400" text-anchor="end" fill="#1e293b">→ firewall</text>
+<text x="76" y="756" font-size="18" font-weight="600" text-anchor="start" fill="#1e293b">10.50.0.0/16</text>
+<text x="334" y="756" font-size="18" font-weight="400" text-anchor="end" fill="#1e293b">→ firewall</text>
+<text x="76" y="786" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">to other VNets, via the hub</text>
+<rect x="1110" y="82" width="370" height="100" rx="18" fill="#f1f5f9" stroke="#475569" stroke-width="3" stroke-dasharray=""/>
+<rect x="1126.0" y="106.0" width="52" height="52" rx="13.0" fill="#475569"/><g transform="translate(1152 132) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="11"/><circle r="3"/><path d="M0-3v-14M0 3v14M-3 0h-14M3 0h14M-2-2l-10-10M2 2l10 10M2-2l10-10M-2 2l-10 10"/></g>
+<text x="1190" y="120" font-size="21" font-weight="700" text-anchor="start" fill="#1e293b">AKS control plane</text>
+<text x="1190" y="144" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">API server, etcd, scheduler.</text>
+<text x="1190" y="168" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">In Azure's network, not yours.</text>
+<rect x="1580" y="80" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="100.0" width="48" height="48" rx="12.0" fill="#c81e1e"/><g transform="translate(1626 124) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
+<text x="1664" y="132" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Network security group (NSG)</text>
+<text x="1604" y="176" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Belongs to</text>
+<text x="1706" y="176" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">the region</text>
+<text x="1604" y="203" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Linked to</text>
+<text x="1706" y="203" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">subnets or network interfaces</text>
+<text x="1604" y="231" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">AKS makes one for the nodes: do not edit it. You</text>
+<text x="1604" y="255" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">make the db one. For single pods: NetworkPolicy.</text>
+<rect x="1580" y="278" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="298.0" width="48" height="48" rx="12.0" fill="#2f5fd0"/><g transform="translate(1626 322) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="1664" y="330" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Pod overlay</text>
+<text x="1604" y="374" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Belongs to</text>
+<text x="1706" y="374" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">the cluster, not the VNet</text>
+<text x="1604" y="401" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Linked to</text>
+<text x="1706" y="401" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">nodes, one block of pod IPs each</text>
+<text x="1604" y="429" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">Pods use up no VNet IPs. Leaving the cluster,</text>
+<text x="1604" y="453" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">a pod takes the IP of its node.</text>
+<rect x="1580" y="476" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="496.0" width="48" height="48" rx="12.0" fill="#7c3aed"/><g transform="translate(1626 520) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
+<text x="1664" y="528" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Application Gateway for Containers</text>
+<text x="1604" y="572" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Belongs to</text>
+<text x="1706" y="572" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">the resource group</text>
+<text x="1604" y="599" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Linked to</text>
+<text x="1706" y="599" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">its own subnet, a WAF policy</text>
+<text x="1604" y="627" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">Web load balancer for Kubernetes. It has a DNS</text>
+<text x="1604" y="651" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">name, not an IP, so point a CNAME at it.</text>
+<rect x="1580" y="674" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="694.0" width="48" height="48" rx="12.0" fill="#7c3aed"/><g transform="translate(1626 718) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="16"/><circle r="9"/><circle r="2"/></g>
+<text x="1664" y="726" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Backends and ALB Controller</text>
+<text x="1604" y="770" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Belongs to</text>
+<text x="1706" y="770" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">the gateway; controller: the cluster</text>
+<text x="1604" y="797" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Linked to</text>
+<text x="1706" y="797" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Gateway and HTTPRoute, pods</text>
+<text x="1604" y="825" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">The controller runs as pods. It reads your routes</text>
+<text x="1604" y="849" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">and keeps the list of pod IPs up to date.</text>
+<rect x="1580" y="872" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="892.0" width="48" height="48" rx="12.0" fill="#7c3aed"/><g transform="translate(1626 916) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-16-10h10v20h-10M-6 0h21M8-7l8 7-8 7"/></g>
+<text x="1664" y="924" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">NAT gateway</text>
+<text x="1604" y="968" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Belongs to</text>
+<text x="1706" y="968" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">the region, set on a subnet</text>
+<text x="1604" y="995" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Linked to</text>
+<text x="1706" y="995" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">subnets, public IP</text>
+<text x="1604" y="1023" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">The way out for nodes and pods, also to the API</text>
+<text x="1604" y="1047" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">server. No route needed. Outbound only.</text>
+<rect x="1580" y="1070" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="1090.0" width="48" height="48" rx="12.0" fill="#475569"/><g transform="translate(1626 1114) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="11"/><circle r="3"/><path d="M0-3v-14M0 3v14M-3 0h-14M3 0h14M-2-2l-10-10M2 2l10 10M2-2l10-10M-2 2l-10 10"/></g>
+<text x="1664" y="1122" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">AKS control plane</text>
+<text x="1604" y="1166" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Belongs to</text>
+<text x="1706" y="1166" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Azure, in its own network</text>
+<text x="1604" y="1193" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Linked to</text>
+<text x="1706" y="1193" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">your nodes, through a tunnel</text>
+<text x="1604" y="1221" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">Nodes open the tunnel, and the API server uses it</text>
+<text x="1604" y="1245" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">for logs and exec. User traffic never passes here.</text>
+<path d="M40 1312H86" fill="none" stroke="#2f5fd0" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="98" y="1319" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">user traffic</text>
+<path d="M230 1312H276" fill="none" stroke="#4b8b2b" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="288" y="1319" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">inside, private IPs</text>
+<path d="M495 1312H541" fill="none" stroke="#e8710a" stroke-width="4" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<text x="553" y="1319" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">outbound through NAT</text>
+<path d="M785 1312H831" fill="none" stroke="#c81e1e" stroke-width="4" stroke-dasharray="8 5" stroke-linejoin="round"/>
+<text x="843" y="1319" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">network security group</text>
+<path d="M1085 1312H1131" fill="none" stroke="#db2777" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="1143" y="1319" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">node ↔ API server</text>
+<path d="M1360 1312H1406" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="1418" y="1319" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">routes used by a subnet</text>
+<text x="40" y="1362" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">Coming from EKS: pods live in an overlay, so a /24 is enough for the nodes. The database sees the IP of the node, so its rule allows the app subnet.</text>
+<text x="40" y="1398" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">The API server here has a public address that only allows listed IPs, including the one of the NAT gateway. A private cluster keeps it inside the VNet instead.</text>
+</svg>

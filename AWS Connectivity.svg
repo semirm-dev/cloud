@@ -185,7 +185,7 @@
 <rect x="1530" y="910" width="630" height="400" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
 <circle cx="1562" cy="940" r="15" fill="#1e293b"/>
 <text x="1562" y="947" font-size="21.0" font-weight="700" text-anchor="middle" fill="#fff" >4</text>
-<text x="1588" y="949" font-size="27.0" font-weight="700" text-anchor="start" fill="#1e293b" >Virtual private gateway</text>
+<text x="1588" y="949" font-size="27.0" font-weight="700" text-anchor="start" fill="#1e293b" >VPN and Direct Connect</text>
 <text x="2142" y="946" font-size="21.0" font-weight="400" text-anchor="end" fill="#64748b" >a data center to this VPC</text>
 <path d="M1400 430H1500V290H1618" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="" stroke-linejoin="round" />
 <path d="M1682 290H1770M1770 165V400M1770 165H1850M1770 235H1850M1770 305H1850" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="" stroke-linejoin="round" />
@@ -231,8 +231,8 @@
 <text x="1660" y="1106" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b" >Direct Connect</text>
 <text x="1660" y="1129" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b" >private fiber line</text>
 <rect x="1628" y="1178" width="64" height="64" rx="13" fill="#7c3aed"/><g transform="translate(1660 1210) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-3" width="24" height="17" rx="3"/><path d="M-7-3v-5a7 7 0 0 1 14 0v5"/></g>
-<text x="1660" y="1266" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b" >IPsec VPN</text>
-<text x="1660" y="1289" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b" >2 tunnels over the internet</text>
+<text x="1660" y="1266" font-size="22.5" font-weight="700" text-anchor="middle" fill="#1e293b" >Site-to-Site VPN</text>
+<text x="1660" y="1289" font-size="20" font-weight="400" text-anchor="middle" fill="#64748b" >2 IPsec tunnels, internet</text>
 <rect x="1858" y="1018" width="64" height="64" rx="13" fill="#475569"/><g transform="translate(1890 1050) scale(1.150)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-17 0h11M-11-5l5 5-5 5M17 0h-11M11-5l-5 5 5 5M0-6v-11M-5-12l5-5 5 5M0 6v11M-5 12l5 5 5-5"/></g>
 <rect x="1845.32" y="1086" width="89.36000000000013" height="33" rx="7" fill="#fff" stroke="#cbd5e1" stroke-width="1" stroke-dasharray=""/>
 <text x="1890" y="1109" font-size="21.0" font-weight="700" text-anchor="middle" fill="#1e293b" >Router</text>

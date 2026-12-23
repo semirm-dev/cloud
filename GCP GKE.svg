@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1430" viewBox="0 0 2200 1430" font-family="'Segoe UI',Inter,'Noto Sans','DejaVu Sans',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<rect width="2200" height="1430" fill="#fff"/>
+<text x="40" y="58" font-size="45" font-weight="700" text-anchor="start" fill="#1e293b">GCP GKE: where the nodes, pods and control plane sit</text>
+<rect x="40" y="190" width="1520" height="1072" rx="22" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 6"/>
+<text x="64" y="226" font-size="25" font-weight="700" text-anchor="start" fill="#64748b">Google Cloud</text>
+<path d="M980 137V213" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="954.0" y="84.0" width="52" height="52" rx="13" fill="#475569"/><g transform="translate(980 110) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="7"/><path d="M-13 14c0-16 26-16 26 0z"/></g>
+<text x="1020" y="117" font-size="21" font-weight="700" text-anchor="start" fill="#1e293b">Users</text>
+<rect x="770" y="204" width="420" height="88" rx="14" fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="782" y="216" width="396" height="64" rx="13" fill="#7c3aed" stroke="#7c3aed" stroke-width="0" stroke-dasharray=""/>
+<rect x="792.0" y="222.0" width="52" height="52" rx="13" fill="#7c3aed"/><g transform="translate(818 248) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
+<text x="856" y="243" font-size="21" font-weight="700" text-anchor="start" fill="#fff">Global load balancer</text>
+<text x="856" y="267" font-size="18" font-weight="400" text-anchor="start" fill="#fff">at Google&#x27;s edge, not in the VPC</text>
+<rect x="1206" y="232" width="220" height="31" rx="7" fill="#fff" stroke="#0f766e" stroke-width="2" stroke-dasharray=""/>
+<text x="1325.0" y="255" font-size="18" font-weight="700" text-anchor="middle" fill="#0f766e">Cloud Armor (WAF)</text>
+<rect x="1189.0" y="230.5" width="34" height="34" rx="8.5" fill="#0f766e"/><g transform="translate(1206 247.5) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><circle cy="0" r="7.500"/><path d="M-7 0h14M0-7c-4 4-4 10 0 14M0-7c4 4 4 10 0 14"/></g>
+<rect x="400" y="390" width="1140" height="690" rx="22" fill="#fff6e0" stroke="#e8a33d" stroke-width="3" stroke-dasharray=""/>
+<text x="424" y="428" font-size="29" font-weight="700" text-anchor="start" fill="#1e293b">Your VPC</text>
+<text x="562" y="428" font-size="20" font-weight="400" text-anchor="start" fill="#64748b">global, all regions</text>
+<rect x="420" y="445" width="1100" height="620" rx="14" fill="#fffdf6" stroke="#94a3b8" stroke-width="2" stroke-dasharray=""/>
+<text x="440" y="478" font-size="22" font-weight="700" text-anchor="start" fill="#64748b">Region 1</text>
+<rect x="440" y="540" width="510" height="512" rx="14" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="695" y="1040" font-size="21" font-weight="600" text-anchor="middle" fill="#64748b">Zone A</text>
+<rect x="990" y="540" width="510" height="512" rx="14" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="1200" y="1040" font-size="21" font-weight="600" text-anchor="middle" fill="#64748b">Zone B</text>
+<rect x="456" y="556" width="1028" height="456" rx="12" fill="#e4ecfd" stroke="#7c9ce8" stroke-width="1.5" stroke-dasharray=""/>
+<text x="474" y="586" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Subnet gke</text>
+<text x="474" y="610" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">nodes 10.10.0.0/20, both zones</text>
+<text x="474" y="634" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">pods 10.60.0.0/16, second range</text>
+<path d="M980 282V324" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M980 372V676H640V700H594V734" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M640 700H686V734" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M980 676H1280V700H1234V734" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1280 700H1326V734" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="850" y="326" width="260" height="44" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="858.0" y="332.0" width="32" height="32" rx="8" fill="#7c3aed"/><g transform="translate(874 348) scale(0.576)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="16"/><circle r="9"/><circle r="2"/></g>
+<text x="898" y="355" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Backend service: app</text>
+<text x="1122" y="355" font-size="17" font-weight="600" text-anchor="start" fill="#64748b">pod IPs, not nodes</text>
+<path d="M640 881V1108H952" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1280 881V1108H1008" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1372 800H1440V530" fill="none" stroke="#e8710a" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1440 472V152" fill="none" stroke="#e8710a" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1440" y="140" font-size="20" font-weight="600" text-anchor="middle" fill="#e8710a">internet, outbound only</text>
+<rect x="1414.0" y="475.0" width="52" height="52" rx="13" fill="#7c3aed"/><g transform="translate(1440 501) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-16-10h10v20h-10M-6 0h21M8-7l8 7-8 7"/></g>
+<text x="1402" y="497" font-size="19" font-weight="700" text-anchor="end" fill="#1e293b">Cloud NAT</text>
+<text x="1402" y="520" font-size="18" font-weight="400" text-anchor="end" fill="#64748b">on the region, not in a subnet</text>
+<path d="M734 845H951" fill="none" stroke="#db2777" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M1186 845H1009" fill="none" stroke="#db2777" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M980 874V985H363" fill="none" stroke="#db2777" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-start="url(#a)" marker-end="url(#a)"/>
+<rect x="537" y="712" width="206" height="180" rx="14" fill="none" stroke="#c81e1e" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="549" y="724" width="182" height="156" rx="12" fill="none" stroke="#e8710a" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="572.0" y="736.0" width="44" height="44" rx="11.0" fill="#2f5fd0"/><g transform="translate(594 758) scale(0.792)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="594" y="800" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<text x="594" y="819" font-size="14" font-weight="400" text-anchor="middle" fill="#64748b">10.60.0.12</text>
+<rect x="664.0" y="736.0" width="44" height="44" rx="11.0" fill="#2f5fd0"/><g transform="translate(686 758) scale(0.792)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="686" y="800" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<text x="686" y="819" font-size="14" font-weight="400" text-anchor="middle" fill="#64748b">10.60.0.13</text>
+<rect x="564.0" y="836.0" width="34" height="34" rx="8.5" fill="#e8710a"/><g transform="translate(581 853) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
+<text x="607" y="859" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Node (VM)</text>
+<rect x="520.0" y="695.0" width="34" height="34" rx="8.5" fill="#c81e1e"/><g transform="translate(537 712) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
+<rect x="580" y="877" width="130" height="31" rx="7" fill="#fff" stroke="#0f766e" stroke-width="2" stroke-dasharray=""/>
+<text x="653" y="900" font-size="18" font-weight="700" text-anchor="middle" fill="#0f766e">node tag</text>
+<rect x="563.0" y="875.5" width="34" height="34" rx="8.5" fill="#0f766e"/><g transform="translate(580 892.5) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-9h17l12 9-12 9h-17zM-9 0h1"/></g>
+<rect x="1177" y="712" width="206" height="180" rx="14" fill="none" stroke="#c81e1e" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="1189" y="724" width="182" height="156" rx="12" fill="none" stroke="#e8710a" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="1212.0" y="736.0" width="44" height="44" rx="11.0" fill="#2f5fd0"/><g transform="translate(1234 758) scale(0.792)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="1234" y="800" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<text x="1234" y="819" font-size="14" font-weight="400" text-anchor="middle" fill="#64748b">10.60.1.12</text>
+<rect x="1304.0" y="736.0" width="44" height="44" rx="11.0" fill="#2f5fd0"/><g transform="translate(1326 758) scale(0.792)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="1326" y="800" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<text x="1326" y="819" font-size="14" font-weight="400" text-anchor="middle" fill="#64748b">10.60.1.13</text>
+<rect x="1204.0" y="836.0" width="34" height="34" rx="8.5" fill="#e8710a"/><g transform="translate(1221 853) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
+<text x="1247" y="859" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Node (VM)</text>
+<rect x="1160.0" y="695.0" width="34" height="34" rx="8.5" fill="#c81e1e"/><g transform="translate(1177 712) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
+<rect x="1220" y="877" width="130" height="31" rx="7" fill="#fff" stroke="#0f766e" stroke-width="2" stroke-dasharray=""/>
+<text x="1293" y="900" font-size="18" font-weight="700" text-anchor="middle" fill="#0f766e">node tag</text>
+<rect x="1203.0" y="875.5" width="34" height="34" rx="8.5" fill="#0f766e"/><g transform="translate(1220 892.5) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-9h17l12 9-12 9h-17zM-9 0h1"/></g>
+<rect x="954.0" y="819.0" width="52" height="52" rx="13.0" fill="#7c3aed"/><g transform="translate(980 845) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-11" width="30" height="20" rx="3"/><path d="M-8 9v6M0 9v6M8 9v6M-8-4h16"/></g>
+<text x="980" y="783" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">Control plane endpoint</text>
+<text x="980" y="806" font-size="18" font-weight="400" text-anchor="middle" fill="#64748b">private IP in your VPC</text>
+<rect x="810" y="596" width="340" height="54" rx="7" fill="#fff" stroke="#c81e1e" stroke-width="2" stroke-dasharray=""/>
+<text x="980.0" y="619" font-size="18" font-weight="700" text-anchor="middle" fill="#c81e1e">load balancer: 8080 from</text>
+<text x="980.0" y="642" font-size="18" font-weight="700" text-anchor="middle" fill="#c81e1e">130.211.0.0/22, 35.191.0.0/16</text>
+<rect x="400" y="1132" width="1140" height="118" rx="16" fill="#fff6e0" stroke="#e8a33d" stroke-width="2" stroke-dasharray=""/>
+<text x="424" y="1172" font-size="21" font-weight="700" text-anchor="start" fill="#1e293b">Cloud SQL, in Google&#x27;s own VPC</text>
+<text x="424" y="1199" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">10.100.0.0/20, joined to yours by peering</text>
+<text x="424" y="1224" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">your inbound rules do not apply here</text>
+<path d="M980 1134V1152" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="955.0" y="1083.0" width="50" height="50" rx="12.5" fill="#7c3aed"/><g transform="translate(980 1108) scale(0.900)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-7" r="10"/><circle cx="7" r="10"/></g>
+<path d="M1008 1178H1250" fill="none" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="954.0" y="1154.0" width="52" height="52" rx="13" fill="#2f5fd0"/><g transform="translate(980 1180) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="980" y="1233" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">Primary</text>
+<rect x="1254.0" y="1154.0" width="52" height="52" rx="13" fill="#2f5fd0"/><g transform="translate(1280 1180) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="1280" y="1233" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">Standby</text>
+<rect x="1070" y="1163" width="120" height="30" rx="7" fill="#fff" stroke="#cbd5e1" stroke-width="1" stroke-dasharray=""/>
+<text x="1130.0" y="1185" font-size="18" font-weight="600" text-anchor="middle" fill="#1e293b">replication</text>
+<rect x="60" y="420" width="300" height="164" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="74.0" y="432.0" width="28" height="28" rx="7" fill="#7c3aed"/><g transform="translate(88 446) scale(0.504)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 12V4c0-6 5-6 14-6s14-4 14-10M9-8l5-5 5 5M-14 4v-16M-19-8l5-5 5 5"/></g>
+<text x="108" y="452" font-size="20" font-weight="700" text-anchor="start" fill="#7c3aed">Routes</text>
+<text x="344" y="452" font-size="17" font-weight="400" text-anchor="end" fill="#64748b">whole VPC</text>
+<text x="76" y="486" font-size="18" font-weight="600" text-anchor="start" fill="#1e293b">nodes and pods</text>
+<text x="344" y="486" font-size="18" font-weight="400" text-anchor="end" fill="#1e293b">local</text>
+<text x="76" y="516" font-size="18" font-weight="600" text-anchor="start" fill="#1e293b">10.100.0.0/20</text>
+<text x="344" y="516" font-size="18" font-weight="400" text-anchor="end" fill="#1e293b">Cloud SQL</text>
+<text x="76" y="546" font-size="18" font-weight="600" text-anchor="start" fill="#1e293b">0.0.0.0/0</text>
+<text x="344" y="546" font-size="18" font-weight="400" text-anchor="end" fill="#1e293b">internet</text>
+<rect x="60" y="640" width="300" height="194" rx="12" fill="#fff" stroke="#c81e1e" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="74.0" y="652.0" width="28" height="28" rx="7.0" fill="#c81e1e"/><g transform="translate(88 666) scale(0.504)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
+<text x="108" y="672" font-size="20" font-weight="700" text-anchor="start" fill="#c81e1e">Firewall rules</text>
+<text x="344" y="672" font-size="17" font-weight="400" text-anchor="end" fill="#64748b">to the nodes</text>
+<text x="76" y="706" font-size="18" font-weight="600" text-anchor="start" fill="#1e293b">load balancer</text>
+<text x="344" y="706" font-size="18" font-weight="400" text-anchor="end" fill="#1e293b">→ 8080</text>
+<text x="76" y="736" font-size="18" font-weight="600" text-anchor="start" fill="#1e293b">control plane</text>
+<text x="344" y="736" font-size="18" font-weight="400" text-anchor="end" fill="#1e293b">→ 443, 10250</text>
+<text x="76" y="766" font-size="18" font-weight="600" text-anchor="start" fill="#1e293b">webhooks</text>
+<text x="344" y="766" font-size="18" font-weight="400" text-anchor="end" fill="#1e293b">→ 9443</text>
+<text x="76" y="796" font-size="18" font-weight="600" text-anchor="start" fill="#1e293b">deny-all</text>
+<text x="344" y="796" font-size="18" font-weight="400" text-anchor="end" fill="#1e293b">→ the rest</text>
+<path d="M360 500H400" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/>
+<circle cx="400" cy="500" r="7" fill="#7c3aed"/>
+<path d="M360 750H400" fill="none" stroke="#c81e1e" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/>
+<circle cx="400" cy="750" r="7" fill="#c81e1e"/>
+<text x="60" y="866" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">GKE creates the first two.</text>
+<text x="60" y="890" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">You add the webhook port, or</text>
+<text x="60" y="914" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">operators like CNPG time out.</text>
+<rect x="60" y="950" width="300" height="292" rx="16" fill="#f1f5f9" stroke="#475569" stroke-width="3" stroke-dasharray=""/>
+<rect x="76.0" y="966.0" width="44" height="44" rx="11.0" fill="#475569"/><g transform="translate(98 988) scale(0.792)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="11"/><circle r="3"/><path d="M0-3v-14M0 3v14M-3 0h-14M3 0h14M-2-2l-10-10M2 2l10 10M2-2l10-10M-2 2l-10 10"/></g>
+<text x="130" y="995" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">GKE control plane</text>
+<text x="80" y="1042" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">In Google's own VPC</text>
+<text x="80" y="1070" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">API server, etcd, scheduler.</text>
+<text x="80" y="1098" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Google runs and patches it.</text>
+<text x="80" y="1142" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">kubectl</text>
+<text x="80" y="1170" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">uses its DNS endpoint. IAM</text>
+<text x="80" y="1194" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">checks every call, no VPN</text>
+<text x="80" y="1218" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">or public IP needed.</text>
+<rect x="1580" y="80" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="100.0" width="48" height="48" rx="12.0" fill="#2f5fd0"/><g transform="translate(1626 124) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="1664" y="132" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Pod and service ranges</text>
+<text x="1604" y="176" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Belongs to</text>
+<text x="1706" y="176" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">the subnet, as secondary ranges</text>
+<text x="1604" y="203" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Linked to</text>
+<text x="1706" y="203" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">the cluster, so plan them first</text>
+<text x="1604" y="231" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">Every node gets a block of pod IPs. Service IPs</text>
+<text x="1604" y="255" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">(10.61.0.0/20) exist only inside the cluster.</text>
+<rect x="1580" y="278" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="298.0" width="48" height="48" rx="12.0" fill="#c81e1e"/><g transform="translate(1626 322) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
+<text x="1664" y="330" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Firewall rule</text>
+<text x="1604" y="374" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Belongs to</text>
+<text x="1706" y="374" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">the VPC</text>
+<text x="1604" y="401" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Linked to</text>
+<text x="1706" y="401" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">nodes, by tag or service account</text>
+<text x="1604" y="429" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">All pods on a node share its rules. To limit</text>
+<text x="1604" y="453" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">single pods, use a NetworkPolicy.</text>
+<rect x="1580" y="476" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="496.0" width="48" height="48" rx="12.0" fill="#7c3aed"/><g transform="translate(1626 520) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
+<text x="1664" y="528" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Load balancer and Cloud Armor</text>
+<text x="1604" y="572" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Belongs to</text>
+<text x="1706" y="572" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Google's edge, one global IP</text>
+<text x="1604" y="599" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Linked to</text>
+<text x="1706" y="599" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">backend service</text>
+<text x="1604" y="627" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">Built from your Gateway by GKE itself, there</text>
+<text x="1604" y="651" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">is no controller to install, unlike on EKS.</text>
+<rect x="1580" y="674" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="694.0" width="48" height="48" rx="12.0" fill="#7c3aed"/><g transform="translate(1626 718) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="16"/><circle r="9"/><circle r="2"/></g>
+<text x="1664" y="726" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Backend service and NEG</text>
+<text x="1604" y="770" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Belongs to</text>
+<text x="1706" y="770" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">the project, not a subnet</text>
+<text x="1604" y="797" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Linked to</text>
+<text x="1706" y="797" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">load balancer, pods</text>
+<text x="1604" y="825" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">A NEG is the list of pod IPs. GKE keeps it up to</text>
+<text x="1604" y="849" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">date, and unhealthy pods get no traffic.</text>
+<rect x="1580" y="872" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="892.0" width="48" height="48" rx="12.0" fill="#7c3aed"/><g transform="translate(1626 916) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-16-10h10v20h-10M-6 0h21M8-7l8 7-8 7"/></g>
+<text x="1664" y="924" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Cloud NAT</text>
+<text x="1604" y="968" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Belongs to</text>
+<text x="1706" y="968" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">a Cloud Router in one region</text>
+<text x="1604" y="995" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Linked to</text>
+<text x="1706" y="995" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">subnets, with their pod ranges</text>
+<text x="1604" y="1023" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">Lets nodes and pods without a public IP reach</text>
+<text x="1604" y="1047" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">the internet. Google APIs skip it.</text>
+<rect x="1580" y="1070" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="1090.0" width="48" height="48" rx="12.0" fill="#475569"/><g transform="translate(1626 1114) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="11"/><circle r="3"/><path d="M0-3v-14M0 3v14M-3 0h-14M3 0h14M-2-2l-10-10M2 2l10 10M2-2l10-10M-2 2l-10 10"/></g>
+<text x="1664" y="1122" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">GKE control plane</text>
+<text x="1604" y="1166" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Belongs to</text>
+<text x="1706" y="1166" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Google, in its own VPC</text>
+<text x="1604" y="1193" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Linked to</text>
+<text x="1706" y="1193" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">your VPC, through a private endpoint</text>
+<text x="1604" y="1221" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">Nodes and API server talk both ways.</text>
+<text x="1604" y="1245" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">App traffic from users never passes here.</text>
+<path d="M40 1312H86" fill="none" stroke="#2f5fd0" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="98" y="1319" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">user traffic</text>
+<path d="M230 1312H276" fill="none" stroke="#4b8b2b" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="288" y="1319" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">inside, private IPs</text>
+<path d="M495 1312H541" fill="none" stroke="#e8710a" stroke-width="4" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<text x="553" y="1319" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">outbound through NAT</text>
+<path d="M785 1312H831" fill="none" stroke="#c81e1e" stroke-width="4" stroke-dasharray="8 5" stroke-linejoin="round"/>
+<text x="843" y="1319" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">nodes a firewall rule targets</text>
+<path d="M1155 1312H1201" fill="none" stroke="#0f766e" stroke-width="4" stroke-dasharray="8 5" stroke-linejoin="round"/>
+<text x="1213" y="1319" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">Cloud Armor</text>
+<path d="M1360 1312H1406" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="1418" y="1319" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">routes</text>
+<path d="M1500 1312H1546" fill="none" stroke="#db2777" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="1558" y="1319" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">node ↔ API server</text>
+<text x="40" y="1362" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">Coming from EKS: pods get IPs from a second range on the subnet, not from the node range. A NEG does the job of a target group in ip mode.</text>
+<text x="40" y="1398" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">Not shown: pods reach Google APIs with Workload Identity, a role given straight to the Kubernetes service account, so there are no keys.</text>
+</svg>
