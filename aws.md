@@ -56,14 +56,14 @@ Created on VPC:
 
 ## Security Group vs NACL
 
-| | Security Group | NACL |
-|---|---|---|
-| protects | network interface | whole subnet |
-| rules | allow only | allow and deny |
-| response | automatic | needs its own rule (ports 1024-65535) |
-| order | all rules count | lowest number wins |
-| source | IP range or another SG | IP range only |
-| same subnet traffic | checked | not checked |
+|                     | Security Group         | NACL                                  |
+| ------------------- | ---------------------- | ------------------------------------- |
+| protects            | network interface      | whole subnet                          |
+| rules               | allow only             | allow and deny                        |
+| response            | automatic              | needs its own rule (ports 1024-65535) |
+| order               | all rules count        | lowest number wins                    |
+| source              | IP range or another SG | IP range only                         |
+| same subnet traffic | checked                | not checked                           |
 
 - use security groups as the main firewall, reference SG from SG: alb -> app -> db
 - keep the default NACL, add rules only to block something (e.g. an IP range)
@@ -101,14 +101,18 @@ Types:
 
 ## Site-to-Site VPN
 
-- encrypted connection between corp data center and VPC, over the internet
+- connects corp data center to VPC over the internet, encrypted
+- quick to set up, cheap, speed depends on the internet
 - VGW -> AWS side, attached to the VPC (or use a Transit Gateway)
 - CGW -> customer side, the router in the data center
 
 ## Direct Connect
 
-- connection between corp data center and VPC
+- connects corp data center to VPC over a private line, not the internet
+- steady speed, but expensive and takes weeks to set up
+- not encrypted by default, run a VPN over it if you need that
 - connection goes to VGW on VPC, or to a Transit Gateway (through a Direct Connect gateway)
+- often the main link, with Site-to-Site VPN as backup
 
 ## Private Link
 
