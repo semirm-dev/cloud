@@ -12,8 +12,9 @@
 <rect x="792.0" y="222.0" width="52" height="52" rx="13" fill="#7c3aed"/><g transform="translate(818 248) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
 <text x="856" y="243" font-size="21" font-weight="700" text-anchor="start" fill="#fff">Global load balancer</text>
 <text x="856" y="267" font-size="18" font-weight="400" text-anchor="start" fill="#fff">at Google&#x27;s edge, not in the VPC</text>
-<rect x="1204" y="232" width="220" height="31" rx="7" fill="#fff" stroke="#0f766e" stroke-width="2" stroke-dasharray=""/>
-<text x="1314.0" y="255" font-size="18" font-weight="700" text-anchor="middle" fill="#0f766e">Cloud Armor (WAF)</text>
+<rect x="1206" y="232" width="220" height="31" rx="7" fill="#fff" stroke="#0f766e" stroke-width="2" stroke-dasharray=""/>
+<text x="1325.0" y="255" font-size="18" font-weight="700" text-anchor="middle" fill="#0f766e">Cloud Armor (WAF)</text>
+<rect x="1189.0" y="230.5" width="34" height="34" rx="8.5" fill="#0f766e"/><g transform="translate(1206 247.5) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><circle cy="0" r="7.500"/><path d="M-7 0h14M0-7c-4 4-4 10 0 14M0-7c4 4 4 10 0 14"/></g>
 <rect x="400" y="390" width="1140" height="690" rx="22" fill="#fff6e0" stroke="#e8a33d" stroke-width="3" stroke-dasharray=""/>
 <text x="424" y="428" font-size="29" font-weight="700" text-anchor="start" fill="#1e293b">Your VPC</text>
 <text x="562" y="428" font-size="20" font-weight="400" text-anchor="start" fill="#64748b">global, all regions</text>
@@ -25,13 +26,12 @@
 <text x="1245" y="1040" font-size="21" font-weight="600" text-anchor="middle" fill="#64748b">Zone B</text>
 <rect x="456" y="556" width="1028" height="456" rx="12" fill="#e4ecfd" stroke="#7c9ce8" stroke-width="1.5" stroke-dasharray=""/>
 <text x="474" y="586" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Subnet app</text>
-<text x="474" y="610" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">10.10.0.0/20</text>
-<text x="474" y="634" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">one subnet, both zones</text>
+<text x="474" y="610" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">10.10.0.0/20, one subnet in both zones</text>
 <path d="M980 294V324" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M980 372V690H672" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M980 690H1248" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <rect x="850" y="326" width="260" height="44" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
-<rect x="858.0" y="332.0" width="32" height="32" rx="13" fill="#7c3aed"/><g transform="translate(874 348) scale(0.576)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="16"/><circle r="9"/><circle r="2"/></g>
+<rect x="858.0" y="332.0" width="32" height="32" rx="8" fill="#7c3aed"/><g transform="translate(874 348) scale(0.576)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="16"/><circle r="9"/><circle r="2"/></g>
 <text x="898" y="355" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Backend service: app</text>
 <path d="M640 772V852" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M1260 772V880H670" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
@@ -46,18 +46,24 @@
 <rect x="578" y="649" width="124" height="122" rx="14" fill="none" stroke="#c81e1e" stroke-width="3" stroke-dasharray="8 5"/>
 <rect x="614.0" y="664.0" width="52" height="52" rx="13" fill="#e8710a"/><g transform="translate(640 690) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
 <text x="640" y="743" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">VM</text>
-<rect x="585" y="756" width="110" height="30" rx="7" fill="#fff" stroke="#cbd5e1" stroke-width="1" stroke-dasharray=""/>
-<text x="640.0" y="778" font-size="18" font-weight="600" text-anchor="middle" fill="#1e293b">tag: app</text>
+<rect x="588" y="756" width="118" height="31" rx="7" fill="#fff" stroke="#0f766e" stroke-width="2" stroke-dasharray=""/>
+<text x="656.0" y="779" font-size="18" font-weight="700" text-anchor="middle" fill="#0f766e">tag: app</text>
+<rect x="571.0" y="754.5" width="34" height="34" rx="8.5" fill="#0f766e"/><g transform="translate(588 771.5) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-9h17l12 9-12 9h-17zM-9 0h1"/></g>
+<rect x="561.0" y="632.0" width="34" height="34" rx="8.5" fill="#c81e1e"/><g transform="translate(578 649) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
 <rect x="1218" y="649" width="124" height="122" rx="14" fill="none" stroke="#c81e1e" stroke-width="3" stroke-dasharray="8 5"/>
 <rect x="1254.0" y="664.0" width="52" height="52" rx="13" fill="#e8710a"/><g transform="translate(1280 690) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
 <text x="1280" y="743" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">VM</text>
-<rect x="1225" y="756" width="110" height="30" rx="7" fill="#fff" stroke="#cbd5e1" stroke-width="1" stroke-dasharray=""/>
-<text x="1280.0" y="778" font-size="18" font-weight="600" text-anchor="middle" fill="#1e293b">tag: app</text>
+<rect x="1228" y="756" width="118" height="31" rx="7" fill="#fff" stroke="#0f766e" stroke-width="2" stroke-dasharray=""/>
+<text x="1296.0" y="779" font-size="18" font-weight="700" text-anchor="middle" fill="#0f766e">tag: app</text>
+<rect x="1211.0" y="754.5" width="34" height="34" rx="8.5" fill="#0f766e"/><g transform="translate(1228 771.5) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-9h17l12 9-12 9h-17zM-9 0h1"/></g>
+<rect x="1201.0" y="632.0" width="34" height="34" rx="8.5" fill="#c81e1e"/><g transform="translate(1218 649) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
 <rect x="578" y="839" width="124" height="122" rx="14" fill="none" stroke="#c81e1e" stroke-width="3" stroke-dasharray="8 5"/>
 <rect x="614.0" y="854.0" width="52" height="52" rx="13" fill="#e8710a"/><g transform="translate(640 880) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
 <text x="640" y="933" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">Cache VM</text>
-<rect x="575" y="946" width="130" height="30" rx="7" fill="#fff" stroke="#cbd5e1" stroke-width="1" stroke-dasharray=""/>
-<text x="640.0" y="968" font-size="18" font-weight="600" text-anchor="middle" fill="#1e293b">tag: cache</text>
+<rect x="580" y="946" width="134" height="31" rx="7" fill="#fff" stroke="#0f766e" stroke-width="2" stroke-dasharray=""/>
+<text x="656.0" y="969" font-size="18" font-weight="700" text-anchor="middle" fill="#0f766e">tag: cache</text>
+<rect x="563.0" y="944.5" width="34" height="34" rx="8.5" fill="#0f766e"/><g transform="translate(580 961.5) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-9h17l12 9-12 9h-17zM-9 0h1"/></g>
+<rect x="561.0" y="822.0" width="34" height="34" rx="8.5" fill="#c81e1e"/><g transform="translate(578 839) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
 <rect x="810" y="596" width="340" height="54" rx="7" fill="#fff" stroke="#c81e1e" stroke-width="2" stroke-dasharray=""/>
 <text x="980.0" y="619" font-size="18" font-weight="700" text-anchor="middle" fill="#c81e1e">allow-lb: 8080 from</text>
 <text x="980.0" y="642" font-size="18" font-weight="700" text-anchor="middle" fill="#c81e1e">130.211.0.0/22, 35.191.0.0/16</text>
@@ -70,7 +76,7 @@
 <text x="424" y="1199" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">10.100.0.0/20, joined to yours by peering</text>
 <text x="424" y="1224" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">your inbound rules do not apply here</text>
 <path d="M980 1134V1150" fill="none" stroke="#4b8b2b" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/>
-<rect x="955.0" y="1083.0" width="50" height="50" rx="13" fill="#7c3aed"/><g transform="translate(980 1108) scale(0.900)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-7" r="10"/><circle cx="7" r="10"/></g>
+<rect x="955.0" y="1083.0" width="50" height="50" rx="12.5" fill="#7c3aed"/><g transform="translate(980 1108) scale(0.900)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-7" r="10"/><circle cx="7" r="10"/></g>
 <path d="M1008 1178H1250" fill="none" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
 <rect x="954.0" y="1154.0" width="52" height="52" rx="13" fill="#2f5fd0"/><g transform="translate(980 1180) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
 <text x="980" y="1233" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">Primary</text>
@@ -79,7 +85,8 @@
 <rect x="1070" y="1163" width="120" height="30" rx="7" fill="#fff" stroke="#cbd5e1" stroke-width="1" stroke-dasharray=""/>
 <text x="1130.0" y="1185" font-size="18" font-weight="600" text-anchor="middle" fill="#1e293b">replication</text>
 <rect x="60" y="420" width="300" height="164" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
-<text x="76" y="452" font-size="20" font-weight="700" text-anchor="start" fill="#7c3aed">Routes</text>
+<rect x="74.0" y="432.0" width="28" height="28" rx="7" fill="#7c3aed"/><g transform="translate(88 446) scale(0.504)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 12V4c0-6 5-6 14-6s14-4 14-10M9-8l5-5 5 5M-14 4v-16M-19-8l5-5 5 5"/></g>
+<text x="108" y="452" font-size="20" font-weight="700" text-anchor="start" fill="#7c3aed">Routes</text>
 <text x="344" y="452" font-size="17" font-weight="400" text-anchor="end" fill="#64748b">whole VPC</text>
 <text x="76" y="486" font-size="18" font-weight="600" text-anchor="start" fill="#1e293b">your subnets</text>
 <text x="344" y="486" font-size="18" font-weight="400" text-anchor="end" fill="#1e293b">local</text>
@@ -88,7 +95,8 @@
 <text x="76" y="546" font-size="18" font-weight="600" text-anchor="start" fill="#1e293b">0.0.0.0/0</text>
 <text x="344" y="546" font-size="18" font-weight="400" text-anchor="end" fill="#1e293b">internet</text>
 <rect x="60" y="640" width="300" height="224" rx="12" fill="#fff" stroke="#c81e1e" stroke-width="2.5" stroke-dasharray=""/>
-<text x="76" y="672" font-size="20" font-weight="700" text-anchor="start" fill="#c81e1e">Firewall rules</text>
+<rect x="74.0" y="652.0" width="28" height="28" rx="7" fill="#c81e1e"/><g transform="translate(88 666) scale(0.504)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
+<text x="108" y="672" font-size="20" font-weight="700" text-anchor="start" fill="#c81e1e">Firewall rules</text>
 <text x="344" y="672" font-size="17" font-weight="400" text-anchor="end" fill="#64748b">whole VPC</text>
 <text x="76" y="706" font-size="18" font-weight="600" text-anchor="start" fill="#1e293b">allow-lb</text>
 <text x="344" y="706" font-size="18" font-weight="400" text-anchor="end" fill="#1e293b">→ tag app</text>
@@ -108,7 +116,7 @@
 <text x="60" y="924" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">A rule finds its VMs by tag,</text>
 <text x="60" y="948" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">in any subnet or zone.</text>
 <rect x="1580" y="80" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<rect x="1602.0" y="100.0" width="48" height="48" rx="13" fill="#7c3aed"/><g transform="translate(1626 124) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 12V4c0-6 5-6 14-6s14-4 14-10M9-8l5-5 5 5M-14 4v-16M-19-8l5-5 5 5"/></g>
+<rect x="1602.0" y="100.0" width="48" height="48" rx="12" fill="#7c3aed"/><g transform="translate(1626 124) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 12V4c0-6 5-6 14-6s14-4 14-10M9-8l5-5 5 5M-14 4v-16M-19-8l5-5 5 5"/></g>
 <text x="1664" y="132" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Routes</text>
 <text x="1604" y="176" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Belongs to</text>
 <text x="1706" y="176" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">the VPC</text>
@@ -117,7 +125,7 @@
 <text x="1604" y="231" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">No route table per subnet. The local and</text>
 <text x="1604" y="255" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">internet routes are there from the start.</text>
 <rect x="1580" y="278" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<rect x="1602.0" y="298.0" width="48" height="48" rx="13" fill="#c81e1e"/><g transform="translate(1626 322) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
+<rect x="1602.0" y="298.0" width="48" height="48" rx="12" fill="#c81e1e"/><g transform="translate(1626 322) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
 <text x="1664" y="330" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Firewall rule</text>
 <text x="1604" y="374" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Belongs to</text>
 <text x="1706" y="374" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">the VPC</text>
@@ -126,7 +134,7 @@
 <text x="1604" y="429" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">Can allow or deny; lowest priority number</text>
 <text x="1604" y="453" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">wins. Replies are allowed automatically.</text>
 <rect x="1580" y="476" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<rect x="1602.0" y="496.0" width="48" height="48" rx="13" fill="#c81e1e"/><g transform="translate(1626 520) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-9h17l12 9-12 9h-17zM-9 0h1"/></g>
+<rect x="1602.0" y="496.0" width="48" height="48" rx="12" fill="#0f766e"/><g transform="translate(1626 520) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-9h17l12 9-12 9h-17zM-9 0h1"/></g>
 <text x="1664" y="528" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Network tag</text>
 <text x="1604" y="572" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Belongs to</text>
 <text x="1706" y="572" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">the VM</text>
@@ -135,7 +143,7 @@
 <text x="1604" y="627" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">A label like &quot;app&quot;. Inbound rules can use a tag</text>
 <text x="1604" y="651" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">as source; outbound rules only IP ranges.</text>
 <rect x="1580" y="674" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<rect x="1602.0" y="694.0" width="48" height="48" rx="13" fill="#7c3aed"/><g transform="translate(1626 718) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
+<rect x="1602.0" y="694.0" width="48" height="48" rx="12" fill="#7c3aed"/><g transform="translate(1626 718) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
 <text x="1664" y="726" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Load balancer and Cloud Armor</text>
 <text x="1604" y="770" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Belongs to</text>
 <text x="1706" y="770" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Google&#x27;s edge, one global IP</text>
@@ -144,7 +152,7 @@
 <text x="1604" y="825" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">VPC firewall rules cannot protect it, because it</text>
 <text x="1604" y="849" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">is outside. Cloud Armor filters users instead.</text>
 <rect x="1580" y="872" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<rect x="1602.0" y="892.0" width="48" height="48" rx="13" fill="#7c3aed"/><g transform="translate(1626 916) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="16"/><circle r="9"/><circle r="2"/></g>
+<rect x="1602.0" y="892.0" width="48" height="48" rx="12" fill="#7c3aed"/><g transform="translate(1626 916) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="16"/><circle r="9"/><circle r="2"/></g>
 <text x="1664" y="924" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Backend service</text>
 <text x="1604" y="968" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Belongs to</text>
 <text x="1706" y="968" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">the project, not a subnet</text>
@@ -153,7 +161,7 @@
 <text x="1604" y="1023" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">Knows which VMs get traffic. Checks their</text>
 <text x="1604" y="1047" font-size="18.5" font-weight="400" text-anchor="start" fill="#1e293b">health and skips failing ones.</text>
 <rect x="1580" y="1070" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<rect x="1602.0" y="1090.0" width="48" height="48" rx="13" fill="#7c3aed"/><g transform="translate(1626 1114) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-16-10h10v20h-10M-6 0h21M8-7l8 7-8 7"/></g>
+<rect x="1602.0" y="1090.0" width="48" height="48" rx="12" fill="#7c3aed"/><g transform="translate(1626 1114) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-16-10h10v20h-10M-6 0h21M8-7l8 7-8 7"/></g>
 <text x="1664" y="1122" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Cloud NAT</text>
 <text x="1604" y="1166" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Belongs to</text>
 <text x="1706" y="1166" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">a Cloud Router in one region</text>

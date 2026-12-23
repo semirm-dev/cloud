@@ -5,7 +5,7 @@
 <text x="2160" y="56" font-size="21" font-weight="400" text-anchor="end" fill="#64748b">purple = Terraform resource</text>
 <rect x="40" y="80" width="2120" height="262" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
 <text x="64" y="116" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">One request, every check in order</text>
-<text x="2136" y="116" font-size="20" font-weight="400" text-anchor="end" fill="#64748b">firewall rules are checked at the VM, not at the subnet</text>
+<text x="2136" y="116" font-size="20" font-weight="400" text-anchor="end" fill="#64748b">the tag is only a label on the VM; the firewall rule does the checking</text>
 <rect x="400" y="134" width="720" height="194" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray=""/>
 <text x="444" y="160" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Google&#x27;s edge</text>
 <rect x="1290" y="134" width="840" height="194" rx="12" fill="#e4ecfd" stroke="#7c9ce8" stroke-width="1.5" stroke-dasharray=""/>
@@ -15,11 +15,11 @@
 <path d="M798 196H980" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M1038 196H1260" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M1318 196H1610" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
-<path d="M1668 196H1960" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1668 196H1870" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
 <rect x="94.0" y="170.0" width="52" height="52" rx="13" fill="#475569"/><g transform="translate(120 196) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="7"/><path d="M-13 14c0-16 26-16 26 0z"/></g>
 <text x="120" y="246" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">Users</text>
 <text x="120" y="268" font-size="18" font-weight="400" text-anchor="middle" fill="#64748b"></text>
-<rect x="494.0" y="170.0" width="52" height="52" rx="13" fill="#0f766e"/><g transform="translate(520 196) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/></g>
+<rect x="494.0" y="170.0" width="52" height="52" rx="13" fill="#0f766e"/><g transform="translate(520 196) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><circle cy="0" r="7.500"/><path d="M-7 0h14M0-7c-4 4-4 10 0 14M0-7c4 4 4 10 0 14"/></g>
 <text x="520" y="246" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">Cloud Armor</text>
 <text x="520" y="268" font-size="18" font-weight="400" text-anchor="middle" fill="#64748b">blocks bad requests</text>
 <rect x="744.0" y="170.0" width="52" height="52" rx="13" fill="#7c3aed"/><g transform="translate(770 196) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
@@ -35,13 +35,16 @@
 <rect x="1614.0" y="170.0" width="52" height="52" rx="13" fill="#c81e1e"/><g transform="translate(1640 196) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><path d="M-6 1l4 4 8-9"/></g>
 <text x="1640" y="246" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">Firewall rule</text>
 <text x="1640" y="268" font-size="18" font-weight="400" text-anchor="middle" fill="#64748b">8080 from Google, to tag app</text>
-<rect x="1964.0" y="170.0" width="52" height="52" rx="13" fill="#e8710a"/><g transform="translate(1990 196) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
-<text x="1990" y="246" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">VM</text>
-<text x="1990" y="268" font-size="18" font-weight="400" text-anchor="middle" fill="#64748b">listens on 8080</text>
-<path d="M1990 304H122" fill="none" stroke="#475569" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1874.0" y="170.0" width="52" height="52" rx="13" fill="#e8710a"/><g transform="translate(1900 196) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
+<text x="1900" y="246" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">VM</text>
+<text x="1900" y="268" font-size="18" font-weight="400" text-anchor="middle" fill="#64748b">listens on 8080</text>
+<path d="M1900 304H122" fill="none" stroke="#475569" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
 <text x="120" y="290" font-size="20" font-weight="700" text-anchor="middle" fill="#475569">reply</text>
 <rect x="1578" y="289" width="124" height="30" rx="7" fill="#fff" stroke="#c81e1e" stroke-width="1.5" stroke-dasharray=""/>
 <text x="1640" y="310" font-size="18" font-weight="700" text-anchor="middle" fill="#c81e1e">automatic</text>
+<rect x="1968" y="180" width="120" height="31" rx="7" fill="#fff" stroke="#0f766e" stroke-width="2" stroke-dasharray=""/>
+<text x="2037.0" y="203" font-size="18" font-weight="700" text-anchor="middle" fill="#0f766e">tag: app</text>
+<rect x="1951.0" y="178.5" width="34" height="34" rx="8.5" fill="#0f766e"/><g transform="translate(1968 195.5) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15-9h17l12 9-12 9h-17zM-9 0h1"/></g>
 <text x="64" y="379" font-size="23" font-weight="700" text-anchor="start" fill="#1e293b">What you want</text>
 <circle cx="336" cy="371" r="15" fill="#1e293b"/>
 <text x="336" y="378" font-size="20" font-weight="700" text-anchor="middle" fill="#fff">1</text>
