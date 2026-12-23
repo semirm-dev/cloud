@@ -64,7 +64,7 @@ aws s3api put-bucket-versioning --bucket $BUCKET --versioning-configuration Stat
 aws s3api put-public-access-block --bucket $BUCKET \
   --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
 
-# The key that encrypts the cluster's Secrets. Once per env, and never destroyed.
+# The key that encrypts the cluster's data, Secrets included. Once per env, and never destroyed while the cluster runs.
 terraform -chdir=kms init -backend-config="bucket=$BUCKET"
 terraform -chdir=kms apply -var account_id=<account> -var environment=dev
 
@@ -107,7 +107,7 @@ Not included: the cluster autoscaler's Helm chart (its IAM role is here), an ing
 
 `terraform destroy` fails on purpose because the database has `prevent_destroy`. Remove that line first. In prod, also set `deletion_protection` to false on the cluster and database and apply that before destroying.
 
-- The database leaves a final snapshot behind, which costs a little until you delete it.
+- Each teardown leaves a final database snapshot behind, which costs a little until you delete it.
 - The flow logs bucket must be empty before it can be deleted, and so must the assets bucket, old versions included.
 - Delete load balancers and volumes created from Kubernetes first. Terraform doesn't know about them, and they block the VPC.
 

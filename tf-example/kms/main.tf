@@ -1,7 +1,7 @@
-# The keys that encrypt the cluster's Kubernetes Secrets and the copied database backups.
-# Apply this once per environment, before the main folder, and never destroy it: without
-# them the Secrets and the backups are unreadable. Keeping them here lets the main folder
-# be destroyed and rebuilt.
+# The keys that encrypt the cluster's Kubernetes data (all of it, not only Secrets) and the
+# copied database backups. Apply this once per environment, before the main folder. Never
+# destroy a key that's in use: the cluster stops working and the backups are unreadable.
+# Keeping them here lets the main folder be destroyed and rebuilt.
 
 terraform {
   required_version = "~> 1.11"

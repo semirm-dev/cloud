@@ -31,6 +31,11 @@ resource "aws_db_parameter_group" "main" {
   }
 }
 
+# A new suffix each time the env is rebuilt: AWS rejects a final snapshot name that already exists
+resource "random_id" "final_snapshot" {
+  byte_length = 4
+}
+
 resource "aws_db_instance" "main" {
   identifier     = "${local.name_prefix}-postgres"
   engine         = "postgres"
@@ -62,7 +67,7 @@ resource "aws_db_instance" "main" {
 
   deletion_protection       = local.is_prod # API-level: also blocks deletes from the console and CLI
   skip_final_snapshot       = false
-  final_snapshot_identifier = "${local.name_prefix}-postgres-final"
+  final_snapshot_identifier = "${local.name_prefix}-postgres-final-${random_id.final_snapshot.hex}"
 
   lifecycle {
     prevent_destroy = true # Must be a literal, so it applies to dev too
