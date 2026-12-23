@@ -25,7 +25,7 @@
   - PersistentVolumeClaim{}, used in pod definitions to request PersistentVolume
   - storageClass{} for dynamic persistenv volume provisioning, specific to storage provider
   - configMap{}, each entry of ConfigMap will create a file to container, all files are updated automatically (but not in processes)
-  - secret{}, stored on tmpfs (memory), encrypted, stored only on nodes that run pods that need access to
+  - secret{}, stored on tmpfs (memory), stored only on nodes that run pods that need access to. Only base64-encoded by default, not encrypted, unless encryption at rest is turned on
 - service account
   - two types of accounts: user (admin, developer) and service (k8s api, prometheus, jenkins)
   - each namespace has default service account with limited access
@@ -82,7 +82,7 @@
     ```
 
 - Services → AWS (IRSA): your pods needed to call AWS. Create an IAM role and put it in the service account's annotation.
-- Engineers → cluster (aws-auth): people needed to use kubectl. Their AWS identity mapped in aws-auth configMap, and RBAC decides what they can do.
+- Engineers → cluster (access entries): people needed to use kubectl. Their AWS identity mapped with an EKS access entry, and access policies or RBAC decide what they can do. Older clusters use the aws-auth configMap for this.
 
 ## Production Cloud & GKE Reference Stack
 
@@ -190,21 +190,43 @@ preemptionPolicy: PreemptLowerPriority
 description: "Customer-facing critical services"
 ```
 
-## Pod settings that share the node (hostPID, hostNetwork, hostPath, privileged)
+## Pod settings that share the node
 
-### `hostPID: true` -> the pod sees all processes on the node, not just its own.
+Normally a pod is isolated from the node it runs on. Each of these settings removes a part of that isolation. A normal app needs none of them.
 
-- can see every command line on the node, including passwords passed as arguments
-- as root, may read env vars of other apps (`/proc/<pid>/environ`) or kill their processes
-- hostPID + privileged = full root shell on the node: `nsenter -t 1 -a`
-- needed only by monitoring/debugging tools, never by a normal app
-- not the same as `shareProcessNamespace: true`, which shares processes only between containers in the same pod (much safer)
+### `hostPID: true`
 
-### The others
+Shares the node's **processes**: the pod sees everything running on the node, not just itself.
 
-- `hostNetwork: true` -> uses the node's network: node's IP, ports and localhost. Can also reach IMDS (the node's IAM role), even with hop limit 1
-- hostPath volume  -> node's files
-- `privileged: true` -> almost no isolation left, effectively root on the node
+- **Risk:** sees passwords passed as command arguments. As root, may read other apps' env vars or kill them
+- **Needed by:** monitoring and debugging tools
+- **Safer option:** `shareProcessNamespace: true` shares processes only between containers in the same pod
+
+### `hostNetwork: true`
+
+Shares the node's **network**: the pod uses the node's IP, ports and localhost.
+
+- **Risk:** reaches IMDS (the node's IAM role) even with hop limit 1, and services listening only on the node's localhost
+- **Needed by:** kube-proxy, network plugins, node monitoring
+- **Safer option:** a Service or Ingress to expose an app
+
+### `hostPath` volume
+
+Shares the node's **files**: mounts a folder from the node into the pod.
+
+- **Risk:** can read or change the node's files, depending on the path. Mounting `/` exposes everything
+- **Needed by:** log collectors, storage and network plugins
+- **Safer option:** `emptyDir` for temporary files, a PersistentVolumeClaim for data to keep
+
+### `privileged: true`
+
+Removes **almost all isolation**: the container is effectively root on the node.
+
+- **Risk:** the worst of the four. Together with `hostPID` it gives a root shell on the node: `nsenter -t 1 -a`
+- **Needed by:** kube-proxy, some storage and network plugins
+- **Safer option:** add only the one capability needed, with `capabilities.add`
+
+### How to block and find them
 
 Block all four with a label on the app namespace (not on kube-system, system pods need them):
 
@@ -214,7 +236,7 @@ metadata:
     pod-security.kubernetes.io/enforce: baseline
 ```
 
-Find pods that use hostPID (same for hostNetwork):
+Find pods that use `hostPID` (for `hostNetwork`, change the name in the command):
 
 ```bash
 kubectl get pods -A -o json | jq -r '.items[] | select(.spec.hostPID) | "\(.metadata.namespace)/\(.metadata.name)"'
