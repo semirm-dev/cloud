@@ -35,6 +35,15 @@ A container is not a VM. It's a normal process, and the kernel limits what it ca
 Containers in one pod share the `net` namespace. That's why a sidecar can call your app on `localhost`, and why two
 containers in a pod can't both use port 8080.
 
+There are three ways to create or enter a namespace:
+
+- **`clone()`**: the system call runtimes like `runc` use to start a process in new namespaces.
+- **`unshare`**: starts a command in new namespaces from the shell.
+- **`nsenter`**: enters the namespaces of a running process. `docker exec` does the same thing (the `setns()` call).
+
+`ps` and `top` read `/proc`. A new PID namespace still shows the host's processes until you mount a fresh `/proc` in it.
+That's what `--mount-proc` does below.
+
 ```bash
 ls -l /proc/self/ns                          # namespaces of the current process
 lsns                                         # all namespaces on the machine
@@ -72,6 +81,27 @@ cat /sys/fs/cgroup/cpu.stat         # nr_throttled > 0 means the CPU limit is be
 
 docker run --rm -m 50m python:3-slim python -c "x = bytearray(200*1024*1024)"; echo $?   # 137
 ```
+
+You can make a cgroup by hand. It's a folder, and the limits are files in it (as root, on the Linux host):
+
+```bash
+mkdir /sys/fs/cgroup/my-app                               # the kernel fills it with control files
+echo 104857600 > /sys/fs/cgroup/my-app/memory.max         # 100 MB
+echo "50000 100000" > /sys/fs/cgroup/my-app/cpu.max       # half a CPU
+echo 20 > /sys/fs/cgroup/my-app/pids.max                  # at most 20 processes and threads
+echo <pid> > /sys/fs/cgroup/my-app/cgroup.procs           # move a process in; its new children stay in too
+```
+
+## What else makes a container
+
+Namespaces and cgroups are most of it. The rest:
+
+- **Capabilities**: root's power split into about 40 separate flags. Runtimes drop the dangerous ones (loading kernel
+  modules, rebooting), so root in a container can do less than root on the host.
+- **Seccomp**: a filter that blocks dangerous system calls before they run.
+- **veth pairs**: a virtual cable. One end is in the container's network namespace, the other is on the host, often
+  plugged into a bridge (`docker0`).
+- **overlayfs**: the image layers plus a writable layer. See [Filesystems and disk](#filesystems-and-disk).
 
 ## PID 1
 
@@ -267,6 +297,7 @@ kubectl describe node <node> | grep -A5 Conditions   # MemoryPressure, DiskPress
 
 ## When a process hangs
 
+`/proc` isn't on disk. The kernel generates its files when you read them.
 `/proc/<pid>/` shows a running process from the inside. `strace` shows its system calls: each file open, connect and
 read. `lsof` lists its open files and sockets.
 
