@@ -51,49 +51,50 @@ Do the steps in order. Finish one before starting the next.
 
 **Done when:** you pass.
 
-## Step 6: CI/CD, CKAD, and start applying (Jan 25–Feb 14)
+## Step 6: AWS, CI/CD, CKAD, and start applying (Jan 25–Feb 21)
 
 **Why:** owning a CI pipeline is the other big gap on your CV, so close it while you apply. CKAD overlaps with CKA, so do it while that's fresh.
 
 1. Add CKA and the lab to your CV, and start applying in the first week. Label the lab as a lab.
-2. Follow T1–T4. T2 needs a real GCP project and its state bucket, so set those up first if you don't have them. It doesn't need a GKE cluster.
-3. Stop T4 at the merged PR. The deploy to GKE comes in Step 7, because it needs the secrets.
-4. Practise speed with `kubectl`, then take CKAD in the last week.
-5. Add the pipeline to your CV.
+2. Set up a separate AWS account with a budget alert, then follow the AWS version of P1–P3. It ends with real EKS, up and destroyed the same day. T2 needs its state bucket and `shared/`.
+3. Follow T1–T4, with the AWS version of T2. It doesn't need an EKS cluster, but T4 needs the `env/dev` branch, so create it from `main` by hand.
+4. Stop T4 at the merged PR. The deploy to EKS comes in Step 7, because it needs the secrets.
+5. Practise speed with `kubectl`, then take CKAD in the last week.
+6. Add the pipeline to your CV.
 
-**Done when:** CI signs an image and opens a PR with it, you pass CKAD, and the first applications are out.
+**Done when:** Terraform has built and destroyed a real EKS cluster, CI signs an image and opens a PR with it, you pass CKAD, and the first applications are out.
 
-## Step 7: Secrets, track S (Feb 15–21)
+## Step 7: Secrets, track S (Feb 22–28)
 
 **Why:** this is where DevOps turns into DevSecOps: no secrets in Git, and the signed image from Step 6 runs on a real cluster.
 
-1. Follow S1–S3.
-2. Bring up GKE dev and check that it runs the image from Step 6.
+1. Follow S1–S3 on EKS.
+2. Bring up EKS dev and check that it runs the image from Step 6.
 
 **Done when:** a signed image reaches the cluster through a PR.
 
-## Step 8: CKS and cluster security, track U (Feb 22–Mar 21)
+## Step 8: CKS and cluster security, track U (Mar 1–28)
 
 **Why:** CKS is the cert that matters most for DevSecOps, and U shows you can use the same ideas on a real platform.
 
 1. Follow Weeks 5–9 of [3_cka_cks.md](3_cka_cks.md).
-2. Follow U1–U3 alongside it.
+2. Follow U1–U3 alongside it, on EKS where they need a cloud cluster.
 
 **Done when:** you pass.
 
-## Step 9: Day 2, track V (Mar 22–Apr 4)
+## Step 9: Day 2, track V (Mar 29–Apr 11)
 
 **Why:** monitoring, scaling and backups are daily DevOps work. It comes after CKS because you already know most of the monitoring part.
 
-1. Follow V1–V3.
+1. Follow V1–V3, on EKS where they need a cloud cluster.
 
 **Done when:** you restore a backup into an empty cluster.
 
-## Step 10: AWS Solutions Architect Associate (Apr 5–May 16)
+## Step 10: AWS Solutions Architect Associate (Apr 12–May 23)
 
 **Why:** it gives you the broad AWS base that the DevOps exam builds on, and passing it halves the price of the next one.
 
-1. Set an AWS budget alert, then book SAA-C03 ($150).
+1. Book SAA-C03 ($150).
 2. Follow the exam guide domain by domain. [aws.md](../aws.md) covers most of the networking.
 3. Build a VPC in 2 AZs with Terraform: ALB, private app, RDS. Break the route, the NACL and the security group one at a time, and find each fault.
 4. Reach S3 and Secrets Manager through endpoints, without NAT.
@@ -103,16 +104,15 @@ Do the steps in order. Finish one before starting the next.
 
 **Done when:** you pass.
 
-## Step 11: AWS DevOps Engineer Professional (May 17–Jul 11)
+## Step 11: AWS DevOps Engineer Professional (May 24–Jul 11)
 
-**Why:** it's the AWS cert that matches the DevOps/platform role. It expects real AWS operations experience, so if your job doesn't use AWS, move it or skip it.
+**Why:** it's the AWS cert that matches the DevOps/platform role. It expects real AWS operations experience, so aim your applications at AWS companies. If your job doesn't use AWS, move it or skip it.
 
 1. Check that DOP-C02 is still the current version, then book it ($150 with the SAA discount).
-2. Build EKS with Terraform. GitHub Actions logs in through OIDC and pushes to ECR, Argo CD deploys.
-3. Ship the same app to ECS with CodePipeline and a blue/green CodeDeploy. Push a bad release and let an alarm roll it back.
-4. Spend 10–15 hours on CloudFormation, no more: change sets, drift, a failed update, a StackSet in two regions.
-5. Make Config find a public S3 bucket, and let EventBridge and SSM Automation close it.
-6. Use the last 2 weeks for timed practice exams, with the same 80% rule.
+2. Ship the app you already run on EKS to ECS as well, with CodePipeline and a blue/green CodeDeploy. Push a bad release and let an alarm roll it back.
+3. Spend 10–15 hours on CloudFormation, no more: change sets, drift, a failed update, a StackSet in two regions.
+4. Make Config find a public S3 bucket, and let EventBridge and SSM Automation close it.
+5. Use the last 2 weeks for timed practice exams, with the same 80% rule.
 
 **Done when:** you pass.
 
@@ -122,6 +122,7 @@ Do the steps in order. Finish one before starting the next.
 - **Break something after every step.** Interviewers ask what went wrong and how you fixed it.
 - **Write three lines in the `platform` README each time:** what broke, how you found it, the fix.
 - **Follow the articles, not goplusplus.** The two no longer match.
-- **Destroy GKE and AWS labs the same day.** They cost money while they run.
+- **Destroy EKS and other AWS labs the same day.** They cost money while they run. The state bucket, KMS keys and ECR stay, for a small monthly cost.
+- **AWS is the only cloud from now on.** Use EKS where an article uses GKE.
 - **If you fall behind, move the dates and keep the order.** Skip V first, then DOP. Never skip the Terraform practice or the kubeadm VMs.
-- **Don't add anything new until CKS is done.** That means no `/sim`, Crossplane, EKS or AWS certs.
+- **Don't add anything new until CKS is done.** That means no `/sim`, Crossplane or AWS certs. EKS is fine, it replaces GKE.
