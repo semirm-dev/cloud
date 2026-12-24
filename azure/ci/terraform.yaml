@@ -1,0 +1,57 @@
+# Terraform for envs/dev, then envs/prod. Copy this and terraform-env.yaml into .github/workflows/ of
+# acme/infra, a repo with the contents of ../terraform at its root.
+#   PR:    plan dev and prod, each posted as a comment.
+#   Merge: plan and apply dev, then plan prod -> approval -> apply that exact plan.
+#
+# Needs before the first run:
+#   - org/ and ci/ applied by hand. The pipeline never touches them: it must not change its own access
+#   - repo variable AZURE_TENANT_ID (terraform output tenant_id), and AZURE_TF_CLIENT_IDS, as JSON:
+#       terraform -chdir=ci output -json terraform_client_ids | gh variable set AZURE_TF_CLIENT_IDS -R acme/infra
+#   - environments "dev" and "production", both deploying from main only; required reviewers on
+#     "production". The plan job stops if they are missing.
+#   - .github/state-recovery.crt, to encrypt a state that couldn't be uploaded. Create it once, commit
+#     only the .crt and keep the .key outside GitHub:
+#       openssl req -x509 -newkey rsa:4096 -days 3650 -subj "/CN=terraform-state-recovery" \
+#         -keyout state-recovery.key -out state-recovery.crt
+name: terraform
+
+# No paths filter on pull requests: a required check that never starts blocks the merge
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - envs/**
+      - modules/**
+      - .github/workflows/**
+
+permissions:
+  contents: read
+
+# A new commit cancels the PR's older plan. On main, runs queue: a run waiting for approval holds
+# back the next one, so approve or reject it.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  dev:
+    uses: ./.github/workflows/terraform-env.yaml
+    permissions: &permissions
+      contents: read
+      id-token: write
+      pull-requests: write
+      actions: read
+    with:
+      env: dev
+      environment: dev
+
+  # Skipped if dev failed
+  prod:
+    needs: dev
+    uses: ./.github/workflows/terraform-env.yaml
+    permissions: *permissions
+    with:
+      env: prod
+      environment: production

@@ -1,0 +1,6 @@
+# Trivy findings that are on purpose, so its check in CI can fail on the rest.
+
+# Storage and Key Vault can be reached from the internet, but nothing is public: every request needs a login.
+# The flow log account also accepts its account keys.
+AZU-0012
+AZU-0013
