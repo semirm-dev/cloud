@@ -175,7 +175,7 @@
 <text x="1664" y="132" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Application Load Balancer</text>
 <text x="1604" y="176" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Works on</text>
 <text x="1720" y="176" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">layer 7, HTTP and HTTPS</text>
-<text x="1604" y="203" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Set up by</text>
+<text x="1604" y="203" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Created from</text>
 <text x="1720" y="203" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Gateway, or Ingress</text>
 <text x="1604" y="230" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Drawn as the global one, at Google&#x27;s edge with one</text>
 <text x="1604" y="254" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">IP for all regions. A regional one exists too.</text>
@@ -185,7 +185,7 @@
 <text x="1664" y="334" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Network Load Balancer</text>
 <text x="1604" y="378" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Works on</text>
 <text x="1720" y="378" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">layer 4, TCP and UDP</text>
-<text x="1604" y="405" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Set up by</text>
+<text x="1604" y="405" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Created from</text>
 <text x="1720" y="405" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Service, type LoadBalancer</text>
 <text x="1604" y="432" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">The passthrough type: packets reach the node</text>
 <text x="1604" y="456" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">unchanged. Regional, external by default.</text>
@@ -195,7 +195,7 @@
 <text x="1664" y="536" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Traefik</text>
 <text x="1604" y="580" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Works on</text>
 <text x="1720" y="580" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">layer 7, runs as pods</text>
-<text x="1604" y="607" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Set up by</text>
+<text x="1604" y="607" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Routes from</text>
 <text x="1720" y="607" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Ingress, class traefik</text>
 <text x="1604" y="634" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Watches Ingress and updates its own routes.</text>
 <text x="1604" y="658" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Uses the Service to find pods, then calls them directly.</text>
