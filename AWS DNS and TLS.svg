@@ -1,0 +1,283 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1430" viewBox="0 0 2200 1430" font-family="'Segoe UI',Inter,'Noto Sans','DejaVu Sans',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<rect width="2200" height="1430" fill="#fff"/>
+<rect x="40" y="80" width="1510" height="234" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<text x="60" y="114" font-size="22" font-weight="700" text-anchor="start" fill="#1e293b">1. Once: point your domain at Route 53</text>
+<text x="1530" y="113" font-size="17" font-weight="400" text-anchor="end" fill="#64748b">without this, nobody asks Route 53 about your names</text>
+<rect x="60" y="136" width="268" height="126" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="70.0" y="148.0" width="38" height="38" rx="9.5" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(89 167) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="7"/><path d="M-13 14c0-16 26-16 26 0z"/></g>
+<text x="116" y="174" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Domain</text>
+<text x="74" y="213" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">example.com, bought at</text>
+<text x="74" y="240" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">any registrar</text>
+<text x="194.0" y="290" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">by you</text>
+<path d="M328 199H358" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="360" y="136" width="268" height="126" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="370.0" y="148.0" width="38" height="38" rx="9.5" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(389 167) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="15"/><path d="M-15 0h30M0-15c-8 8-8 22 0 30M0-15c8 8 8 22 0 30"/></g>
+<text x="416" y="174" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Hosted zone</text>
+<text x="374" y="213" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">example.com in Route 53,</text>
+<text x="374" y="240" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">holds all the records</text>
+<text x="494.0" y="290" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">by you, with Terraform</text>
+<path d="M628 199H658" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="660" y="136" width="268" height="126" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="670.0" y="148.0" width="38" height="38" rx="9.5" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(689 167) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-10-15h13l8 8v22h-21zM3-15v8h8M-5 1h10M-5 7h10"/></g>
+<text x="716" y="174" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">4 name servers</text>
+<text x="674" y="213" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">the zone gets them, like</text>
+<text x="674" y="240" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">ns-12.awsdns-01.com</text>
+<text x="794.0" y="290" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">by Route 53</text>
+<path d="M928 199H958" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="960" y="136" width="268" height="126" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="970.0" y="148.0" width="38" height="38" rx="9.5" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(989 167) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-7" cy="0" r="7"/><path d="M0 0h16M10 0v7M16 0v6"/></g>
+<text x="1016" y="174" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">NS at the registrar</text>
+<text x="974" y="213" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">paste the 4 names into</text>
+<text x="974" y="240" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">the domain settings</text>
+<text x="1094.0" y="290" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">by you, by hand</text>
+<path d="M1228 199H1258" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1260" y="136" width="268" height="126" rx="12" fill="#fff" stroke="#0f766e" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="1270.0" y="148.0" width="38" height="38" rx="9.5" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1289 167) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><circle cy="0" r="7.500"/><path d="M-7 0h14M0-7c-4 4-4 10 0 14M0-7c4 4 4 10 0 14"/></g>
+<text x="1316" y="174" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Route 53 answers</text>
+<text x="1274" y="213" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">for every name under</text>
+<text x="1274" y="240" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">example.com</text>
+<text x="1394.0" y="290" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b"></text>
+<rect x="40" y="324" width="1510" height="234" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<text x="60" y="358" font-size="22" font-weight="700" text-anchor="start" fill="#1e293b">2. Each app: the DNS record</text>
+<text x="1530" y="357" font-size="17" font-weight="400" text-anchor="end" fill="#64748b">ExternalDNS logs in to Route 53 with Pod Identity, no keys</text>
+<rect x="60" y="380" width="268" height="126" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="70.0" y="392.0" width="38" height="38" rx="9.5" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(89 411) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-10-15h13l8 8v22h-21zM3-15v8h8M-5 1h10M-5 7h10"/></g>
+<text x="116" y="418" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Ingress</text>
+<text x="74" y="457" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">you write the name:</text>
+<text x="74" y="484" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">host: shop.example.com</text>
+<text x="194.0" y="534" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">by you, in Git</text>
+<path d="M328 443H358" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="360" y="380" width="268" height="126" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="370.0" y="392.0" width="38" height="38" rx="9.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(389 411) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
+<text x="416" y="418" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Load balancer address</text>
+<text x="374" y="457" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">written into its status,</text>
+<text x="374" y="484" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">from the NLB or ALB</text>
+<text x="494.0" y="534" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">by Traefik, or the AWS controller</text>
+<path d="M628 443H658" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="660" y="380" width="268" height="126" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="670.0" y="392.0" width="38" height="38" rx="9.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(689 411) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-3a13 13 0 0 1 24-4M13 3a13 13 0 0 1-24 4M12-15v8h-8M-12 15v-8h8"/></g>
+<text x="716" y="418" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">ExternalDNS</text>
+<text x="674" y="457" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">reads both every minute:</text>
+<text x="674" y="484" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">the name and the address</text>
+<text x="794.0" y="534" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">by you, with Helm</text>
+<path d="M928 443H958" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="960" y="380" width="268" height="126" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="970.0" y="392.0" width="38" height="38" rx="9.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(989 411) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="15"/><path d="M-15 0h30M0-15c-8 8-8 22 0 30M0-15c8 8 8 22 0 30"/></g>
+<text x="1016" y="418" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">A record</text>
+<text x="974" y="457" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">shop.example.com →</text>
+<text x="974" y="484" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">alias to the load balancer</text>
+<text x="1094.0" y="534" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">by ExternalDNS</text>
+<path d="M1228 443H1258" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1260" y="380" width="268" height="126" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="1270.0" y="392.0" width="38" height="38" rx="9.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1289 411) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-10-15h13l8 8v22h-21zM3-15v8h8M-5 1h10M-5 7h10"/></g>
+<text x="1316" y="418" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">TXT record</text>
+<text x="1274" y="457" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">says this cluster owns it,</text>
+<text x="1274" y="484" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">so others leave it alone</text>
+<text x="1394.0" y="534" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">by ExternalDNS</text>
+<rect x="40" y="568" width="1510" height="234" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<text x="60" y="602" font-size="22" font-weight="700" text-anchor="start" fill="#1e293b">3. Certificate with ACM, for an ALB</text>
+<text x="1530" y="601" font-size="17" font-weight="400" text-anchor="end" fill="#64748b">renews itself while the CNAME stays in Route 53</text>
+<rect x="60" y="624" width="268" height="126" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="70.0" y="636.0" width="38" height="38" rx="9.5" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(89 655) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-3" width="24" height="18" rx="3"/><path d="M-7-3v-5a7 7 0 0 1 14 0v5M0 4v4"/></g>
+<text x="116" y="662" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Request in ACM</text>
+<text x="74" y="701" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">for shop.example.com,</text>
+<text x="74" y="728" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">status: pending</text>
+<text x="194.0" y="778" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">by you, with Terraform</text>
+<path d="M328 687H358" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="360" y="624" width="268" height="126" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="370.0" y="636.0" width="38" height="38" rx="9.5" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(389 655) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="15"/><path d="M-15 0h30M0-15c-8 8-8 22 0 30M0-15c8 8 8 22 0 30"/></g>
+<text x="416" y="662" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">CNAME in Route 53</text>
+<text x="374" y="701" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">the proof: a name and value</text>
+<text x="374" y="728" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">that ACM gives you</text>
+<text x="494.0" y="778" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">by you, with Terraform</text>
+<path d="M628 687H658" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="660" y="624" width="268" height="126" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="670.0" y="636.0" width="38" height="38" rx="9.5" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(689 655) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><circle cy="0" r="7.500"/><path d="M-7 0h14M0-7c-4 4-4 10 0 14M0-7c4 4 4 10 0 14"/></g>
+<text x="716" y="662" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">ACM checks it</text>
+<text x="674" y="701" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">finds the CNAME, so the</text>
+<text x="674" y="728" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">domain is yours</text>
+<text x="794.0" y="778" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">by ACM</text>
+<path d="M928 687H958" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="960" y="624" width="268" height="126" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="970.0" y="636.0" width="38" height="38" rx="9.5" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(989 655) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-3" width="24" height="18" rx="3"/><path d="M-7-3v-5a7 7 0 0 1 14 0v5M0 4v4"/></g>
+<text x="1016" y="662" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Certificate issued</text>
+<text x="974" y="701" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">valid 198 days, the key</text>
+<text x="974" y="728" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">stays inside AWS</text>
+<text x="1094.0" y="778" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">by ACM</text>
+<path d="M1228 687H1258" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1260" y="624" width="268" height="126" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="1270.0" y="636.0" width="38" height="38" rx="9.5" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1289 655) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
+<text x="1316" y="662" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">ALB uses it</text>
+<text x="1274" y="701" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">matched by the hostname</text>
+<text x="1274" y="728" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">in the Ingress</text>
+<text x="1394.0" y="778" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">by AWS controller</text>
+<rect x="40" y="812" width="1510" height="234" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<text x="60" y="846" font-size="22" font-weight="700" text-anchor="start" fill="#1e293b">4. Certificate with cert-manager, for Traefik</text>
+<text x="1530" y="845" font-size="17" font-weight="400" text-anchor="end" fill="#64748b">renews when a third of its life is left, same on every cloud</text>
+<rect x="60" y="868" width="268" height="126" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="70.0" y="880.0" width="38" height="38" rx="9.5" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(89 899) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-10-15h13l8 8v22h-21zM3-15v8h8M-5 1h10M-5 7h10"/></g>
+<text x="116" y="906" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Ingress</text>
+<text x="74" y="945" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">annotation cluster-issuer,</text>
+<text x="74" y="972" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">secretName: shop-tls</text>
+<text x="194.0" y="1022" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">by you, in Git</text>
+<path d="M328 931H358" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="360" y="868" width="268" height="126" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="370.0" y="880.0" width="38" height="38" rx="9.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(389 899) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-3a13 13 0 0 1 24-4M13 3a13 13 0 0 1-24 4M12-15v8h-8M-12 15v-8h8"/></g>
+<text x="416" y="906" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Certificate</text>
+<text x="374" y="945" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">sees the Ingress, asks</text>
+<text x="374" y="972" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">Let&#x27;s Encrypt</text>
+<text x="494.0" y="1022" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">by cert-manager</text>
+<path d="M628 931H658" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="660" y="868" width="268" height="126" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="670.0" y="880.0" width="38" height="38" rx="9.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(689 899) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="15"/><path d="M-15 0h30M0-15c-8 8-8 22 0 30M0-15c8 8 8 22 0 30"/></g>
+<text x="716" y="906" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Proof (DNS-01)</text>
+<text x="674" y="945" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">temporary TXT in Route 53:</text>
+<text x="674" y="972" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">_acme-challenge.shop</text>
+<text x="794.0" y="1022" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">by cert-manager</text>
+<path d="M928 931H958" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="960" y="868" width="268" height="126" rx="12" fill="#fff" stroke="#0f766e" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="970.0" y="880.0" width="38" height="38" rx="9.5" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(989 899) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-3" width="24" height="18" rx="3"/><path d="M-7-3v-5a7 7 0 0 1 14 0v5M0 4v4"/></g>
+<text x="1016" y="906" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Let&#x27;s Encrypt</text>
+<text x="974" y="945" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">finds the TXT record,</text>
+<text x="974" y="972" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">then signs</text>
+<text x="1094.0" y="1022" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">by Let&#x27;s Encrypt</text>
+<path d="M1228 931H1258" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1260" y="868" width="268" height="126" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="1270.0" y="880.0" width="38" height="38" rx="9.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1289 899) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-3" width="24" height="18" rx="3"/><path d="M-7-3v-5a7 7 0 0 1 14 0v5M0 4v4"/></g>
+<text x="1316" y="906" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Secret: shop-tls</text>
+<text x="1274" y="945" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">tls.crt and tls.key,</text>
+<text x="1274" y="972" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">Traefik reads it</text>
+<text x="1394.0" y="1022" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">by cert-manager</text>
+<rect x="40" y="1056" width="1510" height="234" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<text x="60" y="1090" font-size="22" font-weight="700" text-anchor="start" fill="#1e293b">5. A user opens https://shop.example.com</text>
+<text x="1530" y="1089" font-size="17" font-weight="400" text-anchor="end" fill="#64748b">DNS only gives the address, no traffic goes through it</text>
+<rect x="60" y="1112" width="268" height="126" rx="12" fill="#fff" stroke="#0f766e" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="70.0" y="1124.0" width="38" height="38" rx="9.5" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(89 1143) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="7"/><path d="M-13 14c0-16 26-16 26 0z"/></g>
+<text x="116" y="1150" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Browser</text>
+<text x="74" y="1189" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">asks DNS for</text>
+<text x="74" y="1216" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">shop.example.com</text>
+<text x="194.0" y="1266" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b"></text>
+<path d="M328 1175H358" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="360" y="1112" width="268" height="126" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="370.0" y="1124.0" width="38" height="38" rx="9.5" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(389 1143) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="15"/><path d="M-15 0h30M0-15c-8 8-8 22 0 30M0-15c8 8 8 22 0 30"/></g>
+<text x="416" y="1150" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Route 53 answers</text>
+<text x="374" y="1189" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">with the address of the</text>
+<text x="374" y="1216" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">load balancer</text>
+<text x="494.0" y="1266" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b"></text>
+<path d="M628 1175H658" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="660" y="1112" width="268" height="126" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="670.0" y="1124.0" width="38" height="38" rx="9.5" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(689 1143) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
+<text x="716" y="1150" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Load balancer</text>
+<text x="674" y="1189" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">browser connects to it</text>
+<text x="674" y="1216" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">on port 443</text>
+<text x="794.0" y="1266" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b"></text>
+<path d="M928 1175H958" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="960" y="1112" width="268" height="126" rx="12" fill="#fff" stroke="#0f766e" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="970.0" y="1124.0" width="38" height="38" rx="9.5" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(989 1143) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-3" width="24" height="18" rx="3"/><path d="M-7-3v-5a7 7 0 0 1 14 0v5M0 4v4"/></g>
+<text x="1016" y="1150" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">TLS handshake</text>
+<text x="974" y="1189" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">browser checks name, dates</text>
+<text x="974" y="1216" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">and who signed it</text>
+<text x="1094.0" y="1266" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">by ALB in 3, Traefik in 4</text>
+<path d="M1228 1175H1258" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1260" y="1112" width="268" height="126" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="1270.0" y="1124.0" width="38" height="38" rx="9.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1289 1143) scale(0.684)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="1316" y="1150" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">App: shop</text>
+<text x="1274" y="1189" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">gets plain HTTP, inside</text>
+<text x="1274" y="1216" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">your network</text>
+<text x="1394.0" y="1266" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b"></text>
+<rect x="1570" y="80" width="590" height="346.2" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<text x="1588" y="105" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">What you write for each app, for 2 and 4</text>
+<text x="1588" y="126.0" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">apiVersion: networking.k8s.io/v1</text>
+<text x="1588" y="142.9" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">kind: Ingress</text>
+<text x="1588" y="159.8" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">metadata:</text>
+<text x="1588" y="176.7" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">  name: shop</text>
+<text x="1588" y="193.6" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">  annotations:</text>
+<text x="1588" y="210.5" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">    cert-manager.io/cluster-issuer: letsencrypt</text>
+<text x="1588" y="227.4" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">spec:</text>
+<text x="1588" y="244.3" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">  ingressClassName: traefik</text>
+<text x="1588" y="261.2" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">  rules:</text>
+<text x="1588" y="278.1" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">    - host: shop.example.com   # ExternalDNS reads this</text>
+<text x="1588" y="295.0" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">      http:</text>
+<text x="1588" y="311.9" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">        paths:</text>
+<text x="1588" y="328.8" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">          - path: /</text>
+<text x="1588" y="345.7" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">            pathType: Prefix</text>
+<text x="1588" y="362.6" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">            backend: { service: { name: shop, port: { number: 80 } } }</text>
+<text x="1588" y="379.5" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">  tls:</text>
+<text x="1588" y="396.4" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">    - hosts: [shop.example.com]</text>
+<text x="1588" y="413.3" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">      secretName: shop-tls     # cert-manager creates it</text>
+<rect x="1570" y="456.2" width="590" height="227.89999999999998" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<text x="1588" y="481.2" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Issuer for 4, once per cluster</text>
+<text x="1588" y="502.2" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">apiVersion: cert-manager.io/v1</text>
+<text x="1588" y="519.1" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">kind: ClusterIssuer</text>
+<text x="1588" y="536.0" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">metadata:</text>
+<text x="1588" y="552.9" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">  name: letsencrypt</text>
+<text x="1588" y="569.8" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">spec:</text>
+<text x="1588" y="586.7" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">  acme:</text>
+<text x="1588" y="603.6" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">    server: https://acme-v02.api.letsencrypt.org/directory</text>
+<text x="1588" y="620.5" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">    privateKeySecretRef: { name: letsencrypt-account }</text>
+<text x="1588" y="637.4" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">    solvers:</text>
+<text x="1588" y="654.3" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">      - dns01:</text>
+<text x="1588" y="671.2" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">          route53: {}   # logs in with Pod Identity</text>
+<rect x="1570" y="714.0999999999999" width="590" height="295.5" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<text x="1588" y="739.0999999999999" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Certificate for 3: Terraform</text>
+<text x="1588" y="760.1" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">resource &quot;aws_acm_certificate&quot; &quot;shop&quot; {</text>
+<text x="1588" y="777.0" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">  domain_name       = &quot;shop.example.com&quot;</text>
+<text x="1588" y="793.9" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">  validation_method = &quot;DNS&quot;</text>
+<text x="1588" y="810.8" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">}</text>
+<text x="1588" y="827.7" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">resource &quot;aws_route53_record&quot; &quot;proof&quot; {</text>
+<text x="1588" y="844.6" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">  for_each = {</text>
+<text x="1588" y="861.5" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">    for o in aws_acm_certificate.shop.domain_validation_options :</text>
+<text x="1588" y="878.4" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">    o.domain_name =&gt; o</text>
+<text x="1588" y="895.3" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">  }</text>
+<text x="1588" y="912.2" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">  zone_id  = data.aws_route53_zone.main.zone_id</text>
+<text x="1588" y="929.1" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">  name     = each.value.resource_record_name</text>
+<text x="1588" y="946.0" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">  type     = each.value.resource_record_type</text>
+<text x="1588" y="962.9" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">  records  = [each.value.resource_record_value]</text>
+<text x="1588" y="979.8" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">  ttl      = 300</text>
+<text x="1588" y="996.7" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">}</text>
+<rect x="1570" y="1039.6" width="590" height="143.39999999999998" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<text x="1588" y="1064.6" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Not working? Check in this order</text>
+<text x="1588" y="1085.6" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">dig NS example.com +short         # 1: Route 53 names?</text>
+<text x="1588" y="1102.5" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">dig shop.example.com +short       # 2: an address?</text>
+<text x="1588" y="1119.4" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">kubectl logs -n external-dns deploy/external-dns</text>
+<text x="1588" y="1136.3" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">aws acm describe-certificate --certificate-arn &lt;arn&gt;   # 3</text>
+<text x="1588" y="1153.2" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">kubectl describe certificate,challenge   # 4: why not ready?</text>
+<text x="1588" y="1170.1" font-size="13.5" xml:space="preserve" fill="#1e293b" font-family="Consolas,'DejaVu Sans Mono',monospace">curl -vI https://shop.example.com        # 5: which certificate?</text>
+<text x="40" y="58" font-size="43" font-weight="700" text-anchor="start" fill="#1e293b">AWS DNS and TLS: how a name and a certificate get created</text>
+<rect x="40" y="1310" width="26" height="18" rx="5" fill="#fff" stroke="#475569" stroke-width="3" stroke-dasharray=""/>
+<text x="76" y="1325" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">you do this</text>
+<rect x="223.53125" y="1310" width="26" height="18" rx="5" fill="#fff" stroke="#2f5fd0" stroke-width="3" stroke-dasharray=""/>
+<text x="259.53125" y="1325" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">runs in your cluster</text>
+<rect x="480.390625" y="1310" width="26" height="18" rx="5" fill="#fff" stroke="#7c3aed" stroke-width="3" stroke-dasharray=""/>
+<text x="516.390625" y="1325" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">AWS does this</text>
+<rect x="692.328125" y="1310" width="26" height="18" rx="5" fill="#fff" stroke="#0f766e" stroke-width="3" stroke-dasharray=""/>
+<text x="728.328125" y="1325" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">the result, or outside</text>
+<text x="40" y="1364" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">Use 3 or 4 for an app, not both. With 3 in the Ingress: class alb, and no tls or cert-manager lines. With 4: as in the example on the right.</text>
+<text x="40" y="1400" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">Internal app: ExternalDNS writes to a private zone, so the name only works on your network. The proof in 4 still goes in the public zone, or Let&#x27;s Encrypt can not see it.</text>
+</svg>
