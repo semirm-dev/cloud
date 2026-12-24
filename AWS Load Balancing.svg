@@ -73,20 +73,21 @@
 <text x="188" y="929" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">AWS Load Balancer Controller</text>
 <text x="188" y="954" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">reads Ingress, sets up the ALB</text>
 <rect x="40" y="1028" width="740" height="252" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<text x="62" y="1062" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Host, path routing</text>
-<text x="230" y="1062" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">ALB</text>
-<text x="62" y="1095" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">TLS ends at</text>
-<text x="230" y="1095" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">ALB, certificate from ACM</text>
-<text x="62" y="1128" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">AWS WAF</text>
-<text x="230" y="1128" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">yes, on the ALB</text>
-<text x="62" y="1161" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Client IP</text>
-<text x="230" y="1161" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">in the X-Forwarded-For header</text>
-<text x="62" y="1194" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">New app adds</text>
-<text x="230" y="1194" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">an Ingress, plus a target group and rule in AWS</text>
-<text x="62" y="1227" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">You run</text>
-<text x="230" y="1227" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">the controller</text>
-<text x="62" y="1260" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
-<text x="230" y="1260" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">you are only on EKS and want the least to run</text>
+<rect x="60" y="1048" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="77" y="1071" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="110" y="1064" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Install the AWS controller, with Helm</text>
+<text x="110" y="1088" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">It needs an IAM role, so it can create things in AWS.</text>
+<rect x="60" y="1106" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="77" y="1129" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="110" y="1122" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Create an Ingress, class alb</text>
+<text x="110" y="1146" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">The controller sees it and creates the ALB.</text>
+<rect x="60" y="1164" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="77" y="1187" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="110" y="1180" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">New app: add another Ingress, same group.name</text>
+<text x="110" y="1204" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">It joins the same ALB. Without group.name you get, and pay for, a second one.</text>
+<path d="M60 1228H760" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="60" y="1260" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
+<text x="176" y="1260" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">you are only on EKS and want the least to run</text>
 <text x="800" y="118" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">B: NLB → Traefik → pods</text>
 <text x="800" y="148" font-size="19" font-weight="400" text-anchor="start" fill="#64748b">same on every cloud</text>
 <rect x="1164.0" y="114.0" width="52" height="52" rx="13.0" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
@@ -155,20 +156,21 @@
 <text x="948" y="929" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">AWS Load Balancer Controller</text>
 <text x="948" y="954" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">reads Service, sets up the NLB</text>
 <rect x="800" y="1028" width="740" height="252" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<text x="822" y="1062" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Host, path routing</text>
-<text x="990" y="1062" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">Traefik</text>
-<text x="822" y="1095" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">TLS ends at</text>
-<text x="990" y="1095" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">Traefik, certificate from cert-manager</text>
-<text x="822" y="1128" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">AWS WAF</text>
-<text x="990" y="1128" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">no, an NLB can not use it</text>
-<text x="822" y="1161" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Client IP</text>
-<text x="990" y="1161" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">turn on proxy protocol v2, on NLB and Traefik</text>
-<text x="822" y="1194" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">New app adds</text>
-<text x="990" y="1194" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">an Ingress only, nothing changes in AWS</text>
-<text x="822" y="1227" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">You run</text>
-<text x="990" y="1227" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">the controller and Traefik</text>
-<text x="822" y="1260" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
-<text x="990" y="1260" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">you also run on other clouds or bare metal</text>
+<rect x="820" y="1048" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="837" y="1071" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="870" y="1064" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Install the AWS controller and Traefik, with Helm</text>
+<text x="870" y="1088" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">The controller sees the Service of Traefik and creates the NLB.</text>
+<rect x="820" y="1106" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="837" y="1129" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="870" y="1122" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Create an Ingress, class traefik</text>
+<text x="870" y="1146" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Traefik adds a route. Nothing changes in AWS.</text>
+<rect x="820" y="1164" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="837" y="1187" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="870" y="1180" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">New app: add another Ingress</text>
+<text x="870" y="1204" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Same load balancer, just one more route in Traefik.</text>
+<path d="M820 1228H1520" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="820" y="1260" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
+<text x="936" y="1260" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">you also run on other clouds or bare metal</text>
 <text x="40" y="1364" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">Both are drawn in ip mode. In instance mode (the default) the load balancer sends to node:NodePort, and kube-proxy picks the pod. Nodes and zones are left out, see AWS EKS.</text>
 <rect x="1580" y="80" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
 <rect x="1602.0" y="100.0" width="48" height="48" rx="12.0" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>

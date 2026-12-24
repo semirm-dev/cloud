@@ -69,20 +69,21 @@
 <text x="188" y="929" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">GKE controller, run by Google</text>
 <text x="188" y="954" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">reads Gateway and HTTPRoute</text>
 <rect x="40" y="1028" width="740" height="252" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<text x="62" y="1062" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Host, path routing</text>
-<text x="230" y="1062" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">Application Load Balancer</text>
-<text x="62" y="1095" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">TLS ends at</text>
-<text x="230" y="1095" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">load balancer, cert from Certificate Manager</text>
-<text x="62" y="1128" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Cloud Armor WAF</text>
-<text x="230" y="1128" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">yes, on the backend service</text>
-<text x="62" y="1161" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Client IP</text>
-<text x="230" y="1161" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">in the X-Forwarded-For header</text>
-<text x="62" y="1194" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">New app adds</text>
-<text x="230" y="1194" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">an HTTPRoute, plus a backend service and NEG</text>
-<text x="62" y="1227" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">You run</text>
-<text x="230" y="1227" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">nothing extra</text>
-<text x="62" y="1260" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
-<text x="230" y="1260" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">you are only on GKE and want the least to run</text>
+<rect x="60" y="1048" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="77" y="1071" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="110" y="1064" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Nothing to install</text>
+<text x="110" y="1088" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">The GKE controller is built in. On Standard clusters, turn on Gateway API.</text>
+<rect x="60" y="1106" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="77" y="1129" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="110" y="1122" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Create a Gateway and an HTTPRoute</text>
+<text x="110" y="1146" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">GKE sees them and creates the load balancer.</text>
+<rect x="60" y="1164" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="77" y="1187" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="110" y="1180" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">New app: add another HTTPRoute</text>
+<text x="110" y="1204" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">It joins the same load balancer, with its own NEG.</text>
+<path d="M60 1228H760" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="60" y="1260" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
+<text x="176" y="1260" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">you are only on GKE and want the least to run</text>
 <text x="800" y="118" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">B: Net LB → Traefik → pods</text>
 <text x="800" y="148" font-size="19" font-weight="400" text-anchor="start" fill="#64748b">same on every cloud</text>
 <rect x="1164.0" y="114.0" width="52" height="52" rx="13.0" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
@@ -153,20 +154,21 @@
 <text x="948" y="929" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">GKE controller, run by Google</text>
 <text x="948" y="954" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">reads Service type LoadBalancer</text>
 <rect x="800" y="1028" width="740" height="252" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<text x="822" y="1062" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Host, path routing</text>
-<text x="990" y="1062" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">Traefik</text>
-<text x="822" y="1095" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">TLS ends at</text>
-<text x="990" y="1095" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">Traefik, certificate from cert-manager</text>
-<text x="822" y="1128" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Cloud Armor WAF</text>
-<text x="990" y="1128" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">no, its WAF rules do not work on this type</text>
-<text x="822" y="1161" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Client IP</text>
-<text x="990" y="1161" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">set externalTrafficPolicy: Local for Traefik</text>
-<text x="822" y="1194" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">New app adds</text>
-<text x="990" y="1194" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">an Ingress only, nothing changes in GCP</text>
-<text x="822" y="1227" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">You run</text>
-<text x="990" y="1227" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">Traefik</text>
-<text x="822" y="1260" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
-<text x="990" y="1260" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">you also run on other clouds or bare metal</text>
+<rect x="820" y="1048" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="837" y="1071" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="870" y="1064" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Install Traefik, with Helm</text>
+<text x="870" y="1088" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">GKE sees its Service and creates the load balancer.</text>
+<rect x="820" y="1106" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="837" y="1129" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="870" y="1122" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Create an Ingress, class traefik</text>
+<text x="870" y="1146" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Traefik adds a route. Nothing changes in GCP.</text>
+<rect x="820" y="1164" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="837" y="1187" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="870" y="1180" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">New app: add another Ingress</text>
+<text x="870" y="1204" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Same load balancer, just one more route in Traefik.</text>
+<path d="M820 1228H1520" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="820" y="1260" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
+<text x="936" y="1260" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">you also run on other clouds or bare metal</text>
 <text x="40" y="1364" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">Coming from EKS: in B the load balancer sends to nodes, not to pod IPs. With externalTrafficPolicy: Local only nodes that run Traefik get traffic, so there is no jump to another node.</text>
 <text x="40" y="1400" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">In A the pods run on nodes too, but the load balancer talks to the pod IP. Zones are left out, see GCP GKE.</text>
 <rect x="1580" y="80" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
