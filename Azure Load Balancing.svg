@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1430" viewBox="0 0 2200 1430" font-family="'Segoe UI',Inter,'Noto Sans','DejaVu Sans',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<rect width="2200" height="1430" fill="#fff"/>
+<text x="40" y="58" font-size="45" font-weight="700" text-anchor="start" fill="#1e293b">Azure load balancing: two common ways to reach your pods</text>
+<text x="40" y="118" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">A: AGC → pods</text>
+<text x="40" y="148" font-size="19" font-weight="400" text-anchor="start" fill="#64748b">default for AKS only</text>
+<rect x="404.0" y="114.0" width="52" height="52" rx="13.0" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(430 140) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="7"/><path d="M-13 14c0-16 26-16 26 0z"/></g>
+<text x="470" y="147" font-size="21" font-weight="700" text-anchor="start" fill="#1e293b">Users</text>
+<rect x="40" y="200" width="740" height="810" rx="22" fill="#fff6e0" stroke="#e8a33d" stroke-width="3" stroke-dasharray=""/>
+<text x="60" y="232" font-size="23" font-weight="700" text-anchor="start" fill="#1e293b">Your VNet</text>
+<rect x="100" y="243" width="664" height="146" rx="12" fill="#e3f4dc" stroke="#5a9e4b" stroke-width="2" stroke-dasharray=""/>
+<text x="112" y="381" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Gateway subnet</text>
+<rect x="100" y="460" width="664" height="530" rx="12" fill="#e4ebfd" stroke="#7c9ae0" stroke-width="2" stroke-dasharray=""/>
+<text x="748" y="974" font-size="18" font-weight="700" text-anchor="end" fill="#1e293b">App subnet</text>
+<path d="M430 168V253" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M120 935H65V287H198" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M305 319V394" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M305 440V738" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M555 319V394" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M555 440V738" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="200" y="255" width="460" height="64" rx="12" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<rect x="211.0" y="263.0" width="48" height="48" rx="12.0" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(235 287) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
+<text x="274" y="282" font-size="21" font-weight="700" text-anchor="start" fill="#fff">App Gateway for Containers</text>
+<text x="274" y="306" font-size="18" font-weight="400" text-anchor="start" fill="#fff">layer 7: picks the app by host and path</text>
+<rect x="210.0" y="329" width="190" height="30" rx="7" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="305" y="350" font-size="17" font-weight="700" text-anchor="middle" fill="#7c3aed">shop.example.com</text>
+<rect x="460.0" y="329" width="190" height="30" rx="7" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="555" y="350" font-size="17" font-weight="700" text-anchor="middle" fill="#7c3aed">api.example.com</text>
+<rect x="195" y="396" width="220" height="44" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="203.0" y="402.0" width="32" height="32" rx="8.0" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(219 418) scale(0.576)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="16"/><circle r="9"/><circle r="2"/></g>
+<text x="243" y="425" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Backends: shop</text>
+<rect x="445" y="396" width="220" height="44" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="453.0" y="402.0" width="32" height="32" rx="8.0" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(469 418) scale(0.576)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="16"/><circle r="9"/><circle r="2"/></g>
+<text x="493" y="425" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Backends: api</text>
+<rect x="680" y="256" width="78" height="28" rx="7" fill="#fff" stroke="#0f766e" stroke-width="2" stroke-dasharray=""/>
+<rect x="665.0" y="255.0" width="30" height="30" rx="7.5" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(680 270) scale(0.540)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><circle cy="0" r="7.500"/><path d="M-7 0h14M0-7c-4 4-4 10 0 14M0-7c4 4 4 10 0 14"/></g>
+<text x="727" y="276" font-size="17" font-weight="700" text-anchor="middle" fill="#0f766e">WAF</text>
+<rect x="680" y="291" width="78" height="28" rx="7" fill="#fff" stroke="#0f766e" stroke-width="2" stroke-dasharray=""/>
+<rect x="665.0" y="290.0" width="30" height="30" rx="7.5" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(680 305) scale(0.540)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-3" width="24" height="18" rx="3"/><path d="M-7-3v-5a7 7 0 0 1 14 0v5M0 4v4"/></g>
+<text x="727" y="311" font-size="17" font-weight="700" text-anchor="middle" fill="#0f766e">TLS</text>
+<text x="430" y="604" font-size="18" font-weight="700" text-anchor="middle" fill="#64748b">straight to pod IPs,</text>
+<text x="430" y="628" font-size="18" font-weight="700" text-anchor="middle" fill="#64748b">no proxy between</text>
+<rect x="200" y="740" width="210" height="130" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<text x="305" y="768" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">Service: shop</text>
+<rect x="238.0" y="786.0" width="44" height="44" rx="11.0" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(260 808) scale(0.792)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="260" y="853" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="328.0" y="786.0" width="44" height="44" rx="11.0" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(350 808) scale(0.792)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="350" y="853" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="450" y="740" width="210" height="130" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<text x="555" y="768" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">Service: api</text>
+<rect x="488.0" y="786.0" width="44" height="44" rx="11.0" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(510 808) scale(0.792)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="510" y="853" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="578.0" y="786.0" width="44" height="44" rx="11.0" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(600 808) scale(0.792)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="600" y="853" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="120" y="902" width="410" height="66" rx="12" fill="#fff" stroke="#64748b" stroke-width="2" stroke-dasharray=""/>
+<rect x="131.0" y="913.0" width="44" height="44" rx="11.0" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(153 935) scale(0.792)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-3a13 13 0 0 1 24-4M13 3a13 13 0 0 1-24 4M12-15v8h-8M-12 15v-8h8"/></g>
+<text x="188" y="929" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">ALB Controller</text>
+<text x="188" y="954" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">pods, reads Gateway and HTTPRoute</text>
+<rect x="40" y="1028" width="740" height="252" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<text x="62" y="1062" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Host, path routing</text>
+<text x="230" y="1062" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">App Gateway for Containers (AGC)</text>
+<text x="62" y="1095" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">TLS ends at</text>
+<text x="230" y="1095" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">AGC, certificate from a Kubernetes Secret</text>
+<text x="62" y="1128" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Azure WAF</text>
+<text x="230" y="1128" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">yes, a WAF policy on the gateway or a route</text>
+<text x="62" y="1161" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Client IP</text>
+<text x="230" y="1161" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">in the X-Forwarded-For header</text>
+<text x="62" y="1194" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">New app adds</text>
+<text x="230" y="1194" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">an HTTPRoute, plus rules and backends on AGC</text>
+<text x="62" y="1227" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">You run</text>
+<text x="230" y="1227" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">the ALB Controller</text>
+<text x="62" y="1260" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
+<text x="230" y="1260" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">you are only on AKS and want the least to run</text>
+<text x="800" y="118" font-size="27" font-weight="700" text-anchor="start" fill="#1e293b">B: LB → Traefik → pods</text>
+<text x="800" y="148" font-size="19" font-weight="400" text-anchor="start" fill="#64748b">same on every cloud</text>
+<rect x="1164.0" y="114.0" width="52" height="52" rx="13.0" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1190 140) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="7"/><path d="M-13 14c0-16 26-16 26 0z"/></g>
+<text x="1230" y="147" font-size="21" font-weight="700" text-anchor="start" fill="#1e293b">Users</text>
+<rect x="800" y="200" width="740" height="810" rx="22" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 6"/>
+<text x="820" y="232" font-size="23" font-weight="700" text-anchor="start" fill="#64748b">Azure</text>
+<rect x="850" y="455" width="680" height="435" rx="18" fill="#fff6e0" stroke="#e8a33d" stroke-width="3" stroke-dasharray=""/>
+<text x="868" y="480" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Your VNet</text>
+<rect x="860" y="490" width="660" height="390" rx="12" fill="#e4ebfd" stroke="#7c9ae0" stroke-width="2" stroke-dasharray=""/>
+<text x="872" y="514" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Subnet</text>
+<text x="860" y="378" font-size="18" font-weight="700" text-anchor="start" fill="#64748b">outside your VNet</text>
+<path d="M1190 168V253" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M880 935H825V287H958" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1190 319V394" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1190 440V503" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1190 557V588" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1065 654V738" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1315 654V738" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="960" y="255" width="460" height="64" rx="12" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<rect x="971.0" y="263.0" width="48" height="48" rx="12.0" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(995 287) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
+<text x="1034" y="282" font-size="21" font-weight="700" text-anchor="start" fill="#fff">Azure Load Balancer</text>
+<text x="1034" y="306" font-size="18" font-weight="400" text-anchor="start" fill="#fff">layer 4: forwards TCP, never reads HTTP</text>
+<rect x="1135.0" y="329" width="110" height="30" rx="7" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="1190" y="350" font-size="17" font-weight="700" text-anchor="middle" fill="#7c3aed">TCP 443</text>
+<rect x="1045.0" y="396" width="290" height="44" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="1053.0" y="402.0" width="32" height="32" rx="8.0" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1069.0 418) scale(0.576)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="16"/><circle r="9"/><circle r="2"/></g>
+<text x="1093.0" y="425" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Backend pool: nodes</text>
+<rect x="960" y="505" width="460" height="52" rx="12" fill="#fff" stroke="#e8710a" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="970.0" y="513.0" width="36" height="36" rx="9.0" fill="#e8710a" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(988 531) scale(0.648)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-11" y="-11" width="22" height="22" rx="3"/><path d="M-5-11v-6M5-11v-6M-5 11v6M5 11v6M-11-5h-6M-11 5h-6M11-5h6M11 5h6"/></g>
+<text x="1018" y="527" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Node (VM), one more hop</text>
+<text x="1018" y="548" font-size="17" font-weight="400" text-anchor="start" fill="#1e293b">kube-proxy or Cilium picks a Traefik pod</text>
+<rect x="960" y="590" width="460" height="64" rx="12" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<rect x="971.0" y="598.0" width="48" height="48" rx="12.0" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(995 622) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 12V4c0-6 5-6 14-6s14-4 14-10M9-8l5-5 5 5M-14 4v-16M-19-8l5-5 5 5"/></g>
+<text x="1034" y="617" font-size="21" font-weight="700" text-anchor="start" fill="#fff">Traefik (2 or more pods)</text>
+<text x="1034" y="641" font-size="18" font-weight="400" text-anchor="start" fill="#fff">layer 7: picks the app by host and path</text>
+<rect x="970.0" y="664" width="190" height="30" rx="7" fill="#fff" stroke="#2f5fd0" stroke-width="2" stroke-dasharray=""/>
+<text x="1065" y="685" font-size="17" font-weight="700" text-anchor="middle" fill="#2f5fd0">shop.example.com</text>
+<rect x="1220.0" y="664" width="190" height="30" rx="7" fill="#fff" stroke="#2f5fd0" stroke-width="2" stroke-dasharray=""/>
+<text x="1315" y="685" font-size="17" font-weight="700" text-anchor="middle" fill="#2f5fd0">api.example.com</text>
+<rect x="1438" y="608" width="78" height="28" rx="7" fill="#fff" stroke="#0f766e" stroke-width="2" stroke-dasharray=""/>
+<rect x="1423.0" y="607.0" width="30" height="30" rx="7.5" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1438 622) scale(0.540)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-3" width="24" height="18" rx="3"/><path d="M-7-3v-5a7 7 0 0 1 14 0v5M0 4v4"/></g>
+<text x="1485" y="628" font-size="17" font-weight="700" text-anchor="middle" fill="#0f766e">TLS</text>
+<rect x="960" y="740" width="210" height="130" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<text x="1065" y="768" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">Service: shop</text>
+<rect x="998.0" y="786.0" width="44" height="44" rx="11.0" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1020 808) scale(0.792)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="1020" y="853" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="1088.0" y="786.0" width="44" height="44" rx="11.0" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1110 808) scale(0.792)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="1110" y="853" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="1210" y="740" width="210" height="130" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<text x="1315" y="768" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">Service: api</text>
+<rect x="1248.0" y="786.0" width="44" height="44" rx="11.0" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1270 808) scale(0.792)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="1270" y="853" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="1338.0" y="786.0" width="44" height="44" rx="11.0" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1360 808) scale(0.792)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="1360" y="853" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="880" y="902" width="410" height="66" rx="12" fill="#fff" stroke="#64748b" stroke-width="2" stroke-dasharray=""/>
+<rect x="891.0" y="913.0" width="44" height="44" rx="11.0" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(913 935) scale(0.792)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-3a13 13 0 0 1 24-4M13 3a13 13 0 0 1-24 4M12-15v8h-8M-12 15v-8h8"/></g>
+<text x="948" y="929" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">AKS controller, run by Azure</text>
+<text x="948" y="954" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">reads Service type LoadBalancer</text>
+<rect x="800" y="1028" width="740" height="252" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<text x="822" y="1062" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Host, path routing</text>
+<text x="990" y="1062" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">Traefik</text>
+<text x="822" y="1095" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">TLS ends at</text>
+<text x="990" y="1095" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">Traefik, certificate from cert-manager</text>
+<text x="822" y="1128" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Azure WAF</text>
+<text x="990" y="1128" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">no, it only forwards TCP</text>
+<text x="822" y="1161" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Client IP</text>
+<text x="990" y="1161" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">set externalTrafficPolicy: Local for Traefik</text>
+<text x="822" y="1194" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">New app adds</text>
+<text x="990" y="1194" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">an Ingress only, nothing changes in Azure</text>
+<text x="822" y="1227" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">You run</text>
+<text x="990" y="1227" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">Traefik</text>
+<text x="822" y="1260" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
+<text x="990" y="1260" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">you also run on other clouds or bare metal</text>
+<text x="40" y="1364" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">Coming from EKS: in B the load balancer sends to nodes, not to pod IPs. With externalTrafficPolicy: Local only nodes that run Traefik get traffic, so there is no jump to another node.</text>
+<text x="40" y="1400" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">In A the pods run on nodes too, but the load balancer talks to the pod IP. Zones are left out, see Azure AKS.</text>
+<rect x="1580" y="80" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="100.0" width="48" height="48" rx="12.0" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 124) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
+<text x="1664" y="132" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">App Gateway for Containers</text>
+<text x="1604" y="176" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Works on</text>
+<text x="1720" y="176" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">layer 7, HTTP and HTTPS</text>
+<text x="1604" y="203" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Set up by</text>
+<text x="1720" y="203" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Gateway, or Ingress</text>
+<text x="1604" y="230" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Run by Azure, joined to its own subnet, /24 or larger.</text>
+<text x="1604" y="254" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Has a DNS name, not an IP: point a CNAME at it.</text>
+<rect x="1580" y="282" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="302.0" width="48" height="48" rx="12.0" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 326) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
+<text x="1664" y="334" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Azure Load Balancer</text>
+<text x="1604" y="378" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Works on</text>
+<text x="1720" y="378" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">layer 4, TCP and UDP</text>
+<text x="1604" y="405" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Set up by</text>
+<text x="1720" y="405" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Service, type LoadBalancer</text>
+<text x="1604" y="432" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Gives Traefik a stable public IP. Public by default,</text>
+<text x="1604" y="456" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">an annotation makes it internal.</text>
+<rect x="1580" y="484" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="504.0" width="48" height="48" rx="12.0" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 528) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 12V4c0-6 5-6 14-6s14-4 14-10M9-8l5-5 5 5M-14 4v-16M-19-8l5-5 5 5"/></g>
+<text x="1664" y="536" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Traefik</text>
+<text x="1604" y="580" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Works on</text>
+<text x="1720" y="580" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">layer 7, runs as pods</text>
+<text x="1604" y="607" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Set up by</text>
+<text x="1720" y="607" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Ingress, class traefik</text>
+<text x="1604" y="634" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Watches Ingress and updates its own routes.</text>
+<text x="1604" y="658" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Uses the Service to find pods, then calls them directly.</text>
+<rect x="1580" y="686" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="706.0" width="48" height="48" rx="12.0" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 730) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="16"/><circle r="9"/><circle r="2"/></g>
+<text x="1664" y="738" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Backends and backend pool</text>
+<text x="1604" y="782" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">A holds</text>
+<text x="1720" y="782" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">pod IPs</text>
+<text x="1604" y="809" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">B holds</text>
+<text x="1720" y="809" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">nodes</text>
+<text x="1604" y="836" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">AWS calls both a target group. Here you do not pick</text>
+<text x="1604" y="860" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">a mode, the load balancer type decides.</text>
+<rect x="1580" y="888" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="908.0" width="48" height="48" rx="12.0" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 932) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-3a13 13 0 0 1 24-4M13 3a13 13 0 0 1-24 4M12-15v8h-8M-12 15v-8h8"/></g>
+<text x="1664" y="940" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">ALB Controller</text>
+<text x="1604" y="984" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Runs as</text>
+<text x="1720" y="984" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">pods, you install it</text>
+<text x="1604" y="1011" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Needs</text>
+<text x="1720" y="1011" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">a managed identity</text>
+<text x="1604" y="1038" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Only for A, and it only configures Azure.</text>
+<text x="1604" y="1062" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">B needs none, AKS sets up the load balancer itself.</text>
+<rect x="1580" y="1090" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="1110.0" width="48" height="48" rx="12.0" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 1134) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><circle cy="0" r="7.500"/><path d="M-7 0h14M0-7c-4 4-4 10 0 14M0-7c4 4 4 10 0 14"/></g>
+<text x="1664" y="1142" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">C: App Gateway → Traefik → pods</text>
+<text x="1604" y="1186" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Works on</text>
+<text x="1720" y="1186" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">layer 7, twice</text>
+<text x="1604" y="1213" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
+<text x="1720" y="1213" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">you need Azure WAF and Traefik</text>
+<text x="1604" y="1240" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Less common, uses the classic Application Gateway.</text>
+<text x="1604" y="1264" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Two layer 7 proxies to pay for and debug.</text>
+<path d="M40 1318H86" fill="none" stroke="#2f5fd0" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="98" y="1325" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">user traffic</text>
+<path d="M260 1318H306" fill="none" stroke="#64748b" stroke-width="4" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<text x="318" y="1325" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">configures the load balancer, no user traffic</text>
+<rect x="770.0" y="1303.0" width="30" height="30" rx="7.5" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(785 1318) scale(0.540)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-3" width="24" height="18" rx="3"/><path d="M-7-3v-5a7 7 0 0 1 14 0v5M0 4v4"/></g>
+<text x="810" y="1325" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">where TLS ends</text>
+</svg>

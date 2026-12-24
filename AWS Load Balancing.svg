@@ -169,6 +169,7 @@
 <text x="990" y="1227" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">the controller and Traefik</text>
 <text x="822" y="1260" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
 <text x="990" y="1260" font-size="18.5" font-weight="700" text-anchor="start" fill="#1e293b">you also run on other clouds or bare metal</text>
+<text x="40" y="1364" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">Both are drawn in ip mode. In instance mode (the default) the load balancer sends to node:NodePort, and kube-proxy picks the pod. Nodes and zones are left out, see AWS EKS.</text>
 <rect x="1580" y="80" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
 <rect x="1602.0" y="100.0" width="48" height="48" rx="12.0" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
 <g transform="translate(1626 124) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-13" cy="0" r="5"/><circle cx="13" cy="-13" r="4"/><circle cx="13" cy="0" r="4"/><circle cx="13" cy="13" r="4"/><path d="M-8 0H9M-8 0L9-12M-8 0L9 12"/></g>
@@ -236,6 +237,4 @@
 <rect x="770.0" y="1303.0" width="30" height="30" rx="7.5" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
 <g transform="translate(785 1318) scale(0.540)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-3" width="24" height="18" rx="3"/><path d="M-7-3v-5a7 7 0 0 1 14 0v5M0 4v4"/></g>
 <text x="810" y="1325" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">where TLS ends</text>
-<text x="40" y="1364" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">Both are drawn in ip mode. In instance mode (the default) the load balancer sends to node:NodePort, and kube-proxy picks the pod. Nodes and zones are left out, see AWS EKS.</text>
-<text x="40" y="1400" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">Same idea elsewhere. GCP: A is the Application Load Balancer with NEG, B the Network Load Balancer. Azure: A is Application Gateway for Containers, B Azure Load Balancer.</text>
 </svg>
