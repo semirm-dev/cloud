@@ -106,6 +106,40 @@ Setups:
 - B: Azure Load Balancer -> Traefik -> pods, same on every cloud and bare metal, one load balancer for all apps, you run the proxy
 - C: Application Gateway -> Traefik -> pods, only if you need WAF together with Traefik, two L7 proxies to pay for and debug
 
+## Secrets on AKS
+
+- Key Vault -> External Secrets Operator (ESO) -> Kubernetes Secret -> pod, see Azure Secrets.svg
+
+How the value gets in:
+
+| Kind of secret | How |
+|---|---|
+| from someone else (Stripe key, SMTP password) | by hand, console or CLI |
+| database password | best is none, Postgres Flexible Server can log in with Entra ID, otherwise generate it like a random value |
+| random value (signing key) | Terraform generates it, nobody sees it |
+
+By hand:
+
+```bash
+# creates it, or adds a new version if it exists
+az keyvault secret set --vault-name my-vault --name prod-shop-db --file secret.txt
+```
+
+- a newline at the end of the file becomes part of the value, this one asks for the value and adds none: `read -rs V; printf %s "$V" > secret.txt; unset V`
+- never put the value in the command itself, it stays in the shell history, delete the file afterwards
+- with OpenBao instead: `bao kv put secret/prod/shop/db @secret.json`
+
+With Terraform:
+
+- a normal argument saves the value as plain text in the state file
+- use `value_wo` with an `ephemeral` password (Terraform 1.11 or newer) (AWS: `secret_string_wo`)
+- usual split -> Terraform creates the empty secret and the permissions, a person or script fills in the value once
+
+Access:
+
+- limit who can read with the `Key Vault Secrets User` role, `Key Vault Secrets Officer` can also change them
+- reads are not logged by default, add a diagnostic setting on the Key Vault
+
 ## VNet peering
 
 - one to one connection between VNets, works across regions

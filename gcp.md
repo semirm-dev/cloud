@@ -105,6 +105,41 @@ Setups:
 - B: Network Load Balancer -> Traefik -> pods, same on every cloud and bare metal, one load balancer for all apps, you run the proxy
 - C: Application Load Balancer -> Traefik -> pods, only if you need Cloud Armor together with Traefik, two L7 proxies to pay for and debug
 
+## Secrets on GKE
+
+- Secret Manager -> External Secrets Operator (ESO) -> Kubernetes Secret -> pod, see GCP Secrets.svg
+
+How the value gets in:
+
+| Kind of secret | How |
+|---|---|
+| from someone else (Stripe key, SMTP password) | by hand, console or CLI |
+| database password | best is none, Cloud SQL can log in with IAM, Secret Manager can also rotate it (preview, only regional secrets) |
+| random value (signing key) | Terraform generates it, nobody sees it |
+
+By hand:
+
+```bash
+gcloud secrets create prod-shop-db --data-file=secret.txt
+# new value later, adds a version
+gcloud secrets versions add prod-shop-db --data-file=secret.txt
+```
+
+- a newline at the end of the file becomes part of the value, this one asks for the value and adds none: `read -rs V; printf %s "$V" > secret.txt; unset V`
+- never put the value in the command itself, it stays in the shell history, delete the file afterwards
+- with OpenBao instead: `bao kv put secret/prod/shop/db @secret.json`
+
+With Terraform:
+
+- a normal argument saves the value as plain text in the state file
+- use `secret_data_wo` with an `ephemeral` password (Terraform 1.11 or newer) (AWS: `secret_string_wo`)
+- usual split -> Terraform creates the empty secret and the permissions, a person or script fills in the value once
+
+Access:
+
+- limit who can read with `roles/secretmanager.secretAccessor`, on the secret, not on the project
+- reads are not logged by default, turn on Data Access audit logs for Secret Manager
+
 ## VPC peering
 
 - one to one connection between VPCs, subnet ranges must not overlap

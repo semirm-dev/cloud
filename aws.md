@@ -127,6 +127,41 @@ Setups:
 
 Traefik is an L7 load balancer too, but it runs as pods, so it needs an NLB in front for a stable public address.
 
+## Secrets on EKS
+
+- Secrets Manager -> External Secrets Operator (ESO) -> Kubernetes Secret -> pod, see AWS Secrets.svg
+
+How the value gets in:
+
+| Kind of secret | How |
+|---|---|
+| from someone else (Stripe key, SMTP password) | by hand, console or CLI |
+| database password | RDS creates it, stores it in Secrets Manager and rotates it |
+| random value (signing key) | Terraform generates it, nobody sees it |
+
+By hand:
+
+```bash
+aws secretsmanager create-secret --name prod/shop/db --secret-string file://secret.json
+# new value later
+aws secretsmanager put-secret-value --secret-id prod/shop/db --secret-string file://secret.json
+```
+
+- secret.json can hold more values, like user and password, ESO picks one with `property`
+- never put the value in the command itself, it stays in the shell history, delete the file afterwards
+- with OpenBao instead: `bao kv put secret/prod/shop/db @secret.json`
+
+With Terraform:
+
+- a normal argument saves the value as plain text in the state file
+- use `secret_string_wo` with an `ephemeral` password (Terraform 1.11 or newer), and `manage_master_user_password = true` for RDS, both are in tf-example
+- usual split -> Terraform creates the empty secret and the permissions, a person or script fills in the value once
+
+Access:
+
+- limit who can read secrets with IAM, per secret name
+- CloudTrail logs who read or changed a secret
+
 ## VPC peering
 
 - connection between VPCs
