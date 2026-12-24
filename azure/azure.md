@@ -146,6 +146,19 @@ Access:
 - the app only writes to the primary, the database copies the data itself
 - first full copy is made for you, after that only changes are sent
 
+Managed databases:
+
+| Kind | Name |
+|---|---|
+| PostgreSQL, MySQL, SQL Server | Azure Database for PostgreSQL / MySQL (Flexible Server), Azure SQL Database for SQL Server |
+| same SQL, faster and bigger | Azure SQL Database Hyperscale (only SQL Server) |
+| SQL spread over many servers | elastic clusters in PostgreSQL Flexible Server |
+| key-value, documents | Cosmos DB |
+| MongoDB compatible | Azure DocumentDB (was Cosmos DB for MongoDB vCore) |
+| wide column, huge tables | Cosmos DB for Apache Cassandra |
+| cache, Redis / Valkey | Azure Managed Redis (replaces Azure Cache for Redis) |
+| data warehouse, reports | Microsoft Fabric, Synapse is the older one |
+
 Does the primary wait for the copy:
 
 | Copy | Waits? | If the primary dies |

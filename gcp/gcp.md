@@ -146,6 +146,19 @@ Access:
 - the app only writes to the primary, the database copies the data itself
 - first full copy is made for you, after that only changes are sent
 
+Managed databases:
+
+| Kind | Name |
+|---|---|
+| PostgreSQL, MySQL, SQL Server | Cloud SQL |
+| same SQL, faster and bigger | AlloyDB (only PostgreSQL) |
+| SQL spread over many servers | Spanner |
+| key-value, documents | Firestore |
+| MongoDB compatible | Firestore with MongoDB compatibility |
+| wide column, huge tables | Bigtable |
+| cache, Redis / Valkey | Memorystore |
+| data warehouse, reports | BigQuery |
+
 Does the primary wait for the copy:
 
 | Copy | Waits? | If the primary dies |

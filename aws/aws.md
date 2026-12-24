@@ -168,6 +168,19 @@ Access:
 - the app only writes to the primary, the database copies the data itself
 - first full copy is made for you, after that only changes are sent
 
+Managed databases:
+
+| Kind | Name |
+|---|---|
+| PostgreSQL, MySQL, SQL Server | RDS |
+| same SQL, faster and bigger | Aurora (PostgreSQL and MySQL) |
+| SQL spread over many servers | Aurora DSQL |
+| key-value, documents | DynamoDB |
+| MongoDB compatible | DocumentDB |
+| wide column, huge tables | Keyspaces (Cassandra) |
+| cache, Redis / Valkey | ElastiCache, MemoryDB if it must not lose data |
+| data warehouse, reports | Redshift |
+
 Does the primary wait for the copy:
 
 | Copy | Waits? | If the primary dies |
