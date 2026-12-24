@@ -132,7 +132,7 @@ az keyvault secret set --vault-name my-vault --name prod-shop-db --file secret.t
 With Terraform:
 
 - a normal argument saves the value as plain text in the state file
-- use `value_wo` with an `ephemeral` password (Terraform 1.11 or newer) (AWS: `secret_string_wo`)
+- use `value_wo` with an `ephemeral` password (Terraform 1.11 or newer) (AWS: `secret_string_wo`), see [terraform](terraform/)
 - usual split -> Terraform creates the empty secret and the permissions, a person or script fills in the value once
 
 Access:

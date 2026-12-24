@@ -1,0 +1,84 @@
+# Diagram: Azure Databases (A)
+
+# The server's name only resolves inside the VNet.
+resource "azurerm_private_dns_zone" "pg" {
+  name                = "${var.env}.private.postgres.database.azure.com"
+  resource_group_name = azurerm_resource_group.env.name
+  tags                = var.tags
+}
+
+resource "azurerm_private_dns_zone_virtual_network_link" "pg" {
+  name                = "${var.env}-vnet"
+  private_dns_zone_id = azurerm_private_dns_zone.pg.id
+  virtual_network_id  = azurerm_virtual_network.vnet.id
+  tags                = var.tags
+}
+
+# No passwords at all: people and apps log in with Entra ID.
+resource "azurerm_postgresql_flexible_server" "pg" {
+  name                = "${var.name}-pg" # global, across every Azure customer
+  location            = var.region
+  resource_group_name = azurerm_resource_group.env.name
+  version             = "16" # minor versions follow automatically
+  sku_name            = var.ha ? "GP_Standard_D2ads_v5" : "B_Standard_B2s"
+  zone                = "1"
+
+  authentication {
+    active_directory_auth_enabled = true
+    password_auth_enabled         = false
+    tenant_id                     = data.azurerm_subscription.current.tenant_id
+  }
+
+  delegated_subnet_id = azurerm_subnet.database.id
+  private_dns_zone_id = azurerm_private_dns_zone.pg.id
+
+  public_network_access_enabled = false
+
+  storage_mb        = 65536
+  auto_grow_enabled = true
+
+  backup_retention_days = var.prod ? 30 : 7 # with point-in-time recovery
+
+  # A standby in another zone.
+  dynamic "high_availability" {
+    for_each = var.ha ? [1] : []
+    content {
+      mode                      = "ZoneRedundant"
+      standby_availability_zone = "2"
+    }
+  }
+
+  maintenance_window {
+    day_of_week  = 0 # Sunday
+    start_hour   = 3
+    start_minute = 0
+  }
+
+  tags = var.tags
+
+  lifecycle {
+    prevent_destroy = true
+    ignore_changes  = [zone, high_availability[0].standby_availability_zone] # they swap in a failover
+  }
+
+  depends_on = [
+    azurerm_private_dns_zone_virtual_network_link.pg,
+    azurerm_subnet_network_security_group_association.database,
+  ]
+}
+
+resource "azurerm_postgresql_flexible_server_active_directory_administrator" "pg" {
+  server_name         = azurerm_postgresql_flexible_server.pg.name
+  resource_group_name = azurerm_resource_group.env.name
+  tenant_id           = data.azurerm_subscription.current.tenant_id
+  object_id           = var.admins_group.object_id
+  principal_name      = var.admins_group.name
+  principal_type      = "Group"
+}
+
+# Stops a delete from the portal or CLI too, which would take the backups with it.
+resource "azurerm_management_lock" "pg" {
+  name       = "no-delete"
+  scope      = azurerm_postgresql_flexible_server.pg.id
+  lock_level = "CanNotDelete"
+}

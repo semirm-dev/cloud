@@ -154,7 +154,7 @@ aws secretsmanager put-secret-value --secret-id prod/shop/db --secret-string fil
 With Terraform:
 
 - a normal argument saves the value as plain text in the state file
-- use `secret_string_wo` with an `ephemeral` password (Terraform 1.11 or newer), and `manage_master_user_password = true` for RDS, both are in tf-example
+- use `secret_string_wo` with an `ephemeral` password (Terraform 1.11 or newer), and `manage_master_user_password = true` for RDS, both are in [terraform](terraform/)
 - usual split -> Terraform creates the empty secret and the permissions, a person or script fills in the value once
 
 Access:

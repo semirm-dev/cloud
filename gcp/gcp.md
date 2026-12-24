@@ -132,7 +132,7 @@ gcloud secrets versions add prod-shop-db --data-file=secret.txt
 With Terraform:
 
 - a normal argument saves the value as plain text in the state file
-- use `secret_data_wo` with an `ephemeral` password (Terraform 1.11 or newer) (AWS: `secret_string_wo`)
+- use `secret_data_wo` with an `ephemeral` password (Terraform 1.11 or newer) (AWS: `secret_string_wo`), see [terraform](terraform/)
 - usual split -> Terraform creates the empty secret and the permissions, a person or script fills in the value once
 
 Access:
