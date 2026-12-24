@@ -28,7 +28,7 @@
 <rect x="984.0" y="170.0" width="52" height="52" rx="13" fill="#7c3aed"/><g transform="translate(1010 196) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle r="16"/><circle r="9"/><circle r="2"/></g>
 <text x="1010" y="246" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">Backend service</text>
 <text x="1010" y="268" font-size="18" font-weight="400" text-anchor="middle" fill="#64748b">picks a healthy VM</text>
-<rect x="1264.0" y="170.0" width="52" height="52" rx="13" fill="#7c3aed"/><g transform="translate(1290 196) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 12V4c0-6 5-6 14-6s14-4 14-10M9-8l5-5 5 5M-14 4v-16M-19-8l5-5 5 5"/></g>
+<rect x="1264.0" y="170.0" width="52" height="52" rx="13" fill="#7c3aed"/><g transform="translate(1290 196) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-16 0h8c8 0 8-10 16-10h7M-8 0c8 0 8 10 16 10h7M10-15l5 5-5 5M10 5l5 5-5 5"/></g>
 <rect x="1220.0" y="226" width="140" height="50" rx="7" fill="#fff" stroke="#cbd5e1" stroke-width="1" stroke-dasharray=""/>
 <text x="1290" y="246" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b">Route</text>
 <text x="1290" y="268" font-size="18" font-weight="400" text-anchor="middle" fill="#64748b">to the subnet</text>

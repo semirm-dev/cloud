@@ -109,7 +109,7 @@
 <text x="1722" y="466" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">An Auto Scaling group joins the target</text>
 <text x="1722" y="488" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">group with target_group_arns.</text>
 <rect x="40" y="548" width="2120" height="147" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
-<rect x="58.0" y="595.5" width="52" height="52" rx="13" fill="#7c3aed"/><g transform="translate(84 621.5) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 12V4c0-6 5-6 14-6s14-4 14-10M9-8l5-5 5 5M-14 4v-16M-19-8l5-5 5 5"/></g>
+<rect x="58.0" y="595.5" width="52" height="52" rx="13" fill="#7c3aed"/><g transform="translate(84 621.5) scale(0.936)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 9h27a8 8 0 0 0 1-16 11 11 0 0 0-21-3A9.500 9.500 0 0 0-14 9z"/></g>
 <text x="120" y="616.5" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">Public subnet</text>
 <text x="120" y="642.5" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">route to the internet</text>
 <rect x="320" y="554" width="440" height="135" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray=""/>
