@@ -36,6 +36,11 @@ variable "kubernetes_version" {
 variable "kubectl_cidrs" {
   description = "Public ranges kubectl may connect from, such as your office or VPN. IAM still decides who gets in."
   type        = list(string)
+
+  validation {
+    condition     = !contains(var.kubectl_cidrs, "0.0.0.0/0")
+    error_message = "Don't open the control plane to everyone, list your own ranges."
+  }
 }
 
 variable "node_machine_types" {

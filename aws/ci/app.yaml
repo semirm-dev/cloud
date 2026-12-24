@@ -1,86 +1,104 @@
-# AWS pipeline: test -> build once -> scan -> e2e on kind -> push to ECR -> sign -> GitOps PR.
-# Same as gcp-platform-api.yaml except push and sign. To use it, copy into .github/workflows/.
+# AWS pipeline: test -> build once -> scan -> e2e on kind -> push to ECR -> sign -> deliver through Git.
+# Copy into acme/shop as .github/workflows/app.yaml. The file name matters: terraform/ci only trusts that one.
 #
 # Needs before the first run:
-#   - examples/platform-aws/terraform/shared/ci-identity.tf applied (ECR repo, IAM OIDC provider, api-ci role)
-#   - repo variables: AWS_ROLE_ARN (terraform output ci_role_arn), AWS_REGION
-#   - branch env/dev, and "Allow GitHub Actions to create and approve pull requests" turned on
-#   - Argo CD watching env/dev -> examples/platform-aws/gitops/workloads/api/overlays/eks
-name: platform-api
+#   - ../terraform/ci applied (registry, GitHub login)
+#   - repo variable AWS_ROLE_ARN (terraform output ci_role_arn)
+#   - in acme/shop: app/ (Go, with a Dockerfile) and gitops/workloads/shop/{base,overlays/kind,overlays/dev,overlays/prod}.
+#     The manifests call the image `shop`; dev and prod each pin a digest
+#   - Argo CD in each cluster, following overlays/dev or overlays/prod on main
+#   - a GitHub App on this repo (Contents and Pull requests: write) that may bypass the ruleset on main
+#   - an environment "deliver", usable from main only, with the secret DEPLOY_APP_PRIVATE_KEY, and the
+#     repo variable DEPLOY_APP_CLIENT_ID
+#   - a ruleset on main: an approval that a new push dismisses, and these checks required
+name: app
 
 # PRs run secrets/test/build/e2e. Push to main also runs push/sign/deliver.
-# paths: the pipeline is skipped when this app didn't change.
+# No paths filter on pull requests: a required check that never starts blocks the merge.
+# On main the filter matters: without it, every deploy commit would build a new version.
 on:
+  pull_request:
   push:
     branches: [main]
     paths:
-      - examples/platform-aws/app/**
-      - .github/workflows/platform-api.yaml
-  pull_request:
-    paths:
-      - examples/platform-aws/app/**
-      - .github/workflows/platform-api.yaml
+      - app/**
+      - .github/workflows/app.yaml
 
 # GITHUB_TOKEN is read-only by default; jobs that need more ask for it themselves
 permissions:
   contents: read
 
-# one run per ref: a newer push to main cancels the older run, so an older digest can never
-# land in the deploy PR after a newer one
+# PRs cancel their older run. main queues, so a deliver is never cut off halfway.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
-defaults:
-  run:
-    working-directory: examples/platform-aws/app
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Fails the run if a key or token was ever committed.
-  # Credential: GITHUB_TOKEN (read PR commits). Needs: nothing in AWS.
+  # Fails the run if a key or token was ever committed. Credential: none.
   secrets:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    permissions:
-      contents: read
-      pull-requests: read   # gitleaks lists the PR's commits
     steps:
       - name: Checkout with full history
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false   # don't leave GITHUB_TOKEN in .git/config
           fetch-depth: 0               # gitleaks scans the history, not just the last commit
+      # the image, not the action: that one needs a licence for organisations
       - name: Scan for leaked secrets
-        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        run: docker run --rm -v "$PWD:/repo:ro" "$GITLEAKS" git /repo --redact --verbose
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITLEAKS_ENABLE_COMMENTS: false
+          GITLEAKS: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
 
-  # Lint and unit tests. Credential: none.
+  # Lint, unit tests, and every overlay must render. Credential: none.
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      build: ${{ steps.scope.outputs.build }}
     steps:
-      - name: Checkout
+      - name: Checkout with full history
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0   # to compare with main
       - name: Install Go (version from go.mod, module cache on)
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: examples/platform-aws/app/go.mod
+          go-version-file: app/go.mod
+          cache-dependency-path: app/go.sum
       - name: Lint (includes go vet)
-        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
           version: v2.16.0
-          working-directory: examples/platform-aws/app
+          working-directory: app
       - name: Tests with the race detector
+        working-directory: app
         run: go test -race ./...
+      - name: Every overlay must render
+        run: |
+          for env in kind dev prod; do
+            kustomize build "gitops/workloads/shop/overlays/$env" > /dev/null
+          done
+      # A deploy or a rollback only changes the digest in an overlay. That image was already built
+      # and tested, so it skips build and e2e; a skipped job counts as passed.
+      - name: Does this need a build?
+        id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          build=true
+          if [ -n "$BASE" ] && ! git diff --name-only "$BASE...HEAD" \
+            | grep -qvxE 'gitops/workloads/shop/overlays/(dev|prod)/kustomization.yaml'; then
+            build=false
+          fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
 
   # The image is built once, here: e2e tests these bytes and push ships them.
-  # Credential: none, nothing is pushed. Needs: a Dockerfile.
+  # Credential: none, nothing is pushed.
   build:
     needs: [secrets, test]
+    if: needs.test.outputs.build == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -89,12 +107,12 @@ jobs:
         with:
           persist-credentials: false
       - name: Build the image locally
-        run: docker build -t api:ci .
+        run: docker build -t shop:ci app
 
       - name: Trivy image (fail on fixable HIGH/CRITICAL CVEs)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          image-ref: api:ci
+          image-ref: shop:ci
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: "1"
@@ -102,18 +120,19 @@ jobs:
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: config
-          scan-ref: examples/platform-aws/app
+          scan-ref: app
           severity: CRITICAL,HIGH
           exit-code: "1"
 
       - name: Save the image as a tar
-        run: docker save -o ${{ runner.temp }}/api.tar api:ci
+        run: docker save -o "$RUNNER_TEMP/shop.tar" shop:ci
       - name: Hand the tar to the next jobs
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: api-image
-          path: ${{ runner.temp }}/api.tar
+          name: shop-image
+          path: ${{ runner.temp }}/shop.tar
           retention-days: 1
+          overwrite: true   # for re-runs
 
   # Deploys the image with the real manifests on a throwaway kind cluster and checks /readyz.
   # Catches wrong ports, bad probes, missing env. Credential: none. Needs: the kind overlay.
@@ -129,20 +148,20 @@ jobs:
       - name: Download the built image
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: api-image
+          name: shop-image
           path: ${{ runner.temp }}
       - name: Load it into docker
-        run: docker load -i ${{ runner.temp }}/api.tar
+        run: docker load -i "$RUNNER_TEMP/shop.tar"
 
       - name: Start a kind cluster
         uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
         with:
           cluster_name: ci
       - name: Load the image into kind (no registry needed)
-        run: kind load docker-image api:ci --name ci
+        run: kind load docker-image shop:ci --name ci
 
       - name: Deploy the kind overlay
-        working-directory: examples/platform-aws/gitops/workloads/api/overlays/kind
+        working-directory: gitops/workloads/shop/overlays/kind
         run: |
           # the overlay carries Gateway API, prometheus-operator and Cilium objects, a bare kind cluster has none of their CRDs
           kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.3.0/standard-install.yaml
@@ -150,26 +169,25 @@ jobs:
             -f https://raw.githubusercontent.com/prometheus-operator/prometheus-operator/v0.85.0/example/prometheus-operator-crd/monitoring.coreos.com_servicemonitors.yaml \
             -f https://raw.githubusercontent.com/prometheus-operator/prometheus-operator/v0.85.0/example/prometheus-operator-crd/monitoring.coreos.com_prometheusrules.yaml \
             -f https://raw.githubusercontent.com/cilium/cilium/v1.18.2/pkg/k8s/apis/cilium.io/client/crds/v2/ciliumnetworkpolicies.yaml
-          kubectl create namespace api --dry-run=client -o yaml | kubectl apply -f -
-          kustomize edit set image api=api:ci
+          kubectl create namespace shop --dry-run=client -o yaml | kubectl apply -f -
+          kustomize edit set image shop=shop:ci
           kubectl apply -k .
-          kubectl -n api rollout status deploy/api --timeout=120s
+          kubectl -n shop rollout status deploy/shop --timeout=120s
 
       - name: Smoke test /readyz
         run: |
-          kubectl -n api port-forward deploy/api 8080:8080 &
+          kubectl -n shop port-forward deploy/shop 8080:8080 &
           curl -fsS --retry 10 --retry-connrefused --retry-delay 2 http://localhost:8080/readyz
 
       - name: Dump state on failure
         if: failure()
         run: |
-          kubectl -n api get pods,events
-          kubectl -n api logs deploy/api --tail=100
+          kubectl -n shop get pods,events
+          kubectl -n shop logs deploy/shop --tail=100
 
   # Pushes the tested image to ECR. Main only; PRs and forks never get here.
   # Credential: GitHub OIDC JWT -> AWS STS AssumeRoleWithWebIdentity (trust policy: aud, sub, workflow)
   #   -> ~1h temporary keys -> ecr:GetAuthorizationToken -> docker login.
-  # Needs: IAM OIDC provider, api-ci role with ECR push on apps/api only, AWS_ROLE_ARN + AWS_REGION variables.
   push:
     needs: e2e
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -179,131 +197,142 @@ jobs:
       contents: read
       id-token: write   # lets the job ask GitHub for an OIDC JWT
     outputs:
-      image: ${{ steps.push.outputs.image }}
-      digest: ${{ steps.push.outputs.digest }}
+      ref: ${{ steps.push.outputs.ref }}   # image@digest
     steps:
       - name: Download the tested image
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: api-image
+          name: shop-image
           path: ${{ runner.temp }}
-      - name: Get AWS credentials (OIDC -> assume api-ci)
-        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+      - name: Get AWS credentials (OIDC -> assume github-ci)
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION }}
+          aws-region: eu-west-1
       - name: Log in to ECR
         id: ecr
         uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47 # v2.2.1
-      # the tested image, retagged; nothing is rebuilt. ECR tags are immutable, so a rerun of
-      # this job alone fails on the existing tag: rerun the whole workflow instead
+      # the tested image, retagged; nothing is rebuilt. Tags are immutable, so if a
+      # rerun fails on the existing tag, push a new commit
       - name: Tag with the commit SHA, push, record the digest
         id: push
-        working-directory: .
         env:
-          IMAGE: ${{ steps.ecr.outputs.registry }}/apps/api
+          IMAGE: ${{ steps.ecr.outputs.registry }}/apps/shop
         run: |
-          docker load -i ${{ runner.temp }}/api.tar
-          docker tag api:ci "${IMAGE}:${GITHUB_SHA}"
-          docker push "${IMAGE}:${GITHUB_SHA}"
-          ref=$(docker inspect --format '{{index .RepoDigests 0}}' "${IMAGE}:${GITHUB_SHA}")
-          echo "image=${IMAGE}" >> "$GITHUB_OUTPUT"
-          echo "digest=${ref#*@}" >> "$GITHUB_OUTPUT"
+          docker load -i "$RUNNER_TEMP/shop.tar"
+          docker tag shop:ci "$IMAGE:$GITHUB_SHA"
+          docker push "$IMAGE:$GITHUB_SHA"
+          echo "ref=$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE:$GITHUB_SHA")" >> "$GITHUB_OUTPUT"
 
   # Signs the image by digest (keyless) and attaches a signed SBOM. No signing key exists anywhere.
-  # Credential: the same AWS role (signature and SBOM are stored in ECR next to the image),
+  # Credential: the same AWS login (signature and SBOM are stored next to the image),
   #   plus a GitHub JWT with aud=sigstore that Fulcio turns into a 10-minute signing cert.
-  # Needs: same as push, plus outbound access to Sigstore (fulcio, rekor).
+  # Kyverno checks the signer: https://github.com/acme/shop/.github/workflows/app.yaml@refs/heads/main
+  # The signature is logged in public (Rekor), with the repo and workflow name in it.
   sign:
     needs: push
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: read
-      id-token: write   # Fulcio cert for cosign, and the AWS role
+      id-token: write   # Fulcio cert for cosign, and the AWS login
     env:
-      IMAGE: ${{ needs.push.outputs.image }}@${{ needs.push.outputs.digest }}
+      REF: ${{ needs.push.outputs.ref }}
     steps:
-      - name: Get AWS credentials (OIDC -> assume api-ci)
-        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+      - name: Get AWS credentials (OIDC -> assume github-ci)
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION }}
+          aws-region: eu-west-1
       - name: Log in to ECR
+        id: ecr
         uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47 # v2.2.1
-
       - name: Generate the SBOM (CycloneDX)
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
-          image: ${{ env.IMAGE }}
+          image: ${{ env.REF }}
           format: cyclonedx-json
           output-file: sbom.cdx.json
-
+          upload-artifact: false   # it goes to the registry, signed
       - name: Install cosign
-        uses: sigstore/cosign-installer@7e8b541eb2e61bf99390e1afd4be13a184e9ebc5 # v3.10.1
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       - name: Sign and attest by digest
-        working-directory: .
         run: |
-          cosign sign --yes "$IMAGE"
-          cosign attest --yes --type cyclonedx --predicate sbom.cdx.json "$IMAGE"
+          cosign sign --yes "$REF"
+          cosign attest --yes --type cyclonedx --predicate sbom.cdx.json "$REF"
 
-  # Opens a PR that pins the new digest in the eks overlay. CI never touches the cluster:
-  # merging the PR is the deploy (Argo CD syncs env/dev), reverting it is the rollback.
-  # prod gets the same digest when env/dev is merged into env/prod.
-  # Credential: GITHUB_TOKEN (push a branch, open a PR). Needs: env/dev branch, Actions allowed to open PRs.
-  # PRs opened with GITHUB_TOKEN don't trigger workflows; checks on deploy PRs need a PAT or GitHub App token.
+  # Writes the signed digest to Git: dev right away, prod as a PR. CI never touches a cluster:
+  # merging the PR is the release (Argo CD syncs it), reverting that merge is the rollback.
+  # Credential: a GitHub App token. GITHUB_TOKEN can't write to a protected main, and a PR it
+  #   opens starts no checks.
   deliver:
     needs: [push, sign]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    permissions:
-      contents: write
-      pull-requests: write
+    environment: deliver   # holds the App's key, and only main can use it
     env:
-      IMAGE: ${{ needs.push.outputs.image }}
-      DIGEST: ${{ needs.push.outputs.digest }}
+      REF: ${{ needs.push.outputs.ref }}
     steps:
-      - name: Checkout env/dev (the branch Argo CD watches)
+      - name: Get a token for the deploy App
+        id: app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.DEPLOY_APP_CLIENT_ID }}
+          private-key: ${{ secrets.DEPLOY_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Checkout the newest main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: env/dev
+          ref: main
+          token: ${{ steps.app.outputs.token }}
 
-      - name: Pin the digest
-        working-directory: examples/platform-aws/gitops/workloads/api/overlays/eks
+      # nothing to commit on a re-run, if an earlier attempt already pushed
+      - name: Deploy to dev
+        working-directory: gitops/workloads/shop/overlays/dev
         run: |
-          kustomize edit set image "api=${IMAGE}@${DIGEST}"
-          git diff
+          kustomize edit set image "shop=$REF"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --quiet || git commit -am "chore(shop): deploy ${GITHUB_SHA::7} to dev"
+          git pull --rebase origin main
+          git push origin HEAD:main
 
+      - name: Pin the same digest for prod
+        working-directory: gitops/workloads/shop/overlays/prod
+        run: kustomize edit set image "shop=$REF"
       # one branch, so a newer build updates the open PR instead of opening another
-      - name: Open or update the deploy PR
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+      - name: Open or update the prod PR
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
-          base: env/dev
-          branch: deploy/api-dev
-          add-paths: examples/platform-aws/gitops/**
-          commit-message: "chore(api): deploy ${{ needs.push.outputs.digest }}"
-          title: "api: deploy ${{ github.sha }} to dev"
+          token: ${{ steps.app.outputs.token }}
+          base: main
+          branch: deploy/shop-prod
+          add-paths: gitops/workloads/shop/overlays/prod/**
+          commit-message: "chore(shop): deploy ${{ github.sha }} to prod"
+          title: "shop: deploy ${{ github.sha }} to prod"
           body: |
-            Image: `${{ env.IMAGE }}@${{ env.DIGEST }}`
+            Image: `${{ env.REF }}`
             Commit: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
             Scanned with Trivy before push, tested on kind, signed with cosign, SBOM attested.
+            Check that it is healthy on dev, then merge.
           labels: deploy
 
-  # OPTIONAL, off by default: publish a Helm chart for the api to ECR.
+  # OPTIONAL, off by default: publish a Helm chart for the shop to ECR.
   #
-  # You don't need this today. The api is deployed with Kustomize, and Argo CD reads it straight from git.
+  # You don't need this today. The shop is deployed with Kustomize, and Argo CD reads it straight from git.
   # A chart that lives in this repo doesn't need it either: Argo CD can render a chart from a git folder.
   # Turn it on when:
   #   - many services share one chart, so it needs versions they can each pin
-  #   - other teams or repos install the api
+  #   - other teams or repos install the shop
   #
   # The chart has its own version and is only published when that changes, not on every app build. The image
   # digest still goes through the deploy PR. To roll out a chart, change targetRevision in the Argo CD Application.
   #
   # To turn it on, remove the leading "# " from every line below, then you need:
-  #   - the chart in examples/platform-aws/charts/api, and that path added to both "paths" lists above
-  #   - an ECR repo "charts/api" with immutable tags, and push + read on it for the api-ci role: today it can
-  #     only push to "apps/api"
+  #   - the chart in charts/shop, and that path added to "paths" above
+  #   - an ECR repo "charts/shop" with immutable tags, and push + read on it for the github-ci role: today it can
+  #     only push to "apps/shop"
   #   - read access to the chart repo for Argo CD, which is separate from the nodes' access to images
 #
 #   # Checks the chart. Credential: none.
@@ -313,9 +342,8 @@ jobs:
 #     defaults:
 #       run:
 #         shell: bash   # turns on pipefail
-#         working-directory: .
 #     env:
-#       CHART: examples/platform-aws/charts/api
+#       CHART: charts/shop
 #     steps:
 #       - name: Checkout with full history
 #         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -334,7 +362,7 @@ jobs:
 #       # CRDs like HTTPRoute have no built-in schema and are skipped
 #       - name: Render and check against the Kubernetes schemas
 #         run: |
-#           helm template api "$CHART" |
+#           helm template shop "$CHART" |
 #             docker run --rm -i ghcr.io/yannh/kubeconform:v0.6.7 -strict -summary -ignore-missing-schemas
 #
 #   # Pushes the chart as an OCI artifact, if this version isn't there yet. Main only.
@@ -350,31 +378,30 @@ jobs:
 #     defaults:
 #       run:
 #         shell: bash
-#         working-directory: .
 #     env:
-#       CHART: examples/platform-aws/charts/api
+#       CHART: charts/shop
 #     steps:
 #       - name: Checkout
 #         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 #         with:
 #           persist-credentials: false
-#       - name: Get AWS credentials (OIDC -> assume api-ci)
-#         uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+#       - name: Get AWS credentials (OIDC -> assume github-ci)
+#         uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
 #         with:
 #           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-#           aws-region: ${{ vars.AWS_REGION }}
+#           aws-region: eu-west-1
 #       - name: Log in to ECR
 #         id: ecr
 #         uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47 # v2.2.1
 #       - name: Package and push
 #         env:
-#           REGISTRY: ${{ steps.ecr.outputs.registry }}/charts   # helm adds the chart name: charts/api
+#           REGISTRY: ${{ steps.ecr.outputs.registry }}/charts   # helm adds the chart name: charts/shop
 #         run: |
 #           aws ecr get-login-password | helm registry login "${REGISTRY%%/*}" -u AWS --password-stdin
 #           version=$(awk '/^version:/ {print $2}' "$CHART/Chart.yaml")
-#           if helm show chart "oci://$REGISTRY/api" --version "$version" >/dev/null 2>&1; then
+#           if helm show chart "oci://$REGISTRY/shop" --version "$version" >/dev/null 2>&1; then
 #             echo "chart $version is already published"
 #             exit 0
 #           fi
 #           helm package "$CHART" -d "$RUNNER_TEMP"
-#           helm push "$RUNNER_TEMP/api-$version.tgz" "oci://$REGISTRY"
+#           helm push "$RUNNER_TEMP/shop-$version.tgz" "oci://$REGISTRY"

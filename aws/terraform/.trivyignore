@@ -1,0 +1,9 @@
+# Trivy findings that are on purpose, so its check in CI can fail on the rest.
+
+# S3 and CloudTrail use the key AWS manages. An own KMS key costs more and protects from little else.
+AWS-0015
+AWS-0132
+
+# The EKS endpoint is public, but only for kubectl_cidrs, which can't be 0.0.0.0/0, and IAM checks every call.
+AWS-0040
+AWS-0041

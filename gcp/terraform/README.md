@@ -5,7 +5,7 @@ The [GCP diagrams](../) as code, for a made-up company `acme`: a GKE platform wi
 | Folder | What it is | Diagram |
 |---|---|---|
 | `org/` | projects, org policies, people, audit log | Projects, IAM |
-| `ci/` | image registry, GitHub login without keys | CICD, IAM |
+| `ci/` | image registry, GitHub login without keys, for images and for Terraform | CICD, IAM |
 | `kms/dev`, `kms/prod` | the key for Kubernetes Secrets, never destroyed | Secrets |
 | `billing/` | budget alerts | |
 | `envs/dev`, `envs/prod` | one per env, only sizes and names | |
@@ -45,5 +45,16 @@ If an operator like CloudNativePG times out on its webhook, set `control_plane_c
 ```bash
 gcloud compute firewall-rules list --project=acme-dev --filter="name~^gke-.*-master$" --format='value(sourceRanges.list())'
 ```
+
+## Pipelines
+
+[`../ci`](../ci) has the GitHub Actions workflows, to copy into `.github/workflows/` of the repo they are for. What each needs is at the top of the file.
+
+| File | Repo | What it does |
+|---|---|---|
+| `app.yaml` | `acme/shop` | tests, builds the image once, pushes, signs, writes it to dev and opens a PR for prod |
+| `terraform.yaml`, `terraform-env.yaml` | `acme/infra`, this folder as its root | plans on a PR, applies dev on merge, then prod after approval |
+
+Apply `ci/`, `billing/` and `kms/` by hand. `ci/` holds the identities the pipelines use. `acme-tfstate` needs uniform bucket-level access, or they can't be limited to one env's state.
 
 Left out: Cloud Interconnect (a physical line) and the Shared VPC.
