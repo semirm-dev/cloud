@@ -80,6 +80,32 @@ NSG is the guard with the list of rules, ASG is the badge the rules refer to.
 - Front Door -> global HTTP/HTTPS at Microsoft's edge, can use WAF
 - NSG on the Application Gateway subnet must allow 65200-65535 from `GatewayManager`
 
+## Load Balancer on AKS
+
+- Application Gateway for Containers (AGC) -> HTTP/HTTPS, straight to pod IPs, made for AKS (AWS: ALB in ip mode)
+- its ALB Controller runs as pods in the cluster, you install it, reads Ingress and Gateway API, not the same as AWS ALB
+- AGC works with CNI and CNI Overlay, not kubenet, with Overlay its subnet must be a /24
+- AGIC -> older controller, sets up a normal Application Gateway from Ingress, also straight to pod IPs
+- Service type LoadBalancer -> Azure Load Balancer, TCP/UDP, public by default, annotation makes it internal
+
+No instance or ip switch like on AWS, the load balancer you pick decides:
+
+| | Azure Load Balancer | AGC, AGIC |
+|---|---|---|
+| layer | 4 | 7 |
+| path | node -> pod | pod directly |
+| who picks pod | node (kube-proxy or Cilium) | load balancer |
+| AWS | close to instance mode | ip mode |
+
+- Azure Load Balancer hides the client IP by default, `externalTrafficPolicy: Local` keeps it
+- 502 during rollout -> preStop sleep, so old pods finish their requests
+
+Setups:
+
+- A: AGC -> pods, no proxy to run, can use WAF, default for AKS only
+- B: Azure Load Balancer -> Traefik -> pods, same on every cloud and bare metal, one load balancer for all apps, you run the proxy
+- C: Application Gateway -> Traefik -> pods, only if you need WAF together with Traefik, two L7 proxies to pay for and debug
+
 ## VNet peering
 
 - one to one connection between VNets, works across regions

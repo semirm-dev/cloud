@@ -75,6 +75,36 @@ Firewall rule is the guard with the list, network tag is the badge the rules ref
 - Network Load Balancer -> TCP/UDP (AWS: NLB)
 - health checks come from 130.211.0.0/22 and 35.191.0.0/16 for most types, a firewall rule must allow them
 
+## Load Balancer on GKE
+
+- GKE's own controller is built in and run by Google, nothing to install (AWS: you install it)
+- Ingress -> Application Load Balancer, class is the annotation `kubernetes.io/ingress.class`: `gce` (external) or `gce-internal`, `ingressClassName` does not work for it
+- Gateway API -> same, `GatewayClass` picks the load balancer type
+- Service type LoadBalancer -> passthrough Network Load Balancer, TCP/UDP, external by default, annotation makes it internal
+
+Two modes for the Application Load Balancer:
+
+| | Instance group | NEG (container-native) |
+|---|---|---|
+| path | node:NodePort -> pod | pod directly |
+| service type | NodePort | ClusterIP is enough |
+| who picks pod | node (kube-proxy or Dataplane V2) | load balancer |
+| health check | node | pod |
+| AWS | instance mode | ip mode |
+
+- NEG (network endpoint group) -> list of pod IPs and ports, use it, needs a VPC-native cluster
+- set on the Service, not the Ingress: `cloud.google.com/neg: '{"ingress": true}'`
+- added automatically on VPC-native clusters, but not with Shared VPC or GKE Network Policy, add it yourself there
+- firewall must allow the health check ranges to the pod port, GKE creates the rule, with Shared VPC it may lack permission in the host project
+- passthrough Network Load Balancer sends to nodes, `externalTrafficPolicy: Local` keeps the client IP, `Cluster` (default) hides it
+- 502 during rollout -> preStop sleep, so old pods finish their requests
+
+Setups:
+
+- A: Application Load Balancer -> pods, no proxy to run, can use Cloud Armor, default for GKE only
+- B: Network Load Balancer -> Traefik -> pods, same on every cloud and bare metal, one load balancer for all apps, you run the proxy
+- C: Application Load Balancer -> Traefik -> pods, only if you need Cloud Armor together with Traefik, two L7 proxies to pay for and debug
+
 ## VPC peering
 
 - one to one connection between VPCs, subnet ranges must not overlap

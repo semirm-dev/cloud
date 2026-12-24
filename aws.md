@@ -94,6 +94,39 @@ Types:
   - attach an SG when creating it, can not be added later if created without one
 - GWLB -> all IP traffic, sends it through firewall appliances, rarely needed
 
+## Load Balancer on EKS
+
+- AWS Load Balancer Controller runs as pods in the cluster, you install it, it needs an IAM role
+- it only configures AWS, user traffic does not pass through it
+- Ingress with class alb -> ALB, one target group per service, share one ALB with the group.name annotation
+- Service type LoadBalancer with class service.k8s.aws/nlb -> NLB, internal by default
+
+Target type, same two modes for ALB and NLB:
+
+|                | instance (default)            | ip                        |
+| -------------- | ----------------------------- | ------------------------- |
+| path           | node:NodePort -> pod          | pod directly              |
+| service type   | NodePort or LoadBalancer      | ClusterIP is enough (ALB) |
+| who picks pod  | kube-proxy                    | load balancer             |
+| health check   | node                          | pod                       |
+| SG must allow  | NodePort (30000-32767)        | pod port                  |
+| targets change | when nodes change             | when pods change          |
+
+- use ip with the VPC CNI, pods have real VPC IPs there, Fargate works only with ip
+- ip and 502 during rollout -> pod readiness gate (label on the namespace) for new pods, preStop sleep for old ones
+- NLB hides the client IP in ip mode (TCP, TLS), turn on client IP preservation or proxy protocol v2 (on both sides)
+- NLB cross-zone is off by default, run targets in every AZ
+
+Ingress is only a rule, ingressClassName picks who reads it: alb -> controller sets up an ALB, traefik -> Traefik updates its own routes.
+
+Setups:
+
+- A: ALB -> pods, no proxy to run, WAF and ACM included, default for EKS only
+- B: NLB -> Traefik -> pods, same on every cloud and bare metal, one NLB for all apps, you run the proxy
+- C: ALB -> Traefik -> pods, only if you need WAF or ACM together with Traefik, two L7 proxies to pay for and debug
+
+Traefik is an L7 load balancer too, but it runs as pods, so it needs an NLB in front for a stable public address.
+
 ## VPC peering
 
 - connection between VPCs
