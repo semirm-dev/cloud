@@ -162,6 +162,55 @@ Access:
 - limit who can read secrets with IAM, per secret name
 - CloudTrail logs who read or changed a secret
 
+## Databases
+
+- RDS, or CloudNativePG if you run it in the cluster yourself, see AWS Databases.svg
+- the app only writes to the primary, the database copies the data itself
+- first full copy is made for you, after that only changes are sent
+
+Does the primary wait for the copy:
+
+| Copy | Waits? | If the primary dies |
+|---|---|---|
+| standby, another zone | yes, both have the write before it is confirmed | nothing confirmed is lost, back in 1 to 2 minutes |
+| read replica, same region | no | last writes can be lost |
+| replica, another region | no, too far, every write would get slower | last seconds or minutes can be lost, promote it by hand and point the app at it |
+| CloudNativePG replica | not by default, you can turn it on | last writes can be lost, a replica takes over by itself |
+
+- standby (Multi-AZ) takes no reads, a read replica does
+- a copy is not a backup, a deleted table is deleted on every copy too
+- restore from a backup goes to a new database, then point the app at it
+- turn on deletion protection and keep a final snapshot, automatic backups go away with the database unless you choose to keep them
+
+Turn it on, Terraform:
+
+```hcl
+# standby, on the primary
+multi_az                = true
+backup_retention_period = 30 # replicas need backups on
+
+# read replica, a second aws_db_instance
+replicate_source_db = aws_db_instance.main.identifier
+
+# replica in another region, also a second aws_db_instance
+region              = "eu-west-1"
+replicate_source_db = aws_db_instance.main.arn # the ARN here, not the name
+kms_key_id          = var.kms_key_arn_region2  # a key in that region, if the primary is encrypted
+```
+
+In the cluster, CloudNativePG:
+
+```yaml
+spec:
+  instances: 3 # one primary, two replicas
+  postgresql:
+    synchronous: # optional, a write waits for one replica too
+      method: any
+      number: 1
+```
+
+- with `synchronous`, writes stop when no replica is up, `dataDurability: preferred` keeps them going but can lose data
+
 ## VPC peering
 
 - connection between VPCs

@@ -140,6 +140,61 @@ Access:
 - limit who can read with the `Key Vault Secrets User` role, `Key Vault Secrets Officer` can also change them
 - reads are not logged by default, add a diagnostic setting on the Key Vault
 
+## Databases
+
+- PostgreSQL Flexible Server, or CloudNativePG if you run it in the cluster yourself, see Azure Databases.svg
+- the app only writes to the primary, the database copies the data itself
+- first full copy is made for you, after that only changes are sent
+
+Does the primary wait for the copy:
+
+| Copy | Waits? | If the primary dies |
+|---|---|---|
+| standby, another zone | yes, both have the write before it is confirmed | nothing confirmed is lost, back in 1 to 2 minutes |
+| read replica, same region | no | last writes can be lost |
+| replica, another region | no, too far, every write would get slower | last seconds or minutes can be lost, promote it by hand |
+| CloudNativePG replica | not by default, you can turn it on | last writes can be lost, a replica takes over by itself |
+
+- standby (zone-redundant high availability) takes no reads, a read replica does (AWS: Multi-AZ and read replica)
+- a copy is not a backup, a deleted table is deleted on every copy too
+- restore from a backup goes to a new database, then point the app at it
+- virtual endpoint -> a name that follows the promoted replica, so the app keeps its settings
+- put a CanNotDelete lock on the server, backups go away with it
+
+Turn it on, Terraform:
+
+```hcl
+# standby, on the primary
+zone = "1"
+high_availability {
+  mode                      = "ZoneRedundant"
+  standby_availability_zone = "2"
+}
+
+# replica, a second azurerm_postgresql_flexible_server
+create_mode      = "Replica"
+source_server_id = azurerm_postgresql_flexible_server.main.id
+location         = "northeurope" # same region or another one
+
+# one name for both, azurerm_postgresql_flexible_server_virtual_endpoint
+type              = "ReadWrite"
+source_server_id  = azurerm_postgresql_flexible_server.main.id
+replica_server_id = azurerm_postgresql_flexible_server.replica.id
+```
+
+In the cluster, CloudNativePG:
+
+```yaml
+spec:
+  instances: 3 # one primary, two replicas
+  postgresql:
+    synchronous: # optional, a write waits for one replica too
+      method: any
+      number: 1
+```
+
+- with `synchronous`, writes stop when no replica is up, `dataDurability: preferred` keeps them going but can lose data
+
 ## VNet peering
 
 - one to one connection between VNets, works across regions

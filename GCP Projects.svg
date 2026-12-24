@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1430" viewBox="0 0 2200 1430" font-family="'Segoe UI',Inter,'Noto Sans','DejaVu Sans',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<rect width="2200" height="1430" fill="#fff"/>
+<text x="40" y="118" font-size="26" font-weight="700" text-anchor="start" fill="#1e293b">A: One project per environment</text>
+<text x="40" y="148" font-size="19" font-weight="400" text-anchor="start" fill="#64748b">dev can not touch prod</text>
+<rect x="40" y="180" width="494" height="820" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 6"/>
+<text x="58" y="211" font-size="22" font-weight="700" text-anchor="start" fill="#64748b">Google Cloud organization</text>
+<text x="553" y="118" font-size="26" font-weight="700" text-anchor="start" fill="#1e293b">B: Plus a shared network</text>
+<text x="553" y="148" font-size="19" font-weight="400" text-anchor="start" fill="#64748b">one team runs the network</text>
+<rect x="553" y="180" width="494" height="820" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 6"/>
+<text x="571" y="211" font-size="22" font-weight="700" text-anchor="start" fill="#64748b">Google Cloud organization</text>
+<text x="1066" y="118" font-size="26" font-weight="700" text-anchor="start" fill="#1e293b">C: One project for everything</text>
+<text x="1066" y="148" font-size="19" font-weight="400" text-anchor="start" fill="#64748b">simple, but nothing is really apart</text>
+<rect x="1066" y="180" width="494" height="820" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 6"/>
+<text x="1084" y="211" font-size="22" font-weight="700" text-anchor="start" fill="#64748b">Google Cloud organization</text>
+<rect x="58" y="918" width="458" height="60" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="68.0" y="931.0" width="34" height="34" rx="8.5" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(85 948) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="7"/><path d="M-13 14c0-16 26-16 26 0z"/></g>
+<text x="110" y="944" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">People: Google groups</text>
+<text x="110" y="966" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">one login, a different role in each place</text>
+<rect x="571" y="918" width="458" height="60" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="581.0" y="931.0" width="34" height="34" rx="8.5" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(598 948) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="7"/><path d="M-13 14c0-16 26-16 26 0z"/></g>
+<text x="623" y="944" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">People: Google groups</text>
+<text x="623" y="966" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">one login, a different role in each place</text>
+<rect x="1084" y="918" width="458" height="60" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="1094.0" y="931.0" width="34" height="34" rx="8.5" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1111 948) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="7"/><path d="M-13 14c0-16 26-16 26 0z"/></g>
+<text x="1136" y="944" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">People: Google groups</text>
+<text x="1136" y="966" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">one login, a different role in each place</text>
+<path d="M169 296V426" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M405 296V426" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="58" y="232" width="458" height="64" rx="12" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<rect x="69.0" y="241.0" width="46" height="46" rx="11.5" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(92 264) scale(0.828)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-8l14-7 14 7v16l-14 7-14-7zM-14-8l14 7 14-7M0-1v16"/></g>
+<text x="122" y="259" font-size="20" font-weight="700" text-anchor="start" fill="#fff">ops project</text>
+<text x="122" y="283" font-size="17" font-weight="400" text-anchor="start" fill="#fff">Terraform state and images</text>
+<rect x="220.0" y="346" width="134" height="30" rx="7" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="287.0" y="367" font-size="17" font-weight="700" text-anchor="middle" fill="#7c3aed">same images</text>
+<rect x="58" y="428" width="222" height="290" rx="18" fill="#fff" stroke="#94a3b8" stroke-width="2" stroke-dasharray=""/>
+<text x="76" y="459" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">dev project</text>
+<rect x="70" y="478" width="198" height="226" rx="18" fill="#fff6e0" stroke="#e8a33d" stroke-width="2.5" stroke-dasharray=""/>
+<text x="88" y="509" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">own VPC</text>
+<rect x="80" y="530" width="178" height="60" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="90.0" y="543.0" width="34" height="34" rx="8.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(107 560) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="132" y="556" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">GKE</text>
+<text x="132" y="578" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">cluster</text>
+<rect x="80" y="602" width="178" height="60" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="90.0" y="615.0" width="34" height="34" rx="8.5" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(107 632) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="132" y="628" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Cloud SQL</text>
+<text x="132" y="650" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">database</text>
+<rect x="294" y="428" width="222" height="290" rx="18" fill="#fff" stroke="#94a3b8" stroke-width="2" stroke-dasharray=""/>
+<text x="312" y="459" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">prod project</text>
+<rect x="306" y="478" width="198" height="226" rx="18" fill="#fff6e0" stroke="#e8a33d" stroke-width="2.5" stroke-dasharray=""/>
+<text x="324" y="509" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">own VPC</text>
+<rect x="316" y="530" width="178" height="60" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="326.0" y="543.0" width="34" height="34" rx="8.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(343 560) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="368" y="556" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">GKE</text>
+<text x="368" y="578" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">cluster</text>
+<rect x="316" y="602" width="178" height="60" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="326.0" y="615.0" width="34" height="34" rx="8.5" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(343 632) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="368" y="628" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Cloud SQL</text>
+<text x="368" y="650" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">database</text>
+<text x="287.0" y="776" font-size="18" font-weight="700" text-anchor="middle" fill="#64748b">Org policies set limits on all of them</text>
+<text x="287.0" y="802" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">one project hacked or broken: the other is fine</text>
+<path d="M682 296V426" fill="none" stroke="#e8710a" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M918 296V426" fill="none" stroke="#e8710a" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="571" y="232" width="458" height="64" rx="12" fill="#e8710a" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<rect x="582.0" y="241.0" width="46" height="46" rx="11.5" fill="#e8710a" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(605 264) scale(0.828)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-6" y="-15" width="12" height="9" rx="2"/><rect x="-16" y="6" width="12" height="9" rx="2"/><rect x="4" y="6" width="12" height="9" rx="2"/><path d="M0-6V0M-10 6V0H10V6"/></g>
+<text x="635" y="259" font-size="20" font-weight="700" text-anchor="start" fill="#fff">network project</text>
+<text x="635" y="283" font-size="17" font-weight="400" text-anchor="start" fill="#fff">owns the VPC, routes and VPN</text>
+<rect x="735.7890625" y="346" width="128.421875" height="30" rx="7" fill="#fff" stroke="#e8710a" stroke-width="2" stroke-dasharray=""/>
+<text x="800.0" y="367" font-size="17" font-weight="700" text-anchor="middle" fill="#e8710a">Shared VPC</text>
+<rect x="571" y="428" width="222" height="290" rx="18" fill="#fff" stroke="#94a3b8" stroke-width="2" stroke-dasharray=""/>
+<text x="589" y="459" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">dev project</text>
+<rect x="583" y="478" width="198" height="226" rx="18" fill="#fff6e0" stroke="#e8a33d" stroke-width="2.5" stroke-dasharray=""/>
+<text x="601" y="509" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">shared subnets</text>
+<rect x="593" y="530" width="178" height="60" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="603.0" y="543.0" width="34" height="34" rx="8.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(620 560) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="645" y="556" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">GKE</text>
+<text x="645" y="578" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">cluster</text>
+<rect x="593" y="602" width="178" height="60" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="603.0" y="615.0" width="34" height="34" rx="8.5" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(620 632) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="645" y="628" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Cloud SQL</text>
+<text x="645" y="650" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">database</text>
+<rect x="807" y="428" width="222" height="290" rx="18" fill="#fff" stroke="#94a3b8" stroke-width="2" stroke-dasharray=""/>
+<text x="825" y="459" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">prod project</text>
+<rect x="819" y="478" width="198" height="226" rx="18" fill="#fff6e0" stroke="#e8a33d" stroke-width="2.5" stroke-dasharray=""/>
+<text x="837" y="509" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">shared subnets</text>
+<rect x="829" y="530" width="178" height="60" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="839.0" y="543.0" width="34" height="34" rx="8.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(856 560) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="881" y="556" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">GKE</text>
+<text x="881" y="578" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">cluster</text>
+<rect x="829" y="602" width="178" height="60" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="839.0" y="615.0" width="34" height="34" rx="8.5" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(856 632) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="881" y="628" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Cloud SQL</text>
+<text x="881" y="650" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">database</text>
+<text x="800.0" y="776" font-size="18" font-weight="700" text-anchor="middle" fill="#64748b">the ops project from A is still there, not drawn</text>
+<text x="800.0" y="802" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">app teams can not change routes or VPN</text>
+<rect x="1084" y="232" width="458" height="486" rx="18" fill="#fff" stroke="#94a3b8" stroke-width="2" stroke-dasharray=""/>
+<text x="1102" y="263" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">One project</text>
+<text x="1102" y="292" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">one bill, one set of quotas,</text>
+<text x="1102" y="318" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">admins can reach everything in it</text>
+<rect x="1098" y="428" width="208" height="220" rx="18" fill="#fff6e0" stroke="#e8a33d" stroke-width="2.5" stroke-dasharray=""/>
+<text x="1116" y="459" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">dev VPC</text>
+<rect x="1110" y="484" width="184" height="60" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="1120.0" y="497.0" width="34" height="34" rx="8.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1137 514) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="1162" y="510" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">GKE</text>
+<text x="1162" y="532" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">cluster</text>
+<rect x="1110" y="556" width="184" height="60" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="1120.0" y="569.0" width="34" height="34" rx="8.5" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1137 586) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="1162" y="582" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Cloud SQL</text>
+<text x="1162" y="604" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">database</text>
+<rect x="1320" y="428" width="208" height="220" rx="18" fill="#fff6e0" stroke="#e8a33d" stroke-width="2.5" stroke-dasharray=""/>
+<text x="1338" y="459" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">prod VPC</text>
+<rect x="1332" y="484" width="184" height="60" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="1342.0" y="497.0" width="34" height="34" rx="8.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1359 514) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="1384" y="510" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">GKE</text>
+<text x="1384" y="532" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">cluster</text>
+<rect x="1332" y="556" width="184" height="60" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="1342.0" y="569.0" width="34" height="34" rx="8.5" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1359 586) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="1384" y="582" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Cloud SQL</text>
+<text x="1384" y="604" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">database</text>
+<text x="1313.0" y="700" font-size="17" font-weight="700" text-anchor="middle" fill="#64748b">separate networks, same admins</text>
+<text x="1313.0" y="776" font-size="18" font-weight="700" text-anchor="middle" fill="#64748b">a wrong command can hit prod</text>
+<text x="1313.0" y="802" font-size="17" font-weight="400" text-anchor="middle" fill="#64748b">only names, tags and roles keep them apart</text>
+<rect x="40" y="1028" width="494" height="252" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58" y="1048" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="75" y="1071" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="104" y="1064" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Create the ops project first</text>
+<text x="104" y="1088" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">It holds the Terraform state and the images.</text>
+<rect x="58" y="1106" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="75" y="1129" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="104" y="1122" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Create one project for dev, one for prod</text>
+<text x="104" y="1146" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">The same Terraform module builds both.</text>
+<rect x="58" y="1164" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="75" y="1187" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="104" y="1180" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Give people access per environment</text>
+<text x="104" y="1204" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">Everyone on dev, a few on prod.</text>
+<path d="M58 1228H516" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="58" y="1260" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
+<text x="168" y="1260" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">you have production, the default</text>
+<rect x="553" y="1028" width="494" height="252" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="571" y="1048" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="588" y="1071" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="617" y="1064" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Do A first, then add a network project</text>
+<text x="617" y="1088" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">The network team owns it.</text>
+<rect x="571" y="1106" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="588" y="1129" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="617" y="1122" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Attach each project to the Shared VPC</text>
+<text x="617" y="1146" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">They become service projects.</text>
+<rect x="571" y="1164" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="588" y="1187" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="617" y="1180" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Connect the office once</text>
+<text x="617" y="1204" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">VPN ends in the network project, not in each one.</text>
+<path d="M571 1228H1029" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="571" y="1260" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
+<text x="681" y="1260" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">you have many teams or an office VPN</text>
+<rect x="1066" y="1028" width="494" height="252" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1084" y="1048" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="1101" y="1071" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="1130" y="1064" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Create one project</text>
+<text x="1130" y="1088" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">With one VPC for dev and one for prod.</text>
+<rect x="1084" y="1106" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="1101" y="1129" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="1130" y="1122" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Tag everything with its environment</text>
+<text x="1130" y="1146" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">Or you can not tell costs apart.</text>
+<rect x="1084" y="1164" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="1101" y="1187" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="1130" y="1180" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Going live? Move prod out, see A</text>
+<text x="1130" y="1204" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">Later means moving data, so do it early.</text>
+<path d="M1084 1228H1542" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="1084" y="1260" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
+<text x="1194" y="1260" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">you are learning or trying things out</text>
+<text x="40" y="58" font-size="43" font-weight="700" text-anchor="start" fill="#1e293b">GCP projects: three common ways to keep dev and prod apart</text>
+<rect x="1580" y="80" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="100.0" width="48" height="48" rx="12.0" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 124) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 9h27a8 8 0 0 0 1-16 11 11 0 0 0-21-3A9.500 9.500 0 0 0-14 9z"/></g>
+<text x="1664" y="132" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Organization and folders</text>
+<text x="1604" y="176" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Holds</text>
+<text x="1732" y="176" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">all projects</text>
+<text x="1604" y="203" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Groups them</text>
+<text x="1732" y="203" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">in folders, like prod and test</text>
+<text x="1604" y="230" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Access on a folder reaches every project inside it.</text>
+<text x="1604" y="254" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Bills go to a billing account, linked to each project.</text>
+<rect x="1580" y="282" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="302.0" width="48" height="48" rx="12.0" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 326) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-8l14-7 14 7v16l-14 7-14-7zM-14-8l14 7 14-7M0-1v16"/></g>
+<text x="1664" y="334" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">ops project</text>
+<text x="1604" y="378" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Holds</text>
+<text x="1732" y="378" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Terraform state and images</text>
+<text x="1604" y="405" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Used by</text>
+<text x="1732" y="405" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">every project</text>
+<text x="1604" y="432" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Prod runs the same image you tried on dev.</text>
+<text x="1604" y="456" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">It is not part of dev or prod, so deleting dev is safe.</text>
+<rect x="1580" y="484" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="504.0" width="48" height="48" rx="12.0" fill="#e8710a" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 528) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-6" y="-15" width="12" height="9" rx="2"/><rect x="-16" y="6" width="12" height="9" rx="2"/><rect x="4" y="6" width="12" height="9" rx="2"/><path d="M0-6V0M-10 6V0H10V6"/></g>
+<text x="1664" y="536" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Shared VPC</text>
+<text x="1604" y="580" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Used in</text>
+<text x="1732" y="580" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">B</text>
+<text x="1604" y="607" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Owned by</text>
+<text x="1732" y="607" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">the host project</text>
+<text x="1604" y="634" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">The other projects put clusters and VMs in its subnets.</text>
+<text x="1604" y="658" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Needs an organization, a lone project can not do it.</text>
+<rect x="1580" y="686" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="706.0" width="48" height="48" rx="12.0" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 730) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="7"/><path d="M-13 14c0-16 26-16 26 0z"/></g>
+<text x="1664" y="738" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Google groups</text>
+<text x="1604" y="782" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Used by</text>
+<text x="1732" y="782" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">people, not apps</text>
+<text x="1604" y="809" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Gives</text>
+<text x="1732" y="809" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">a role for each environment</text>
+<text x="1604" y="836" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">One login for everything, and one place to remove</text>
+<text x="1604" y="860" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">someone who leaves. Always with MFA.</text>
+<rect x="1580" y="888" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="908.0" width="48" height="48" rx="12.0" fill="#c81e1e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 932) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><circle cy="0" r="7.500"/><path d="M-7 0h14M0-7c-4 4-4 10 0 14M0-7c4 4 4 10 0 14"/></g>
+<text x="1664" y="940" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Organization policy</text>
+<text x="1604" y="984" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Says</text>
+<text x="1732" y="984" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">what nobody may do</text>
+<text x="1604" y="1011" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Example</text>
+<text x="1732" y="1011" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">only use regions in Europe</text>
+<text x="1604" y="1038" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Set at the top, so admins of one project can not undo it.</text>
+<text x="1604" y="1062" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">It only sets limits, it never gives access.</text>
+<rect x="1580" y="1090" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="1110.0" width="48" height="48" rx="12.0" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 1134) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-7" cy="0" r="7"/><path d="M0 0h16M10 0v7M16 0v6"/></g>
+<text x="1664" y="1142" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">From one project to another</text>
+<text x="1604" y="1186" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">An app</text>
+<text x="1732" y="1186" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">gets a role there</text>
+<text x="1604" y="1213" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Needs</text>
+<text x="1732" y="1213" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">no keys and no passwords</text>
+<text x="1604" y="1240" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Give the role straight to their service account, on</text>
+<text x="1604" y="1264" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">the one resource. No role to assume, unlike AWS.</text>
+<path d="M40 1318H86" fill="none" stroke="#2f5fd0" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="98" y="1325" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">images</text>
+<path d="M208.125 1318H254.125" fill="none" stroke="#e8710a" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="266.125" y="1325" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">the shared network</text>
+<text x="40" y="1364" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">The project is the strongest wall you get. Roles, quotas and bills are separate, so a mistake or a stolen login stays on one side of it.</text>
+<text x="40" y="1400" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">Turn on logging for all of them from day one (audit logs, sent to one project). Cloud SQL really runs in a network of Google, connected to your VPC. It is drawn inside to keep it simple.</text>
+</svg>

@@ -1,0 +1,339 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1430" viewBox="0 0 2200 1430" font-family="'Segoe UI',Inter,'Noto Sans','DejaVu Sans',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<rect width="2200" height="1430" fill="#fff"/>
+<text x="40" y="118" font-size="26" font-weight="700" text-anchor="start" fill="#1e293b">A: Argo CD, a folder per env</text>
+<text x="40" y="148" font-size="19" font-weight="400" text-anchor="start" fill="#64748b">Git decides what runs</text>
+<rect x="40" y="180" width="494" height="284" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 6"/>
+<text x="58" y="211" font-size="22" font-weight="700" text-anchor="start" fill="#64748b">GitHub repository</text>
+<rect x="40" y="664" width="237" height="336" rx="18" fill="#e4ebfd" stroke="#7c9ae0" stroke-width="2" stroke-dasharray=""/>
+<text x="58" y="695" font-size="22" font-weight="700" text-anchor="start" fill="#1e293b"></text>
+<text x="112" y="695" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">GKE: dev</text>
+<rect x="297" y="664" width="237" height="336" rx="18" fill="#e4ebfd" stroke="#7c9ae0" stroke-width="2" stroke-dasharray=""/>
+<text x="315" y="695" font-size="22" font-weight="700" text-anchor="start" fill="#1e293b"></text>
+<text x="315" y="695" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">GKE: prod</text>
+<path d="M98 292V386" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M476 292V386" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M287.0 292V530" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="60" y="228" width="454" height="64" rx="12" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<rect x="71.0" y="237.0" width="46" height="46" rx="11.5" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(94 260) scale(0.828)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-3a13 13 0 0 1 24-4M13 3a13 13 0 0 1-24 4M12-15v8h-8M-12 15v-8h8"/></g>
+<text x="124" y="255" font-size="20" font-weight="700" text-anchor="start" fill="#fff">GitHub Actions</text>
+<text x="124" y="279" font-size="17" font-weight="400" text-anchor="start" fill="#fff">tests, builds once, scans, signs</text>
+<text x="110" y="346" font-size="17" font-weight="700" text-anchor="start" fill="#64748b">commits</text>
+<text x="464" y="346" font-size="17" font-weight="700" text-anchor="end" fill="#64748b">opens a PR</text>
+<rect x="56" y="388" width="210" height="60" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="66.0" y="401.0" width="34" height="34" rx="8.5" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(83 418) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-10-15h13l8 8v22h-21zM3-15v8h8M-5 1h10M-5 7h10"/></g>
+<text x="108" y="414" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">overlays/dev</text>
+<text x="108" y="436" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">CI commits it</text>
+<rect x="308" y="388" width="210" height="60" rx="12" fill="#fff" stroke="#0f766e" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="318.0" y="401.0" width="34" height="34" rx="8.5" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(335 418) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-10-15h13l8 8v22h-21zM3-15v8h8M-5 1h10M-5 7h10"/></g>
+<text x="360" y="414" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">overlays/prod</text>
+<text x="360" y="436" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">you merge the PR</text>
+<path d="M98 448V728" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M476 448V728" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="167.625" y="473" width="238.75" height="30" rx="7" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="287.0" y="494" font-size="17" font-weight="700" text-anchor="middle" fill="#7c3aed">OIDC → Workload Identity</text>
+<rect x="144" y="532" width="286" height="62" rx="12" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<rect x="153.0" y="542.0" width="42" height="42" rx="10.5" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(174 563) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-8l14-7 14 7v16l-14 7-14-7zM-14-8l14 7 14-7M0-1v16"/></g>
+<text x="202" y="558" font-size="18" font-weight="700" text-anchor="start" fill="#fff">Artifact Registry</text>
+<text x="202" y="581" font-size="16" font-weight="400" text-anchor="start" fill="#fff">one image for dev and prod</text>
+<path d="M287.0 594V912" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/>
+<path d="M287.0 912H265" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M287.0 912H309" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="275.0" y="636" font-size="17" font-weight="700" text-anchor="end" fill="#64748b">nodes pull</text>
+<text x="299.0" y="636" font-size="17" font-weight="700" text-anchor="start" fill="#64748b">the image</text>
+<rect x="54" y="730" width="209" height="60" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="64.0" y="743.0" width="34" height="34" rx="8.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(81 760) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-3a13 13 0 0 1 24-4M13 3a13 13 0 0 1-24 4M12-15v8h-8M-12 15v-8h8"/></g>
+<text x="106" y="756" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Argo CD</text>
+<text x="106" y="778" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">reads Git</text>
+<path d="M158 790V850" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="54" y="852" width="209" height="118" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<text x="158.5" y="879" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">App: shop</text>
+<rect x="92.06521739130434" y="893.0" width="42" height="42" rx="10.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(113.06521739130434 914) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="113.06521739130434" y="957" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="182.93478260869566" y="893.0" width="42" height="42" rx="10.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(203.93478260869566 914) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="203.93478260869566" y="957" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="311" y="730" width="209" height="60" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="321.0" y="743.0" width="34" height="34" rx="8.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(338 760) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-3a13 13 0 0 1 24-4M13 3a13 13 0 0 1-24 4M12-15v8h-8M-12 15v-8h8"/></g>
+<text x="363" y="756" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Argo CD</text>
+<text x="363" y="778" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">reads Git</text>
+<path d="M415 790V850" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="311" y="852" width="209" height="118" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<text x="415.5" y="879" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">App: shop</text>
+<rect x="349.0652173913044" y="893.0" width="42" height="42" rx="10.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(370.0652173913044 914) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="370.0652173913044" y="957" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="439.9347826086956" y="893.0" width="42" height="42" rx="10.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(460.9347826086956 914) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="460.9347826086956" y="957" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="40" y="1028" width="494" height="252" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58" y="1048" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="75" y="1071" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="104" y="1064" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Install Argo CD in each cluster</text>
+<text x="104" y="1088" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">Dev follows overlays/dev, prod overlays/prod.</text>
+<rect x="58" y="1106" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="75" y="1129" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="104" y="1122" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Merge your code to main</text>
+<text x="104" y="1146" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">CI builds it, updates dev, opens a PR for prod.</text>
+<rect x="58" y="1164" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="75" y="1187" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="104" y="1180" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Dev is fine? Merge the prod PR</text>
+<text x="104" y="1204" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">To roll back, revert that merge in Git.</text>
+<path d="M58 1228H516" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="58" y="1260" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
+<text x="168" y="1260" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">you start fresh, this is the default</text>
+<text x="553" y="118" font-size="26" font-weight="700" text-anchor="start" fill="#1e293b">B: Argo CD, a branch per env</text>
+<text x="553" y="148" font-size="19" font-weight="400" text-anchor="start" fill="#64748b">every change passes dev first</text>
+<rect x="553" y="180" width="494" height="284" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 6"/>
+<text x="571" y="211" font-size="22" font-weight="700" text-anchor="start" fill="#64748b">GitHub repository</text>
+<rect x="553" y="664" width="237" height="336" rx="18" fill="#e4ebfd" stroke="#7c9ae0" stroke-width="2" stroke-dasharray=""/>
+<text x="571" y="695" font-size="22" font-weight="700" text-anchor="start" fill="#1e293b"></text>
+<text x="625" y="695" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">GKE: dev</text>
+<rect x="810" y="664" width="237" height="336" rx="18" fill="#e4ebfd" stroke="#7c9ae0" stroke-width="2" stroke-dasharray=""/>
+<text x="828" y="695" font-size="22" font-weight="700" text-anchor="start" fill="#1e293b"></text>
+<text x="828" y="695" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">GKE: prod</text>
+<path d="M611 292V386" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M800.0 292V530" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="573" y="228" width="454" height="64" rx="12" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<rect x="584.0" y="237.0" width="46" height="46" rx="11.5" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(607 260) scale(0.828)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-3a13 13 0 0 1 24-4M13 3a13 13 0 0 1-24 4M12-15v8h-8M-12 15v-8h8"/></g>
+<text x="637" y="255" font-size="20" font-weight="700" text-anchor="start" fill="#fff">GitHub Actions</text>
+<text x="637" y="279" font-size="17" font-weight="400" text-anchor="start" fill="#fff">tests, builds once, scans, signs</text>
+<text x="623" y="346" font-size="17" font-weight="700" text-anchor="start" fill="#64748b">opens a PR</text>
+<text x="977" y="346" font-size="17" font-weight="700" text-anchor="end" fill="#64748b"></text>
+<rect x="569" y="388" width="210" height="60" rx="12" fill="#fff" stroke="#0f766e" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="579.0" y="401.0" width="34" height="34" rx="8.5" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(596 418) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-8" cy="-11" r="4"/><circle cx="-8" cy="11" r="4"/><circle cx="10" cy="-5" r="4"/><path d="M-8-7v14M10-1c0 7-18 3-18 8"/></g>
+<text x="621" y="414" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">env/dev</text>
+<text x="621" y="436" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">you merge the PR</text>
+<rect x="821" y="388" width="210" height="60" rx="12" fill="#fff" stroke="#0f766e" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="831.0" y="401.0" width="34" height="34" rx="8.5" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(848 418) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-8" cy="-11" r="4"/><circle cx="-8" cy="11" r="4"/><circle cx="10" cy="-5" r="4"/><path d="M-8-7v14M10-1c0 7-18 3-18 8"/></g>
+<text x="873" y="414" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">env/prod</text>
+<text x="873" y="436" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">you merge env/dev</text>
+<path d="M779 418H819" fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M611 448V728" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M989 448V728" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="680.625" y="473" width="238.75" height="30" rx="7" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="800.0" y="494" font-size="17" font-weight="700" text-anchor="middle" fill="#7c3aed">OIDC → Workload Identity</text>
+<rect x="657" y="532" width="286" height="62" rx="12" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<rect x="666.0" y="542.0" width="42" height="42" rx="10.5" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(687 563) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-8l14-7 14 7v16l-14 7-14-7zM-14-8l14 7 14-7M0-1v16"/></g>
+<text x="715" y="558" font-size="18" font-weight="700" text-anchor="start" fill="#fff">Artifact Registry</text>
+<text x="715" y="581" font-size="16" font-weight="400" text-anchor="start" fill="#fff">one image for dev and prod</text>
+<path d="M800.0 594V912" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/>
+<path d="M800.0 912H778" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M800.0 912H822" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="788.0" y="636" font-size="17" font-weight="700" text-anchor="end" fill="#64748b">nodes pull</text>
+<text x="812.0" y="636" font-size="17" font-weight="700" text-anchor="start" fill="#64748b">the image</text>
+<rect x="567" y="730" width="209" height="60" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="577.0" y="743.0" width="34" height="34" rx="8.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(594 760) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-3a13 13 0 0 1 24-4M13 3a13 13 0 0 1-24 4M12-15v8h-8M-12 15v-8h8"/></g>
+<text x="619" y="756" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Argo CD</text>
+<text x="619" y="778" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">reads Git</text>
+<path d="M671 790V850" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="567" y="852" width="209" height="118" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<text x="671.5" y="879" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">App: shop</text>
+<rect x="605.0652173913044" y="893.0" width="42" height="42" rx="10.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(626.0652173913044 914) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="626.0652173913044" y="957" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="695.9347826086956" y="893.0" width="42" height="42" rx="10.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(716.9347826086956 914) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="716.9347826086956" y="957" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="824" y="730" width="209" height="60" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="834.0" y="743.0" width="34" height="34" rx="8.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(851 760) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-3a13 13 0 0 1 24-4M13 3a13 13 0 0 1-24 4M12-15v8h-8M-12 15v-8h8"/></g>
+<text x="876" y="756" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Argo CD</text>
+<text x="876" y="778" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">reads Git</text>
+<path d="M928 790V850" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="824" y="852" width="209" height="118" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<text x="928.5" y="879" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">App: shop</text>
+<rect x="862.0652173913044" y="893.0" width="42" height="42" rx="10.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(883.0652173913044 914) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="883.0652173913044" y="957" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="952.9347826086956" y="893.0" width="42" height="42" rx="10.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(973.9347826086956 914) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="973.9347826086956" y="957" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="553" y="1028" width="494" height="252" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="571" y="1048" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="588" y="1071" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="617" y="1064" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Install Argo CD in each cluster</text>
+<text x="617" y="1088" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">Dev follows branch env/dev, prod env/prod.</text>
+<rect x="571" y="1106" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="588" y="1129" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="617" y="1122" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Merge the PR that CI opened</text>
+<text x="617" y="1146" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">The new version lands on env/dev.</text>
+<rect x="571" y="1164" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="588" y="1187" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="617" y="1180" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Dev is fine? Merge env/dev into env/prod</text>
+<text x="617" y="1204" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">To roll back, revert that merge on env/prod.</text>
+<path d="M571 1228H1029" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="571" y="1260" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
+<text x="681" y="1260" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">config must be tried on dev first</text>
+<text x="1066" y="118" font-size="26" font-weight="700" text-anchor="start" fill="#1e293b">C: CI deploys directly</text>
+<text x="1066" y="148" font-size="19" font-weight="400" text-anchor="start" fill="#64748b">no Argo CD, CI logs in to the cluster</text>
+<rect x="1066" y="180" width="494" height="284" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 6"/>
+<text x="1084" y="211" font-size="22" font-weight="700" text-anchor="start" fill="#64748b">GitHub repository</text>
+<rect x="1066" y="664" width="237" height="336" rx="18" fill="#e4ebfd" stroke="#7c9ae0" stroke-width="2" stroke-dasharray=""/>
+<text x="1084" y="695" font-size="22" font-weight="700" text-anchor="start" fill="#1e293b"></text>
+<text x="1138" y="695" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">GKE: dev</text>
+<rect x="1323" y="664" width="237" height="336" rx="18" fill="#e4ebfd" stroke="#7c9ae0" stroke-width="2" stroke-dasharray=""/>
+<text x="1341" y="695" font-size="22" font-weight="700" text-anchor="start" fill="#1e293b"></text>
+<text x="1341" y="695" font-size="20" font-weight="700" text-anchor="start" fill="#1e293b">GKE: prod</text>
+<path d="M1124 292V386" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1502 292V386" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1313.0 292V530" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1086" y="228" width="454" height="64" rx="12" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<rect x="1097.0" y="237.0" width="46" height="46" rx="11.5" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1120 260) scale(0.828)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-3a13 13 0 0 1 24-4M13 3a13 13 0 0 1-24 4M12-15v8h-8M-12 15v-8h8"/></g>
+<text x="1150" y="255" font-size="20" font-weight="700" text-anchor="start" fill="#fff">GitHub Actions</text>
+<text x="1150" y="279" font-size="17" font-weight="400" text-anchor="start" fill="#fff">tests, builds once, scans, signs</text>
+<text x="1136" y="346" font-size="17" font-weight="700" text-anchor="start" fill="#64748b">first</text>
+<text x="1490" y="346" font-size="17" font-weight="700" text-anchor="end" fill="#64748b">then</text>
+<rect x="1082" y="388" width="210" height="60" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="1092.0" y="401.0" width="34" height="34" rx="8.5" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1109 418) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-3a13 13 0 0 1 24-4M13 3a13 13 0 0 1-24 4M12-15v8h-8M-12 15v-8h8"/></g>
+<text x="1134" y="414" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Job: dev</text>
+<text x="1134" y="436" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">runs by itself</text>
+<rect x="1334" y="388" width="210" height="60" rx="12" fill="#fff" stroke="#0f766e" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="1344.0" y="401.0" width="34" height="34" rx="8.5" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1361 418) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cy="-8" r="7"/><path d="M-13 14c0-16 26-16 26 0z"/></g>
+<text x="1386" y="414" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Job: prod</text>
+<text x="1386" y="436" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">you approve it</text>
+<path d="M1124 448V728" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1502 448V728" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1193.625" y="473" width="238.75" height="30" rx="7" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="1313.0" y="494" font-size="17" font-weight="700" text-anchor="middle" fill="#7c3aed">OIDC → Workload Identity</text>
+<rect x="1170" y="532" width="286" height="62" rx="12" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<rect x="1179.0" y="542.0" width="42" height="42" rx="10.5" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1200 563) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-8l14-7 14 7v16l-14 7-14-7zM-14-8l14 7 14-7M0-1v16"/></g>
+<text x="1228" y="558" font-size="18" font-weight="700" text-anchor="start" fill="#fff">Artifact Registry</text>
+<text x="1228" y="581" font-size="16" font-weight="400" text-anchor="start" fill="#fff">one image for dev and prod</text>
+<path d="M1313.0 594V912" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round"/>
+<path d="M1313.0 912H1291" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1313.0 912H1335" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1301.0" y="636" font-size="17" font-weight="700" text-anchor="end" fill="#64748b">nodes pull</text>
+<text x="1325.0" y="636" font-size="17" font-weight="700" text-anchor="start" fill="#64748b">the image</text>
+<rect x="1080" y="730" width="209" height="60" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="1090.0" y="743.0" width="34" height="34" rx="8.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1107 760) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 12V4c0-6 5-6 14-6s14-4 14-10M9-8l5-5 5 5M-14 4v-16M-19-8l5-5 5 5"/></g>
+<text x="1132" y="756" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Helm release</text>
+<text x="1132" y="778" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">CI upgrades it</text>
+<path d="M1184 790V850" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1080" y="852" width="209" height="118" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<text x="1184.5" y="879" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">App: shop</text>
+<rect x="1118.0652173913043" y="893.0" width="42" height="42" rx="10.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1139.0652173913043 914) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="1139.0652173913043" y="957" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="1208.9347826086957" y="893.0" width="42" height="42" rx="10.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1229.9347826086957 914) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="1229.9347826086957" y="957" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="1337" y="730" width="209" height="60" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="1347.0" y="743.0" width="34" height="34" rx="8.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1364 760) scale(0.612)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 12V4c0-6 5-6 14-6s14-4 14-10M9-8l5-5 5 5M-14 4v-16M-19-8l5-5 5 5"/></g>
+<text x="1389" y="756" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">Helm release</text>
+<text x="1389" y="778" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">CI upgrades it</text>
+<path d="M1441 790V850" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1337" y="852" width="209" height="118" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<text x="1441.5" y="879" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">App: shop</text>
+<rect x="1375.0652173913043" y="893.0" width="42" height="42" rx="10.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1396.0652173913043 914) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="1396.0652173913043" y="957" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="1465.9347826086957" y="893.0" width="42" height="42" rx="10.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1486.9347826086957 914) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="1486.9347826086957" y="957" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="1066" y="1028" width="494" height="252" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1084" y="1048" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="1101" y="1071" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="1130" y="1064" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Give CI access to each cluster</text>
+<text x="1130" y="1088" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">It needs an IAM role on GKE.</text>
+<rect x="1084" y="1106" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="1101" y="1129" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="1130" y="1122" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Merge your code to main</text>
+<text x="1130" y="1146" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">CI builds it and runs helm upgrade on dev.</text>
+<rect x="1084" y="1164" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="1101" y="1187" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="1130" y="1180" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Dev is fine? Approve the prod job</text>
+<text x="1130" y="1204" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">To roll back, run helm rollback.</text>
+<path d="M1084 1228H1542" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="1084" y="1260" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
+<text x="1194" y="1260" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">you have one small app</text>
+<text x="40" y="58" font-size="43" font-weight="700" text-anchor="start" fill="#1e293b">GCP CI/CD: three common ways to get code to your pods</text>
+<rect x="1580" y="80" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="100.0" width="48" height="48" rx="12.0" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 124) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-8l14-7 14 7v16l-14 7-14-7zM-14-8l14 7 14-7M0-1v16"/></g>
+<text x="1664" y="132" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Artifact Registry</text>
+<text x="1604" y="176" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Lives in</text>
+<text x="1732" y="176" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">the ops project</text>
+<text x="1604" y="203" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Read by</text>
+<text x="1732" y="203" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">the node service account</text>
+<text x="1604" y="230" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Keeps the images and their signatures.</text>
+<text x="1604" y="254" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Turn on immutable tags, so nobody can replace one.</text>
+<rect x="1580" y="282" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="302.0" width="48" height="48" rx="12.0" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 326) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-7" cy="0" r="7"/><path d="M0 0h16M10 0v7M16 0v6"/></g>
+<text x="1664" y="334" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Login without a password</text>
+<text x="1604" y="378" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">CI becomes</text>
+<text x="1732" y="378" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">a service account</text>
+<text x="1604" y="405" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Replaces</text>
+<text x="1732" y="405" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">service account keys in GitHub</text>
+<text x="1604" y="432" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">GitHub proves who it is, access ends after about an hour.</text>
+<text x="1604" y="456" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Uses Workload Identity Federation. Trust only your repo.</text>
+<rect x="1580" y="484" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="504.0" width="48" height="48" rx="12.0" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 528) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-3a13 13 0 0 1 24-4M13 3a13 13 0 0 1-24 4M12-15v8h-8M-12 15v-8h8"/></g>
+<text x="1664" y="536" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Argo CD</text>
+<text x="1604" y="580" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Runs as</text>
+<text x="1732" y="580" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">pods, one set in each cluster</text>
+<text x="1604" y="607" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Checks Git</text>
+<text x="1732" y="607" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">every few minutes</text>
+<text x="1604" y="634" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">CI never needs access to the cluster. A change made by</text>
+<text x="1604" y="658" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">hand on the cluster is put back to what Git says.</text>
+<rect x="1580" y="686" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="706.0" width="48" height="48" rx="12.0" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 730) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-10-15h13l8 8v22h-21zM3-15v8h8M-5 1h10M-5 7h10"/></g>
+<text x="1664" y="738" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Digest</text>
+<text x="1604" y="782" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Looks like</text>
+<text x="1732" y="782" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">shop@sha256:4f1c…</text>
+<text x="1604" y="809" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Used in</text>
+<text x="1732" y="809" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">dev and prod, the same one</text>
+<text x="1604" y="836" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">A tag can move to another image, a digest can not.</text>
+<text x="1604" y="860" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">So prod runs exactly the image you tried on dev.</text>
+<rect x="1580" y="888" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="908.0" width="48" height="48" rx="12.0" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 932) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-17l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19v-10z"/><circle cy="0" r="7.500"/><path d="M-7 0h14M0-7c-4 4-4 10 0 14M0-7c4 4 4 10 0 14"/></g>
+<text x="1664" y="940" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Signature: Cosign and Kyverno</text>
+<text x="1604" y="984" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">CI</text>
+<text x="1732" y="984" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">signs the image</text>
+<text x="1604" y="1011" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">The cluster</text>
+<text x="1732" y="1011" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">refuses images CI did not sign</text>
+<text x="1604" y="1038" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Optional, works with all three. Kyverno runs as pods</text>
+<text x="1604" y="1062" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">and checks the image before it starts.</text>
+<rect x="1580" y="1090" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="1110.0" width="48" height="48" rx="12.0" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 1134) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 9h27a8 8 0 0 0 1-16 11 11 0 0 0-21-3A9.500 9.500 0 0 0-14 9z"/></g>
+<text x="1664" y="1142" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Terraform has its own pipeline</text>
+<text x="1604" y="1186" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pull request</text>
+<text x="1732" y="1186" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">shows the plan</text>
+<text x="1604" y="1213" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Merge</text>
+<text x="1732" y="1213" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">applies dev, then you approve prod</text>
+<text x="1604" y="1240" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Not in the drawing. It makes the cluster and the registry.</text>
+<text x="1604" y="1264" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">There is no rollback, so read the plan for deletes.</text>
+<path d="M40 1318H86" fill="none" stroke="#2f5fd0" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="98" y="1325" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">pushes or deploys</text>
+<path d="M310.1875 1318H356.1875" fill="none" stroke="#64748b" stroke-width="4" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<text x="368.1875" y="1325" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">Argo CD reads this</text>
+<path d="M585.90625 1318H631.90625" fill="none" stroke="#0f766e" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="643.90625" y="1325" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">you merge dev into prod</text>
+<path d="M919.109375 1318H965.109375" fill="none" stroke="#7c3aed" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="977.109375" y="1325" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">the image</text>
+<text x="40" y="1364" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">In all three the image is built once and nobody rebuilds it for prod. In A and B the last step before prod is a pull request, in C it is an approval in GitHub.</text>
+<text x="40" y="1400" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">In A and B the cloud login of CI can only push images. In C it can also change the cluster, so a break-in at CI reaches prod. Examples are in sm-portfolio/examples/cicd.</text>
+</svg>

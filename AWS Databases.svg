@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1430" viewBox="0 0 2200 1430" font-family="'Segoe UI',Inter,'Noto Sans','DejaVu Sans',Arial,sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<rect width="2200" height="1430" fill="#fff"/>
+<text x="40" y="118" font-size="26" font-weight="700" text-anchor="start" fill="#1e293b">A: RDS, two zones</text>
+<text x="40" y="148" font-size="19" font-weight="400" text-anchor="start" fill="#64748b">AWS runs the database</text>
+<text x="553" y="118" font-size="26" font-weight="700" text-anchor="start" fill="#1e293b">B: In the cluster</text>
+<text x="553" y="148" font-size="19" font-weight="400" text-anchor="start" fill="#64748b">you run it, with CloudNativePG</text>
+<text x="1066" y="118" font-size="26" font-weight="700" text-anchor="start" fill="#1e293b">C: RDS, two regions</text>
+<text x="1066" y="148" font-size="19" font-weight="400" text-anchor="start" fill="#64748b">like A, plus a copy far away</text>
+<rect x="40" y="180" width="494" height="190" rx="18" fill="#e4ebfd" stroke="#7c9ae0" stroke-width="2" stroke-dasharray=""/>
+<text x="58" y="211" font-size="22" font-weight="700" text-anchor="start" fill="#1e293b">Your EKS cluster</text>
+<rect x="137" y="226" width="300" height="118" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<text x="287.0" y="253" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">App: shop</text>
+<rect x="211.0" y="267.0" width="42" height="42" rx="10.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(232.0 288) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="232.0" y="331" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="321.0" y="267.0" width="42" height="42" rx="10.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(342.0 288) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="342.0" y="331" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="40" y="440" width="494" height="330" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 6"/>
+<text x="58" y="471" font-size="22" font-weight="700" text-anchor="start" fill="#64748b"></text>
+<text x="516" y="472" font-size="22" font-weight="700" text-anchor="end" fill="#64748b">RDS for PostgreSQL</text>
+<rect x="58" y="494" width="200" height="254" rx="18" fill="#e3f4dc" stroke="#5a9e4b" stroke-width="2" stroke-dasharray=""/>
+<text x="76" y="525" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Zone a</text>
+<rect x="316" y="494" width="200" height="254" rx="18" fill="#e3f4dc" stroke="#5a9e4b" stroke-width="2" stroke-dasharray=""/>
+<text x="334" y="525" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Zone b</text>
+<path d="M158 344V558" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="60.0" y="380" width="308.90625" height="30" rx="7" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="214.453125" y="401" font-size="17" font-weight="700" text-anchor="middle" fill="#7c3aed">app connects to: one fixed address</text>
+<text x="170" y="430" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">DNS name created by RDS</text>
+<path d="M246 616H326" fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="416" y="694" font-size="15" font-weight="400" text-anchor="middle" fill="#64748b">turn it on with</text>
+<text x="416" y="714" font-size="14" font-weight="700" text-anchor="middle" fill="#7c3aed" font-family="Consolas,'DejaVu Sans Mono',monospace">multi_az = true</text>
+<text x="174" y="802" font-size="17" font-weight="700" text-anchor="start" fill="#64748b">a write is done when both have it,</text>
+<text x="174" y="826" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">so the standby is always up to date</text>
+<rect x="70" y="560" width="176" height="112" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="138.0" y="572.0" width="40" height="40" rx="10.0" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(158.0 592) scale(0.720)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="158.0" y="636" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">Primary</text>
+<text x="158.0" y="658" font-size="16" font-weight="400" text-anchor="middle" fill="#64748b">reads and writes</text>
+<rect x="328" y="560" width="176" height="112" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="396.0" y="572.0" width="40" height="40" rx="10.0" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(416.0 592) scale(0.720)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="416.0" y="636" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">Standby</text>
+<text x="416.0" y="658" font-size="16" font-weight="400" text-anchor="middle" fill="#64748b">always up to date</text>
+<path d="M158 672V858" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="60" y="860" width="454" height="64" rx="12" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<rect x="71.0" y="869.0" width="46" height="46" rx="11.5" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(94 892) scale(0.828)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-8l14-7 14 7v16l-14 7-14-7zM-14-8l14 7 14-7M0-1v16"/></g>
+<text x="124" y="887" font-size="20" font-weight="700" text-anchor="start" fill="#fff">Automatic backups</text>
+<text x="124" y="911" font-size="17" font-weight="400" text-anchor="start" fill="#fff">go back to any minute, up to 35 days</text>
+<text x="60" y="960" font-size="17" font-weight="700" text-anchor="start" fill="#64748b">restores to a new database, never over the old one</text>
+<rect x="553" y="180" width="494" height="590" rx="18" fill="#e4ebfd" stroke="#7c9ae0" stroke-width="2" stroke-dasharray=""/>
+<text x="571" y="211" font-size="22" font-weight="700" text-anchor="start" fill="#1e293b">Your EKS cluster</text>
+<rect x="650" y="226" width="300" height="118" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<text x="800.0" y="253" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">App: shop</text>
+<rect x="724.0" y="267.0" width="42" height="42" rx="10.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(745.0 288) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="745.0" y="331" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="834.0" y="267.0" width="42" height="42" rx="10.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(855.0 288) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="855.0" y="331" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<text x="1029" y="470" font-size="17" font-weight="700" text-anchor="end" fill="#64748b">CloudNativePG moves it on failure</text>
+<rect x="567" y="494" width="150" height="254" rx="18" fill="#e3f4dc" stroke="#5a9e4b" stroke-width="2" stroke-dasharray=""/>
+<text x="585" y="525" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Zone a</text>
+<rect x="725" y="494" width="150" height="254" rx="18" fill="#e3f4dc" stroke="#5a9e4b" stroke-width="2" stroke-dasharray=""/>
+<text x="743" y="525" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Zone b</text>
+<rect x="883" y="494" width="150" height="254" rx="18" fill="#e3f4dc" stroke="#5a9e4b" stroke-width="2" stroke-dasharray=""/>
+<text x="901" y="525" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Zone c</text>
+<path d="M683 344V558" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="573.0" y="380" width="262.796875" height="30" rx="7" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="704.3984375" y="401" font-size="17" font-weight="700" text-anchor="middle" fill="#7c3aed">app connects to: shop-db-rw</text>
+<text x="695" y="430" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">Service created by CloudNativePG</text>
+<path d="M706 616H729" fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M637 672V706H963V674" fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="576" y="560" width="132" height="112" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="622.0" y="572.0" width="40" height="40" rx="10.0" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(642.0 592) scale(0.720)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="642.0" y="636" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">Primary</text>
+<text x="642.0" y="658" font-size="16" font-weight="400" text-anchor="middle" fill="#64748b">reads, writes</text>
+<rect x="734" y="560" width="132" height="112" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="780.0" y="572.0" width="40" height="40" rx="10.0" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(800.0 592) scale(0.720)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="800.0" y="636" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">Replica</text>
+<text x="800.0" y="658" font-size="16" font-weight="400" text-anchor="middle" fill="#64748b">can take reads</text>
+<rect x="892" y="560" width="132" height="112" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="938.0" y="572.0" width="40" height="40" rx="10.0" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(958.0 592) scale(0.720)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="958.0" y="636" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">Replica</text>
+<text x="958.0" y="658" font-size="16" font-weight="400" text-anchor="middle" fill="#64748b">can take reads</text>
+<path d="M603 672V858" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="573" y="860" width="454" height="64" rx="12" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<rect x="584.0" y="869.0" width="46" height="46" rx="11.5" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(607 892) scale(0.828)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-8l14-7 14 7v16l-14 7-14-7zM-14-8l14 7 14-7M0-1v16"/></g>
+<text x="637" y="887" font-size="20" font-weight="700" text-anchor="start" fill="#fff">Backups in S3</text>
+<text x="637" y="911" font-size="17" font-weight="400" text-anchor="start" fill="#fff">you set this up, and you test the restore</text>
+<text x="573" y="960" font-size="17" font-weight="700" text-anchor="start" fill="#64748b">data sits on EBS, one disk per pod</text>
+<text x="800.0" y="733" font-size="14" font-weight="700" text-anchor="middle" fill="#7c3aed" font-family="Consolas,'DejaVu Sans Mono',monospace">instances: 3</text>
+<text x="619" y="802" font-size="17" font-weight="700" text-anchor="start" fill="#64748b">a write is done when the primary has it,</text>
+<text x="619" y="826" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">the replicas get it a moment later</text>
+<text x="573" y="986" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">to wait for a replica too, set postgresql.synchronous</text>
+<rect x="1066" y="180" width="494" height="190" rx="18" fill="#e4ebfd" stroke="#7c9ae0" stroke-width="2" stroke-dasharray=""/>
+<text x="1084" y="211" font-size="22" font-weight="700" text-anchor="start" fill="#1e293b">Your EKS cluster, region 1</text>
+<rect x="1163" y="226" width="300" height="118" rx="12" fill="#fff" stroke="#2f5fd0" stroke-width="2.5" stroke-dasharray=""/>
+<text x="1313.0" y="253" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">App: shop</text>
+<rect x="1237.0" y="267.0" width="42" height="42" rx="10.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1258.0 288) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="1258.0" y="331" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="1347.0" y="267.0" width="42" height="42" rx="10.5" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1368.0 288) scale(0.756)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0-16l14 8v16l-14 8-14-8v-16zM-14-8l14 8 14-8M0 0v16"/></g>
+<text x="1368.0" y="331" font-size="17" font-weight="700" text-anchor="middle" fill="#1e293b">Pod</text>
+<rect x="1066" y="440" width="236" height="540" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 6"/>
+<text x="1084" y="471" font-size="20" font-weight="700" text-anchor="start" fill="#64748b">Region 1</text>
+<rect x="1324" y="440" width="236" height="540" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 6"/>
+<text x="1342" y="471" font-size="20" font-weight="700" text-anchor="start" fill="#64748b">Region 2</text>
+<path d="M1184 344V488" fill="none" stroke="#2f5fd0" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1086.0" y="380" width="300.578125" height="30" rx="7" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-dasharray=""/>
+<text x="1236.2890625" y="401" font-size="17" font-weight="700" text-anchor="middle" fill="#7c3aed">app connects to: region 1 address</text>
+<text x="1196" y="430" font-size="16" font-weight="400" text-anchor="start" fill="#64748b">DNS name created by RDS</text>
+<path d="M1272 546H1352" fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1184 602V654" fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1096" y="490" width="176" height="112" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="1164.0" y="502.0" width="40" height="40" rx="10.0" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1184.0 522) scale(0.720)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="1184.0" y="566" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">Primary</text>
+<text x="1184.0" y="588" font-size="16" font-weight="400" text-anchor="middle" fill="#64748b">reads and writes</text>
+<rect x="1096" y="656" width="176" height="112" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="1164.0" y="668.0" width="40" height="40" rx="10.0" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1184.0 688) scale(0.720)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="1184.0" y="732" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">Standby</text>
+<text x="1184.0" y="754" font-size="16" font-weight="400" text-anchor="middle" fill="#64748b">up to date, as in A</text>
+<rect x="1354" y="490" width="176" height="112" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5" stroke-dasharray=""/>
+<rect x="1422.0" y="502.0" width="40" height="40" rx="10.0" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1442.0 522) scale(0.720)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="1442.0" y="566" font-size="18" font-weight="700" text-anchor="middle" fill="#1e293b">Read replica</text>
+<text x="1442.0" y="588" font-size="16" font-weight="400" text-anchor="middle" fill="#64748b">a bit behind</text>
+<text x="1442" y="632" font-size="15" font-weight="400" text-anchor="middle" fill="#64748b">turn it on with</text>
+<text x="1442" y="652" font-size="14" font-weight="700" text-anchor="middle" fill="#7c3aed" font-family="Consolas,'DejaVu Sans Mono',monospace">replicate_source_db</text>
+<text x="1442" y="671" font-size="14" font-weight="700" text-anchor="middle" fill="#7c3aed" font-family="Consolas,'DejaVu Sans Mono',monospace">= primary ARN</text>
+<path d="M1096 546H1088V858" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1292 892H1332" fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1074" y="860" width="220" height="64" rx="12" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<rect x="1085.0" y="869.0" width="46" height="46" rx="11.5" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1108 892) scale(0.828)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-8l14-7 14 7v16l-14 7-14-7zM-14-8l14 7 14-7M0-1v16"/></g>
+<text x="1138" y="887" font-size="20" font-weight="700" text-anchor="start" fill="#fff">Backups</text>
+<text x="1138" y="911" font-size="17" font-weight="400" text-anchor="start" fill="#fff">automatic</text>
+<rect x="1332" y="860" width="220" height="64" rx="12" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<rect x="1343.0" y="869.0" width="46" height="46" rx="11.5" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1366 892) scale(0.828)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-8l14-7 14 7v16l-14 7-14-7zM-14-8l14 7 14-7M0-1v16"/></g>
+<text x="1396" y="887" font-size="20" font-weight="700" text-anchor="start" fill="#fff">Backup copy</text>
+<text x="1396" y="911" font-size="17" font-weight="400" text-anchor="start" fill="#fff">optional</text>
+<text x="1442" y="760" font-size="17" font-weight="700" text-anchor="middle" fill="#64748b">no app here</text>
+<text x="1442" y="784" font-size="17" font-weight="700" text-anchor="middle" fill="#64748b">until you need it</text>
+<rect x="40" y="1028" width="494" height="252" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="58" y="1048" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="75" y="1071" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="104" y="1064" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">A zone fails: standby takes over</text>
+<text x="104" y="1088" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">Usually back in 1 to 2 minutes.</text>
+<rect x="58" y="1106" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="75" y="1129" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="104" y="1122" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Someone deletes a table: restore</text>
+<text x="104" y="1146" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">To a new database, at the minute before it.</text>
+<rect x="58" y="1164" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="75" y="1187" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="104" y="1180" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">The region fails: you wait</text>
+<text x="104" y="1204" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">Or start again from a copy in another region.</text>
+<path d="M58 1228H516" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="58" y="1260" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
+<text x="168" y="1260" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">in doubt, this is the default</text>
+<rect x="553" y="1028" width="494" height="252" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="571" y="1048" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="588" y="1071" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="617" y="1064" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">A zone fails: a replica takes over</text>
+<text x="617" y="1088" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">By itself. The last writes can be lost.</text>
+<rect x="571" y="1106" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="588" y="1129" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="617" y="1122" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Someone deletes a table: restore</text>
+<text x="617" y="1146" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">To a new cluster, from your own backups.</text>
+<rect x="571" y="1164" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="588" y="1187" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="617" y="1180" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">The region fails: you rebuild</text>
+<text x="617" y="1204" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">From S3, if you keep a copy elsewhere.</text>
+<path d="M571 1228H1029" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="571" y="1260" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
+<text x="681" y="1260" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">you need the same on every cloud</text>
+<rect x="1066" y="1028" width="494" height="252" rx="18" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1084" y="1048" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="1101" y="1071" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="1130" y="1064" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">A zone fails: same as in A</text>
+<text x="1130" y="1088" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">The standby takes over by itself.</text>
+<rect x="1084" y="1106" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="1101" y="1129" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="1130" y="1122" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Someone deletes a table: same as in A</text>
+<text x="1130" y="1146" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">The replica does not help, it deletes it too.</text>
+<rect x="1084" y="1164" width="34" height="34" rx="17" fill="#475569" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<text x="1101" y="1187" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="1130" y="1180" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">The region fails: promote the replica</text>
+<text x="1130" y="1204" font-size="17" font-weight="400" text-anchor="start" fill="#64748b">Promote it by hand, point the app at it.</text>
+<path d="M1084 1228H1542" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="1084" y="1260" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Pick it when</text>
+<text x="1194" y="1260" font-size="18" font-weight="700" text-anchor="start" fill="#1e293b">an hour of downtime costs a lot</text>
+<text x="40" y="58" font-size="43" font-weight="700" text-anchor="start" fill="#1e293b">AWS databases: three common setups, and how they fail</text>
+<rect x="1580" y="80" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="100.0" width="48" height="48" rx="12.0" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 124) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="1664" y="132" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Does a write wait for the copy?</text>
+<text x="1604" y="176" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Standby</text>
+<text x="1732" y="176" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">yes, it is done when both have it</text>
+<text x="1604" y="203" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Replica</text>
+<text x="1732" y="203" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">no, it is copied a moment later</text>
+<text x="1604" y="230" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">So a standby loses nothing, a replica can lose the last</text>
+<text x="1604" y="254" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">writes. Another region is too far away to wait for.</text>
+<rect x="1580" y="282" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="302.0" width="48" height="48" rx="12.0" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 326) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-8l14-7 14 7v16l-14 7-14-7zM-14-8l14 7 14-7M0-1v16"/></g>
+<text x="1664" y="334" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Backups</text>
+<text x="1604" y="378" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Protect from</text>
+<text x="1732" y="378" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">mistakes, a standby does not</text>
+<text x="1604" y="405" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Restore to</text>
+<text x="1732" y="405" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">a new database, then switch over</text>
+<text x="1604" y="432" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">It can take minutes or hours, more data takes longer.</text>
+<text x="1604" y="456" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Try a restore now and then, and time it.</text>
+<rect x="1580" y="484" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="504.0" width="48" height="48" rx="12.0" fill="#c81e1e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 528) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-3" width="24" height="18" rx="3"/><path d="M-7-3v-5a7 7 0 0 1 14 0v5M0 4v4"/></g>
+<text x="1664" y="536" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Deletion protection</text>
+<text x="1604" y="580" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Turn on</text>
+<text x="1732" y="580" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">deletion_protection</text>
+<text x="1604" y="607" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">And keep</text>
+<text x="1732" y="607" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">a final snapshot</text>
+<text x="1604" y="634" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Automatic backups go away with the database, unless</text>
+<text x="1604" y="658" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">you choose to keep them. A final snapshot stays.</text>
+<rect x="1580" y="686" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="706.0" width="48" height="48" rx="12.0" fill="#2f5fd0" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 730) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-13-3a13 13 0 0 1 24-4M13 3a13 13 0 0 1-24 4M12-15v8h-8M-12 15v-8h8"/></g>
+<text x="1664" y="738" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">CloudNativePG</text>
+<text x="1604" y="782" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Runs as</text>
+<text x="1732" y="782" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">an operator, pods you install</text>
+<text x="1604" y="809" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Logs in with</text>
+<text x="1732" y="809" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">Pod Identity, for backups</text>
+<text x="1604" y="836" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Replicas are a bit behind by default, you can change it.</text>
+<text x="1604" y="860" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Backups need the Barman Cloud plugin.</text>
+<rect x="1580" y="888" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="908.0" width="48" height="48" rx="12.0" fill="#0f766e" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 932) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-7" cy="0" r="7"/><path d="M0 0h16M10 0v7M16 0v6"/></g>
+<text x="1664" y="940" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">How the app logs in</text>
+<text x="1604" y="984" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Best</text>
+<text x="1732" y="984" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">cloud identity, no password</text>
+<text x="1604" y="1011" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Otherwise</text>
+<text x="1732" y="1011" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">a password, see Secrets</text>
+<text x="1604" y="1038" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">RDS accepts IAM logins, so nothing to leak.</text>
+<text x="1604" y="1062" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Keep the database on private addresses only.</text>
+<rect x="1580" y="1090" width="580" height="190" rx="22" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" stroke-dasharray=""/>
+<rect x="1602.0" y="1110.0" width="48" height="48" rx="12.0" fill="#7c3aed" stroke="none" stroke-width="0" stroke-dasharray=""/>
+<g transform="translate(1626 1134) scale(0.864)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="-11" rx="13" ry="5"/><path d="M-13-11v22c0 7 26 7 26 0v-22M-13 0c0 7 26 7 26 0"/></g>
+<text x="1664" y="1142" font-size="24" font-weight="700" text-anchor="start" fill="#1e293b">Aurora</text>
+<text x="1604" y="1186" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Is</text>
+<text x="1732" y="1186" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">AWS storage under PostgreSQL</text>
+<text x="1604" y="1213" font-size="18" font-weight="400" text-anchor="start" fill="#64748b">Copies data</text>
+<text x="1732" y="1213" font-size="19" font-weight="700" text-anchor="start" fill="#1e293b">over three zones</text>
+<text x="1604" y="1240" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">Faster failover and more read copies than RDS,</text>
+<text x="1604" y="1264" font-size="18" font-weight="400" text-anchor="start" fill="#1e293b">but it costs more and exists only on AWS.</text>
+<path d="M40 1318H86" fill="none" stroke="#2f5fd0" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="98" y="1325" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">the app</text>
+<path d="M213.109375 1318H259.109375" fill="none" stroke="#0f766e" stroke-width="4" stroke-dasharray="" stroke-linejoin="round"/>
+<text x="271.109375" y="1325" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">copies the data</text>
+<path d="M456.78125 1318H502.78125" fill="none" stroke="#64748b" stroke-width="4" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<text x="514.78125" y="1325" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">backup</text>
+<text x="40" y="1364" font-size="21" font-weight="400" text-anchor="start" fill="#1e293b">A standby and a backup solve different problems. The standby copies every mistake at once, so without a backup a deleted table is gone.</text>
+<text x="40" y="1400" font-size="21" font-weight="400" text-anchor="start" fill="#64748b">Drawn with PostgreSQL, MySQL works the same way. For MySQL in the cluster, use MOCO instead of CloudNativePG.</text>
+</svg>

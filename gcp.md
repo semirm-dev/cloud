@@ -140,6 +140,54 @@ Access:
 - limit who can read with `roles/secretmanager.secretAccessor`, on the secret, not on the project
 - reads are not logged by default, turn on Data Access audit logs for Secret Manager
 
+## Databases
+
+- Cloud SQL, or CloudNativePG if you run it in the cluster yourself, see GCP Databases.svg
+- the app only writes to the primary, the database copies the data itself
+- first full copy is made for you, after that only changes are sent
+
+Does the primary wait for the copy:
+
+| Copy | Waits? | If the primary dies |
+|---|---|---|
+| standby, another zone | yes, both have the write before it is confirmed | nothing confirmed is lost, back in about a minute |
+| read replica, same region | no | last writes can be lost |
+| replica, another region | no, too far, every write would get slower | last seconds or minutes can be lost, promote it by hand and point the app at it |
+| CloudNativePG replica | not by default, you can turn it on | last writes can be lost, a replica takes over by itself |
+
+- standby (high availability) takes no reads, a read replica does (AWS: Multi-AZ and read replica)
+- a copy is not a backup, a deleted table is deleted on every copy too
+- restore from a backup goes to a new database, then point the app at it
+- deletion protection has two switches, one in Terraform and one in Cloud SQL, turn on both
+
+Turn it on, Terraform:
+
+```hcl
+# standby, in settings of the primary
+availability_type = "REGIONAL"
+backup_configuration {
+  enabled                        = true
+  point_in_time_recovery_enabled = true
+}
+
+# replica, a second google_sql_database_instance
+master_instance_name = google_sql_database_instance.main.name
+region               = "europe-west1" # same region or another one
+```
+
+In the cluster, CloudNativePG:
+
+```yaml
+spec:
+  instances: 3 # one primary, two replicas
+  postgresql:
+    synchronous: # optional, a write waits for one replica too
+      method: any
+      number: 1
+```
+
+- with `synchronous`, writes stop when no replica is up, `dataDurability: preferred` keeps them going but can lose data
+
 ## VPC peering
 
 - one to one connection between VPCs, subnet ranges must not overlap
