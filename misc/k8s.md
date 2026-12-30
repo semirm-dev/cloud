@@ -2,52 +2,36 @@
 
 ## Pods
 
-- group multiple containers together as a single unit
-- multiple containers in same pod share same linux network and uts namespace but not filesystem
-- all pods in all nodes can see each other, same network space, no NAT needed
-- pods are single scalable units, can not scale single container in pod, only a whole pod
-- use volumes to share data across all containers in a pod
-- volume is defined in pod definition
-- volumeMount is used in container definition to mount volume
-- mounting directories in volumeMount will completely override existing directory, use subPath in volumeMount
-- volume lifecycle is tied to pod (most of volume types), if pod dies then volumes die also
-- nodeSelector for simple pod:node matching
-- affinity:matchExpressions for complex pod:node matching
-- volume types:
-  - emptyDir{}, empty directory, tied to pod lifecycle
-  - gitRepo{}, emptyDir{} with github repository branch as initial content, tied to pod lifecycle
-  - hostPath{}, filesystem from node (host) where pod is scheduled, tied to node lifecycle
-  - NAS (network attached storage) volumes | NFS (network file system):
-    - types: gcePersistentDisk, awsElasticBlockStore, azureFile, azureDisk...
-    - lifecycle not tied to node/pod, storage on remote location (cloud)
-    - best option to store persistent data, it will survive node/pod crash
-  - PersistentVolume{}, nfs volume definitions, cluster level, not used in pods directly
-  - PersistentVolumeClaim{}, used in pod definitions to request PersistentVolume
-  - storageClass{} for dynamic persistenv volume provisioning, specific to storage provider
-  - configMap{}, each entry of ConfigMap will create a file to container, all files are updated automatically (but not in processes)
-  - secret{}, stored on tmpfs (memory), stored only on nodes that run pods that need access to. Only base64-encoded by default, not encrypted, unless encryption at rest is turned on
-- service account
-  - two types of accounts: user (admin, developer) and service (k8s api, prometheus, jenkins)
-  - each namespace has default service account with limited access
-  - service account requires secret token (<1.22 token automatically created, >1.24 requires manual creation)
-  - each pod is by default assigned volume from default service account
-- node taint
-  - kubectl taint nodes node1 [params] to organize pods scheduling
-  - taint tells node to accept specific pods, but it doesnt mean pod will be scheduled on tainted node!
-  - add toleration config to pod definition to tell pod to tolerate specific node taint
-- taint/toleration vs affinity
-  - taint/toleration, node side, protect node from pods
-  - affinity, pod side, protect pod being placed on node
-- patterns
-  - sidecar, logs, send logs to log server
-  - adapter, middleware between sidecar container and destination (log server)
-  - ambassador, proxy container between pod and external destination (db, access external svc as localhost)
-- pod ready state control, when the application is ready to be used
-- readiness probe, healthchecks, delays, interval to run, initially on pod start
-- liveness probe, continues healthchecks after pod is deployed, after container crashes/restarts
-- use initContainer for requirements setup (db create...)
-- kubectl describe pod -> conditions to check pod scheduling conditions
+- **Pod:** smallest unit you scale; its containers share network, not filesystem
+- **Pod network:** every pod reaches every other pod without NAT
+- **initContainer:** runs to completion before the app starts
+- **Sidecar:** helper next to the app (logs, proxy)
+- **Service account:** the pod's identity; token is short-lived and automatic
 
+### Probes
+
+- **startup:** gives a slow app time to start
+- **readiness:** failing removes the pod from the Service
+- **liveness:** failing restarts the container
+
+### Scheduling
+
+- **nodeSelector:** simple label match
+- **Affinity:** attracts pods to nodes, with more complex rules
+- **Topology spread constraints:** spread replicas evenly across zones or nodes; `maxSkew` is the allowed difference, `DoNotSchedule` is strict, `ScheduleAnyway` is best effort
+- **Taint:** node repels pods
+- **Toleration:** lets a pod onto a tainted node, doesn't force it there
+- **Pending pod:** check events in `kubectl describe pod`
+
+### Storage
+
+- **emptyDir:** temporary, deleted with the pod
+- **PersistentVolume (PV):** the actual storage, outlives the pod
+- **PersistentVolumeClaim (PVC):** a pod's request for a PV
+- **StorageClass:** creates PVs on demand
+- **ConfigMap:** mounted files update, env vars and `subPath` mounts don't
+- **Secret:** base64, not encrypted, unless encryption at rest is on
+- **Mounting over a folder** hides its files; `subPath` mounts a single file
 
 ## Load balancing
 
@@ -136,6 +120,22 @@ spec:
   selector:
     matchLabels:
       app: payments-api
+```
+
+## Topology spread constraints
+
+```yaml
+# Deployment: goes in the pod template
+spec:
+  template:
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone # kubernetes.io/hostname to spread across nodes
+          whenUnsatisfiable: DoNotSchedule # or ScheduleAnyway (best effort)
+          labelSelector:
+            matchLabels:
+              app: payments-api
 ```
 
 ## ResourceQuota
