@@ -68,45 +68,6 @@
 - Services → AWS (IRSA): your pods needed to call AWS. Create an IAM role and put it in the service account's annotation.
 - Engineers → cluster (access entries): people needed to use kubectl. Their AWS identity mapped with an EKS access entry, and access policies or RBAC decide what they can do. Older clusters use the aws-auth configMap for this.
 
-## Production Cloud & GKE Reference Stack
-
-### 1. Foundation (Network & Compute)
-
-- **VPC & Subnets:** Isolated network carved from 10.0.0.0/8 with non-overlapping CIDRs (Non-Prod vs. Prod VPCs; separate ranges for Nodes, Pods, and Services).
-- **GKE Worker Nodes (VMs):** Private compute instances (no public IPs) running containerized microservices.
-
-### 2. Traffic & Connectivity
-
-- **Cloud Router + Cloud NAT:** Regional control plane + SNAT gateway enabling outbound internet access (image pulls, external APIs) from private nodes.
-- **Cloud Load Balancer + Cloud DNS + TLS:** Public HTTPS front door routing inbound user traffic directly to Pods via Network Endpoint Groups (NEGs).
-- **VPC Firewall Rules:** Ingress traffic control allowing Google Load Balancer health probes (35.191.0.0/16, 130.211.0.0/22) and IAP SSH (35.235.240.0/20) while isolating internal tiers.
-- **Private Service Access:** private VPC Network Peering tunnel between your VPC and Google's managed-service VPC
-
-### 3. Security, Delivery & Operations
-
-- **IAM & Workload Identity:** Binds Kubernetes ServiceAccounts to dedicated GCP IAM roles so Pods access Secret Manager/Storage without static JSON keys.
-- **Artifact Registry:** Regional private container registry storing microservice Docker images.
-- **GitOps (ArgoCD / Flux):** Continuous delivery syncing Helm charts/manifests from Git into dev, stg, and prod clusters.
-- **Observability:** Cloud Logging, Cloud Monitoring (or Prometheus/Grafana/OpenTelemetry), and billing budget alerts.
-
-## Cloud NAT
-
-Cloud NAT gateways (like GCP Cloud NAT, AWS NAT Gateway, and Azure NAT Gateway) are strictly for outbound-initiated traffic.
-
-Technically, NAT works in both directions for a single established connection:
-
-- Outbound (SNAT — Source NAT): Your private VM (10.10.0.5) sends a request to api.stripe.com. Cloud NAT rewrites the source IP to its public NAT IP and records the connection in a temporary mapping table.
-- Return Inbound (DNAT — Destination NAT): When api.stripe.com sends the HTTP response back, Cloud NAT checks its mapping table, sees it belongs to an existing outbound session, and forwards the reply back to 10.10.0.5.
-
-However, if a random client on the internet tries to initiate a new, unsolicited inbound connection to that NAT public IP, Cloud NAT drops it immediately because there is no matching outbound entry in its table.
-
-### How Inbound User Traffic Actually Enters (If Not Through NAT)?
-
-Because Cloud NAT blocks unsolicited inbound connections, cloud architectures split ingress and egress into two completely separate paths:
-
-- Outbound Traffic (Egress): Private Pods/VMs -> Cloud NAT -> External Internet
-- Inbound Traffic (Ingress): Internet Users -> Cloud Load Balancer (which holds a public IP and TLS certificate) -> Private GKE Pods/VMs (10.10.x.x / 10.20.x.x)
-
 ## PodDisruptionBudget
 
 ```yaml
@@ -136,6 +97,27 @@ spec:
           labelSelector:
             matchLabels:
               app: payments-api
+```
+
+## Taints and tolerations
+
+```bash
+kubectl taint nodes node1 dedicated=payments:NoSchedule    # add
+kubectl taint nodes node1 dedicated=payments:NoSchedule-   # remove
+```
+
+```yaml
+# Deployment: goes in the pod template
+spec:
+  template:
+    spec:
+      tolerations:
+        - key: dedicated
+          operator: Equal
+          value: payments
+          effect: NoSchedule # or PreferNoSchedule (best effort), NoExecute (also evicts running pods)
+      nodeSelector: # the toleration only allows the node, this requires it
+        dedicated: payments # node label, set separately from the taint
 ```
 
 ## ResourceQuota
@@ -241,3 +223,42 @@ Find pods that use `hostPID` (for `hostNetwork`, change the name in the command)
 ```bash
 kubectl get pods -A -o json | jq -r '.items[] | select(.spec.hostPID) | "\(.metadata.namespace)/\(.metadata.name)"'
 ```
+
+## Production Cloud & GKE Reference Stack
+
+### 1. Foundation (Network & Compute)
+
+- **VPC & Subnets:** Isolated network carved from 10.0.0.0/8 with non-overlapping CIDRs (Non-Prod vs. Prod VPCs; separate ranges for Nodes, Pods, and Services).
+- **GKE Worker Nodes (VMs):** Private compute instances (no public IPs) running containerized microservices.
+
+### 2. Traffic & Connectivity
+
+- **Cloud Router + Cloud NAT:** Regional control plane + SNAT gateway enabling outbound internet access (image pulls, external APIs) from private nodes.
+- **Cloud Load Balancer + Cloud DNS + TLS:** Public HTTPS front door routing inbound user traffic directly to Pods via Network Endpoint Groups (NEGs).
+- **VPC Firewall Rules:** Ingress traffic control allowing Google Load Balancer health probes (35.191.0.0/16, 130.211.0.0/22) and IAP SSH (35.235.240.0/20) while isolating internal tiers.
+- **Private Service Access:** private VPC Network Peering tunnel between your VPC and Google's managed-service VPC
+
+### 3. Security, Delivery & Operations
+
+- **IAM & Workload Identity:** Binds Kubernetes ServiceAccounts to dedicated GCP IAM roles so Pods access Secret Manager/Storage without static JSON keys.
+- **Artifact Registry:** Regional private container registry storing microservice Docker images.
+- **GitOps (ArgoCD / Flux):** Continuous delivery syncing Helm charts/manifests from Git into dev, stg, and prod clusters.
+- **Observability:** Cloud Logging, Cloud Monitoring (or Prometheus/Grafana/OpenTelemetry), and billing budget alerts.
+
+## Cloud NAT
+
+Cloud NAT gateways (like GCP Cloud NAT, AWS NAT Gateway, and Azure NAT Gateway) are strictly for outbound-initiated traffic.
+
+Technically, NAT works in both directions for a single established connection:
+
+- Outbound (SNAT — Source NAT): Your private VM (10.10.0.5) sends a request to api.stripe.com. Cloud NAT rewrites the source IP to its public NAT IP and records the connection in a temporary mapping table.
+- Return Inbound (DNAT — Destination NAT): When api.stripe.com sends the HTTP response back, Cloud NAT checks its mapping table, sees it belongs to an existing outbound session, and forwards the reply back to 10.10.0.5.
+
+However, if a random client on the internet tries to initiate a new, unsolicited inbound connection to that NAT public IP, Cloud NAT drops it immediately because there is no matching outbound entry in its table.
+
+### How Inbound User Traffic Actually Enters (If Not Through NAT)?
+
+Because Cloud NAT blocks unsolicited inbound connections, cloud architectures split ingress and egress into two completely separate paths:
+
+- Outbound Traffic (Egress): Private Pods/VMs -> Cloud NAT -> External Internet
+- Inbound Traffic (Ingress): Internet Users -> Cloud Load Balancer (which holds a public IP and TLS certificate) -> Private GKE Pods/VMs (10.10.x.x / 10.20.x.x)
