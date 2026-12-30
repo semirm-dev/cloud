@@ -229,41 +229,39 @@ Find pods that use `hostPID` (for `hostNetwork`, change the name in the command)
 kubectl get pods -A -o json | jq -r '.items[] | select(.spec.hostPID) | "\(.metadata.namespace)/\(.metadata.name)"'
 ```
 
-## Production Cloud & GKE Reference Stack
+## Production EKS Reference Stack
 
 ### 1. Foundation (Network & Compute)
 
-- **VPC & Subnets:** Isolated network carved from 10.0.0.0/8 with non-overlapping CIDRs (Non-Prod vs. Prod VPCs; separate ranges for Nodes, Pods, and Services).
-- **GKE Worker Nodes (VMs):** Private compute instances (no public IPs) running containerized microservices.
+- **VPC & subnets:** one VPC per environment, CIDRs don't overlap; public subnets for load balancers and NAT, private ones for nodes and pods, spread over 2-3 AZs
+- **Pod IPs:** come from the VPC subnets by default (VPC CNI), so make private subnets big; Services use a separate range
+- **EKS worker nodes (EC2):** no public IPs; managed node groups or Karpenter
 
 ### 2. Traffic & Connectivity
 
-- **Cloud Router + Cloud NAT:** Regional control plane + SNAT gateway enabling outbound internet access (image pulls, external APIs) from private nodes.
-- **Cloud Load Balancer + Cloud DNS + TLS:** Public HTTPS front door routing inbound user traffic directly to Pods via Network Endpoint Groups (NEGs).
-- **VPC Firewall Rules:** Ingress traffic control allowing Google Load Balancer health probes (35.191.0.0/16, 130.211.0.0/22) and IAP SSH (35.235.240.0/20) while isolating internal tiers.
-- **Private Service Access:** private VPC Network Peering tunnel between your VPC and Google's managed-service VPC
+- **NAT gateway:** outbound internet for private nodes (image pulls, external APIs); one per AZ in prod
+- **ALB + Route 53 + ACM:** public HTTPS entry point, DNS and certificate; target type `ip` sends traffic straight to pods
+- **Security groups:** allow the ALB to reach the pods (traffic and health checks), and only the app to reach the database
+- **Node access:** SSM Session Manager instead of SSH, no open port 22
+- **VPC endpoints:** private path to S3, ECR and Secrets Manager, without NAT
+- **RDS:** runs in your own private subnets, no public access
 
 ### 3. Security, Delivery & Operations
 
-- **IAM & Workload Identity:** Binds Kubernetes ServiceAccounts to dedicated GCP IAM roles so Pods access Secret Manager/Storage without static JSON keys.
-- **Artifact Registry:** Regional private container registry storing microservice Docker images.
-- **GitOps (ArgoCD / Flux):** Continuous delivery syncing Helm charts/manifests from Git into dev, stg, and prod clusters.
-- **Observability:** Cloud Logging, Cloud Monitoring (or Prometheus/Grafana/OpenTelemetry), and billing budget alerts.
+- **Pod Identity / IRSA:** pods reach Secrets Manager or S3 without access keys
+- **ECR:** private container registry, one per region
+- **GitOps (Argo CD / Flux):** syncs manifests from Git into the dev, stg and prod clusters
+- **Observability:** CloudWatch, or Prometheus/Grafana/OpenTelemetry; plus AWS Budgets alerts
 
-## Cloud NAT
+## NAT gateway
 
-Cloud NAT gateways (like GCP Cloud NAT, AWS NAT Gateway, and Azure NAT Gateway) are strictly for outbound-initiated traffic.
+Only for connections that start from inside:
 
-Technically, NAT works in both directions for a single established connection:
+- **Outbound (SNAT):** a private pod or node calls `api.stripe.com`. The NAT gateway replaces the source IP with its own public IP and remembers the connection.
+- **Reply:** it matches that connection, so it goes back to the private IP.
+- **New connection from the internet:** no match, so it's dropped.
 
-- Outbound (SNAT — Source NAT): Your private VM (10.10.0.5) sends a request to api.stripe.com. Cloud NAT rewrites the source IP to its public NAT IP and records the connection in a temporary mapping table.
-- Return Inbound (DNAT — Destination NAT): When api.stripe.com sends the HTTP response back, Cloud NAT checks its mapping table, sees it belongs to an existing outbound session, and forwards the reply back to 10.10.0.5.
+Inbound and outbound traffic take separate paths:
 
-However, if a random client on the internet tries to initiate a new, unsolicited inbound connection to that NAT public IP, Cloud NAT drops it immediately because there is no matching outbound entry in its table.
-
-### How Inbound User Traffic Actually Enters (If Not Through NAT)?
-
-Because Cloud NAT blocks unsolicited inbound connections, cloud architectures split ingress and egress into two completely separate paths:
-
-- Outbound Traffic (Egress): Private Pods/VMs -> Cloud NAT -> External Internet
-- Inbound Traffic (Ingress): Internet Users -> Cloud Load Balancer (which holds a public IP and TLS certificate) -> Private GKE Pods/VMs (10.10.x.x / 10.20.x.x)
+- **Outbound:** private pods/nodes -> NAT gateway -> internet gateway -> internet
+- **Inbound:** users -> internet gateway -> ALB (public, holds the TLS certificate) -> private pods
