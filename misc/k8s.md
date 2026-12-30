@@ -49,6 +49,19 @@
 - **With a StatefulSet:** each pod gets a stable name, `pod-0.my-svc.my-ns.svc.cluster.local`
 - **Used for:** databases and other apps where you need to reach a specific pod
 
+## NAT gateway
+
+Only for connections that start from inside:
+
+- **Outbound (SNAT):** a private pod or node calls `api.stripe.com`. The NAT gateway replaces the source IP with its own public IP and remembers the connection.
+- **Reply:** it matches that connection, so it goes back to the private IP.
+- **New connection from the internet:** no match, so it's dropped.
+
+Inbound and outbound traffic take separate paths:
+
+- **Outbound:** private pods/nodes -> NAT gateway -> internet gateway -> internet
+- **Inbound:** users -> internet gateway -> ALB (public, holds the TLS certificate) -> private pods
+
 ## IAM on EKS
 
 - **Pods → AWS:** give the pod's service account an IAM role, so no access keys are stored in the cluster
@@ -253,15 +266,27 @@ kubectl get pods -A -o json | jq -r '.items[] | select(.spec.hostPID) | "\(.meta
 - **GitOps (Argo CD / Flux):** syncs manifests from Git into the dev, stg and prod clusters
 - **Observability:** CloudWatch, or Prometheus/Grafana/OpenTelemetry; plus AWS Budgets alerts
 
-## NAT gateway
+## Production AKS Reference Stack
 
-Only for connections that start from inside:
+### 1. Foundation (Network & Compute)
 
-- **Outbound (SNAT):** a private pod or node calls `api.stripe.com`. The NAT gateway replaces the source IP with its own public IP and remembers the connection.
-- **Reply:** it matches that connection, so it goes back to the private IP.
-- **New connection from the internet:** no match, so it's dropped.
+- **VNet & subnets:** one VNet per environment, CIDRs don't overlap; a subnet covers all zones, unlike on AWS
+- **Pod IPs:** come from a separate private range with Azure CNI Overlay, so pods don't use up the subnet
+- **AKS worker nodes (VMs):** no public IPs; a system node pool for cluster components, user node pools for apps
 
-Inbound and outbound traffic take separate paths:
+### 2. Traffic & Connectivity
 
-- **Outbound:** private pods/nodes -> NAT gateway -> internet gateway -> internet
-- **Inbound:** users -> internet gateway -> ALB (public, holds the TLS certificate) -> private pods
+- **NAT Gateway:** outbound internet for private nodes, attached to the subnet
+- **Application Gateway for Containers + Azure DNS:** public HTTPS entry point and DNS, sends traffic straight to pods; certificates from cert-manager
+- **Network security groups (NSGs):** stateful like AWS security groups, but usually set on the subnet; use NetworkPolicy between pods
+- **Node access:** Azure Bastion or `kubectl debug node/<name>`, no public SSH
+- **Private endpoints:** private path to ACR, Key Vault and Storage; need a private DNS zone
+- **Azure Database for PostgreSQL (Flexible Server):** private access only, in its own delegated subnet
+
+### 3. Security, Delivery & Operations
+
+- **Workload Identity:** pods reach Key Vault or Storage through a managed identity, without stored secrets
+- **Entra ID:** people sign in to the cluster with it; Azure RBAC or Kubernetes RBAC decides what they can do
+- **ACR:** private container registry; nodes pull with the `AcrPull` role
+- **GitOps (Argo CD / Flux):** same as on EKS
+- **Observability:** Azure Monitor and Log Analytics, or Prometheus/Grafana/OpenTelemetry; plus Cost Management budgets
