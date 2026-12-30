@@ -35,24 +35,19 @@
 
 ## Load balancing
 
-- LoadBalancer service kind requires its own load balancer and publich IP
-  - means n services = n load balancers + public IPs
-- Ingress kind requires only one, host and path is used to forward traffic to different services
-  - means n services = 1 Ingress (load balancer + IP)
-  - multiple hosts (foo.example.com and bar.example.com) should/could point to same Ingress Controller IP - this is the difference from LoadBalancer
-  - configure ingress controller (nginx, haproxy) + define ingress resource (k8s manifest)
-  - ingress controller =
-    - k8s nginx-ingress-controller container deployment
-    - service (nodeport), expose ingress controller to external world
-    - service account, with some custom roles/permissions, requires to let nginx-controller do some intelligent logic
-  - ingress resource =
-    - define routing rules
+- **ClusterIP:** default Service type, reachable only inside the cluster
+- **NodePort:** opens the same port on every node
+- **LoadBalancer:** usually one cloud load balancer per Service, public or internal
+- **Ingress:** HTTP rules by host and path; many Services share one entry point
+- **Ingress controller:** makes the rules work (Traefik, AWS Load Balancer Controller); without one, an Ingress does nothing
+- **On AWS:** one ALB per Ingress, unless they share a `group.name`
+- **Gateway API:** the newer alternative to Ingress; `Gateway` is the entry point, `HTTPRoute` the rules
 
 ### Headless service
 
-- creates dns for each pod, podname+headless-svc-name+host
-- does not provide loadbalancing
-- clusterIP: None
+- **`clusterIP: None`:** DNS returns the pod IPs, no load balancing
+- **With a StatefulSet:** each pod gets a stable name, `pod-0.my-svc.my-ns.svc.cluster.local`
+- **Used for:** databases and other apps where you need to reach a specific pod
 
 ## IAM
 
@@ -70,6 +65,8 @@
 
 ## PodDisruptionBudget
 
+Limits how many pods a node drain or upgrade can take down at once. Here at least 2 stay running. Doesn't help when a node crashes.
+
 ```yaml
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -84,6 +81,8 @@ spec:
 ```
 
 ## Topology spread constraints
+
+Spreads replicas across zones or nodes, so losing one doesn't take down the whole app. Here zones may differ by at most 1 pod.
 
 ```yaml
 # Deployment: goes in the pod template
@@ -100,6 +99,8 @@ spec:
 ```
 
 ## Taints and tolerations
+
+Reserves nodes for certain pods. Here only pods with the toleration can be scheduled on `node1`.
 
 ```bash
 kubectl taint nodes node1 dedicated=payments:NoSchedule    # add
@@ -122,6 +123,8 @@ spec:
 
 ## ResourceQuota
 
+Caps what a whole namespace can use in total, so one team can't take the entire cluster.
+
 ```yaml
 apiVersion: v1
 kind: ResourceQuota
@@ -138,6 +141,8 @@ spec:
 ```
 
 ## LimitRange
+
+Sets default and maximum resources per container. Here a container without requests or limits gets the defaults, and one asking for more than `max` is rejected.
 
 ```yaml
 apiVersion: v1
@@ -160,6 +165,8 @@ spec:
 ```
 
 ## PriorityClass
+
+Decides which pods matter most when the cluster is full. Higher priority is scheduled first and can evict lower priority pods. Pods use it with `priorityClassName`.
 
 ```yaml
 apiVersion: scheduling.k8s.io/v1
