@@ -30,7 +30,7 @@ This is the direct path from DevSecOps to DFIR (Digital Forensics & Incident Res
 - **Hours 2–3: Hands-on lab.** Terminal work only: build it, write the rule, write the policy.
 - **Hour 4: Break your own work.** Attack or bypass what you built, then fix it. In Phase 1 this means misconfiguring on purpose and confirming the scanner or policy catches it.
 
-Commit every lab to one public repo (`security-lab/`). It doubles as your portfolio. Publish a short write-up on `semirmahovkic.xyz/blog` at the end of each phase.
+Commit every lab to one public repo (`security-lab/`). It doubles as your portfolio. Publish a short write-up on `semirm.dev/blog` at the end of each phase.
 
 ---
 

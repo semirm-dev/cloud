@@ -81,7 +81,7 @@ Commit everything to one public repo (`platform-lab/`). It's your portfolio.
 
 ### Week 11: Write-Up & CV
 - A README with an architecture diagram and 3–4 Architecture Decision Records: Crossplane vs Terraform modules for self-service, replacing Sealed Secrets and hand-copied OpenBao secrets with ESO (your current setup is the "before"), Kyverno vs Gatekeeper, the tenancy model.
-- Publish it as a post on `semirmahovkic.xyz/blog`.
+- Publish it as a post on `semirm.dev/blog`.
 - CV: suggested headline and bullet wording that puts the platform and security work first (your Kubernetes Operators, RBAC/IAM, Keycloak SSO, Sealed Secrets, Harbor, OpenBao and Cosign, the new lab). The final wording is yours.
 
 ### Week 12: Buffer & Interview Prep
