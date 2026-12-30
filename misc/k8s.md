@@ -49,19 +49,17 @@
 - **With a StatefulSet:** each pod gets a stable name, `pod-0.my-svc.my-ns.svc.cluster.local`
 - **Used for:** databases and other apps where you need to reach a specific pod
 
-## IAM
+## IAM on EKS
 
-- create iam role, assign desired policies
-- create k8s service account, assign it to deployment/pod
-- annotate k8s service account with iam role
-  - annotations:
+- **Pods → AWS:** give the pod's service account an IAM role, so no access keys are stored in the cluster
+  - **Pod Identity:** newer and simpler; link the role to the service account with an EKS association, needs the Pod Identity Agent add-on
+  - **IRSA:** older, still common; needs an OIDC provider and this annotation on the service account:
 
     ```yaml
-    eks.amazonaws.com/role-arn: my-aws-iam-role-arn
+    eks.amazonaws.com/role-arn: arn:aws:iam::<account-id>:role/<role-name>
     ```
 
-- Services → AWS (IRSA): your pods needed to call AWS. Create an IAM role and put it in the service account's annotation.
-- Engineers → cluster (access entries): people needed to use kubectl. Their AWS identity mapped with an EKS access entry, and access policies or RBAC decide what they can do. Older clusters use the aws-auth configMap for this.
+- **People → cluster:** an access entry maps their AWS identity to the cluster; access policies or RBAC decide what they can do. Older clusters use the `aws-auth` ConfigMap
 
 ## PodDisruptionBudget
 
