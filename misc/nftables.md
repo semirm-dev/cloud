@@ -10,6 +10,24 @@ from this machine:     output → postrouting (snat)
 
 `forward` sees the packet after DNAT, so match the internal IP and port there.
 
+Each name is a hook: a point in the kernel where your chains can check or change the packet. Which hooks a packet meets depends on where it is going:
+
+| Hook | When | Used for |
+|---|---|---|
+| `prerouting` | just arrived, destination not decided yet | `dnat` |
+| `input` | it is for this machine | protecting this machine |
+| `forward` | it is for another machine | deciding what may pass through |
+| `output` | this machine created it | limiting outgoing traffic, rarely needed |
+| `postrouting` | about to leave | `snat`, `masquerade` |
+
+After `prerouting`, the kernel looks at the destination IP. If it belongs to this machine, the packet goes to `input`, otherwise to `forward`. It never goes to both, so:
+
+- Opening a port in `input` does nothing for forwarded traffic, and the other way round.
+- A port-forwarded packet skips `input`. `dnat` changed its destination to another machine, so 8080 doesn't need opening there.
+- Traffic the gateway creates itself skips `prerouting`. Testing a port forward from the gateway won't work, so test from outside.
+
+A hook without a chain lets everything through. That is why the basic server has no `output` chain.
+
 ## 1. Basic server
 
 `/etc/nftables.conf`:
@@ -211,6 +229,24 @@ sudo nft add rule inet filter input tcp dport 8443 accept
 sudo nft -a list chain inet filter input             # find its handle
 sudo nft delete rule inet filter input handle 12     # remove it
 ```
+
+**Changing the firewall: edit the file, check, apply**
+
+- `nft -c -f`: `-f` reads a file, `-c` only checks it. It catches typos, not wrong logic: a file that forgets SSH passes.
+- `nft -f`: applies the whole file at once. If any line is wrong, nothing changes and the old rules stay.
+- `nft list ruleset`: shows what the kernel is running now, which can differ from the file.
+- `systemctl enable nftables`: loads the file at boot. It changes nothing now. Without it, a reboot leaves you with no firewall.
+
+The path is for Debian and Ubuntu. On RHEL and Fedora, the service reads `/etc/sysconfig/nftables.conf`.
+
+**Temporary rules: for quick tests**
+
+`nft add rule inet filter input tcp dport 8443 accept` reads as: family `inet`, table `filter`, chain `input`, then the rule.
+
+- It works immediately but lives only in memory. A reload or reboot removes it, so put it in the file to keep it.
+- `add` puts the rule at the end of the chain, `insert` at the start. To block something an earlier rule accepts, use `insert`.
+- Rules have no names, so you delete by handle, a number the kernel assigns. `-a` shows it as `# handle 12`. The 12 is an example, so look up yours first.
+- Deleting an accept rule doesn't cut open connections. `ct state established` still lets them through.
 
 ## Don't lock yourself out
 
