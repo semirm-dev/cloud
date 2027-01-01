@@ -126,6 +126,48 @@ echo 'net.ipv4.ip_forward=1' | sudo tee /etc/sysctl.d/99-forward.conf
 sudo sysctl --system
 ```
 
+### What the `forward` chain does
+
+`input` is for packets to this machine. `forward` is for packets passing through it to another one.
+
+- `ct state established,related accept`: replies, in both directions. The other rules only need to allow the first packet.
+- `iifname "wg0" oifname "eth0" accept`: VPN clients can open connections to the internet. The internet can't open connections to them.
+- `ct status dnat accept`: connections that `prerouting` port-forwarded. A new port forward needs no extra rule here.
+
+Everything else is dropped, including one VPN client reaching another (`wg0` to `wg0`).
+
+### What the `nat` chains do
+
+They rewrite addresses. They don't decide what is allowed, `forward` does.
+
+**`prerouting`: change the destination (DNAT)**
+
+`iifname "eth0" tcp dport 8080 dnat to 10.200.0.2:80` sends whatever arrives on port 8080 to the internal web server. It runs before routing, because the new destination decides where the packet goes.
+
+**`postrouting`: change the source (SNAT)**
+
+`ip saddr 10.200.0.0/24 oifname "eth0" masquerade` replaces the client's private IP with the gateway's own. Without it, replies can't come back, because private IPs aren't routed on the internet. It runs last, once the outgoing interface is known.
+
+Only the first packet of a connection goes through these chains. The kernel remembers the change, applies it to the rest, and reverses it on replies, so you never write a rule for the way back.
+
+**Example: VPN client opens a website**
+
+| Step | Source | Destination |
+|---|---|---|
+| Arrives on `wg0` | `10.200.0.2` | `93.184.216.34:443` |
+| `forward` accepts it (`wg0` to `eth0`) | `10.200.0.2` | `93.184.216.34:443` |
+| `postrouting` masquerades it | `203.0.113.10` | `93.184.216.34:443` |
+
+**Example: someone opens your port 8080**
+
+| Step | Source | Destination |
+|---|---|---|
+| Arrives on `eth0` | `198.51.100.7` | `203.0.113.10:8080` |
+| `prerouting` rewrites it | `198.51.100.7` | `10.200.0.2:80` |
+| `forward` accepts it (`ct status dnat`) | `198.51.100.7` | `10.200.0.2:80` |
+
+The web server must send its replies back through the gateway. Over WireGuard, that means `AllowedIPs = 0.0.0.0/0` for the gateway on that peer. Otherwise port forwarding looks right but hangs.
+
 ## 3. Which NAT?
 
 | I want to... | Use |
