@@ -176,6 +176,28 @@ The web server must send its replies back through the gateway. Over WireGuard, t
 | Share internet, public IP is fixed | `snat to <public-ip>` |
 | Expose an internal service | `dnat to <internal-ip>:<port>` |
 
+Ask who starts the connection:
+
+- **Inside machines going out:** change the source, in `postrouting`, with `masquerade` or `snat`. Pick one.
+- **Outside machines coming in:** change the destination, in `prerouting`, with `dnat`.
+
+A gateway often needs both, like the config above.
+
+**`masquerade` vs `snat`**
+
+Both put the gateway's IP in place of the private one. They differ in where that IP comes from:
+
+- `masquerade` uses whatever IP the outgoing interface has now. Use it for home connections, DHCP, or when unsure.
+- `snat to 203.0.113.10` uses the IP you wrote. It does slightly less work, and lets you choose when the gateway has several IPs. If the public IP changes, it breaks until you edit the rule.
+
+On a cloud VM, the public IP is usually not on the interface: `ip addr` shows a private one, and the provider translates it. Use `masquerade`, or `snat` to that private IP, not to the public one.
+
+**`dnat`**
+
+- The port can change on the way: 8080 outside, 80 inside.
+- It only redirects. `forward` must still allow the packet, which `ct status dnat accept` does.
+- It makes the service public. To limit who can reach it, add the allowed source to the rule: `ip saddr 198.51.100.0/24`.
+
 ## 4. Commands
 
 ```bash
